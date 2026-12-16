@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>鶏育成ゲーム | バンドゲーム</title>
+<style>
+  :root{
+    --bg:#fff8ec; --card:#ffffff; --ink:#33302a; --muted:#8a8171;
+    --accent:#f59e0b; --accent2:#ea580c; --line:#f0e2c8;
+    --good:#16a34a; --bad:#dc2626; --radius:16px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  body{margin:0; font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.55}
+  .wrap{max-width:720px; margin:0 auto; padding:12px 12px 60px}
+  header{text-align:center; padding:14px 0 4px}
+  header h1{font-size:24px; margin:0}
+  header p{color:var(--muted); font-size:13px; margin:4px 0 0}
+  .tabs{display:flex; gap:6px; margin:14px 0; position:sticky; top:0; z-index:5;
+    background:var(--bg); padding:6px 0}
+  .tabs button{flex:1; padding:11px 4px; border:2px solid var(--line); background:var(--card);
+    border-radius:999px; font-size:15px; font-weight:700; color:var(--muted); cursor:pointer}
+  .tabs button.active{background:var(--accent); border-color:var(--accent); color:#fff}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:16px; margin:12px 0; box-shadow:0 2px 8px rgba(180,130,40,.07)}
+  .card h2{font-size:17px; margin:0 0 10px}
+  .card h3{font-size:15px; margin:14px 0 8px}
+  label{display:block; font-size:13px; font-weight:700; color:var(--muted); margin:10px 0 4px}
+  input,select{width:100%; padding:11px 12px; border:1.5px solid var(--line); border-radius:10px;
+    font-size:16px; background:#fffdf8; color:var(--ink)}
+  .row{display:flex; gap:8px} .row>*{flex:1}
+  button.btn{display:block; width:100%; padding:13px; margin-top:14px; border:none; border-radius:12px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff;
+    font-size:16px; font-weight:800; cursor:pointer}
+  button.btn:disabled{opacity:.45; cursor:default}
+  button.btn.sub{background:#fff; color:var(--accent2); border:2px solid var(--accent)}
+  button.mini{padding:7px 12px; border-radius:999px; border:1.5px solid var(--line);
+    background:#fff; font-size:13px; font-weight:700; cursor:pointer}
+  button.mini:disabled{opacity:.45}
+  .banner{display:none; background:#fef2f2; border:1.5px solid #fecaca; color:#991b1b;
+    border-radius:var(--radius); padding:14px 16px; margin:12px 0; font-size:14px}
+  .banner.show{display:block}
+  .code{font-family:ui-monospace,Menlo,monospace; font-size:22px; font-weight:800;
+    letter-spacing:2px; text-align:center; background:#fff7e6; border:1.5px dashed var(--accent);
+    border-radius:12px; padding:10px; margin:8px 0}
+  .muted{color:var(--muted); font-size:13px}
+  .center{text-align:center}
+  .chicken{font-size:84px; text-align:center; line-height:1.15; margin:6px 0}
+  .stage-name{text-align:center; font-size:20px; font-weight:800}
+  .bar{height:12px; background:#f3e9d2; border-radius:999px; overflow:hidden; margin:8px 0 4px}
+  .bar>div{height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); border-radius:999px; transition:width .5s}
+  .stats{display:flex; gap:8px; margin:10px 0}
+  .stat{flex:1; background:#fff7e6; border-radius:12px; padding:8px 4px; text-align:center}
+  .stat .v{font-size:19px; font-weight:800}
+  .stat .k{font-size:11px; color:var(--muted); font-weight:700}
+  .presets{display:flex; gap:6px; flex-wrap:wrap; margin:8px 0}
+  .presets button{flex:1; min-width:60px; padding:9px 0; border-radius:10px; border:1.5px solid var(--line);
+    background:#fff; font-weight:700; cursor:pointer}
+  .presets button.sel{background:var(--accent); color:#fff; border-color:var(--accent)}
+  table{width:100%; border-collapse:collapse; font-size:14px}
+  th,td{padding:7px 4px; border-bottom:1px solid var(--line); text-align:center}
+  th{color:var(--muted); font-size:12px}
+  td.name,th.name{text-align:left; font-weight:700}
+  tr.me{background:#fff7e6}
+  .items{display:grid; grid-template-columns:repeat(auto-fill,minmax(100px,1fr)); gap:8px}
+  .item{border:2px solid var(--line); border-radius:12px; padding:10px 6px; text-align:center; background:#fffdf8}
+  .item .em{font-size:30px}
+  .item .nm{font-size:12px; font-weight:700; margin:2px 0}
+  .item.locked{opacity:.38}
+  .item.equipped{border-color:var(--accent); background:#fff7e6}
+  .rarity{font-size:11px; font-weight:900; letter-spacing:1px}
+  .r-N{color:#78716c}.r-R{color:#2563eb}.r-SR{color:#9333ea}.r-SSR{color:#d97706}
+  .r-UR{background:linear-gradient(90deg,#dc2626,#f59e0b,#16a34a,#2563eb,#9333ea);
+    -webkit-background-clip:text; background-clip:text; color:transparent}
+  .bd-N{border-color:#d6d3d1}.bd-R{border-color:#93c5fd}.bd-SR{border-color:#c4b5fd}
+  .bd-SSR{border-color:#fbbf24}.bd-UR{border-color:#f472b6}
+  .hand{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px}
+  .pcard{border:2px solid var(--line); border-radius:12px; padding:10px; background:#fffdf8;
+    cursor:pointer; text-align:left; width:100%; font:inherit; color:inherit}
+  .pcard.sel{border-color:var(--accent); background:#fff7e6; box-shadow:0 0 0 2px var(--accent) inset}
+  .pcard:disabled{opacity:.55; cursor:default}
+  .pcard .t{font-weight:800; font-size:15px; margin-bottom:2px}
+  .pcard .d{font-size:12px; color:var(--muted)}
+  .chips{margin-top:6px; display:flex; flex-wrap:wrap; gap:4px}
+  .chip{font-size:11px; font-weight:800; border-radius:999px; padding:2px 8px; background:#f5f0e1}
+  .chip.plus{background:#dcfce7; color:#166534}
+  .chip.minus{background:#fee2e2; color:#991b1b}
+  .chip.warn{background:#fef9c3; color:#854d0e}
+  .trend{text-align:center; font-size:17px; font-weight:800; background:linear-gradient(135deg,#fff7e6,#ffe9c7);
+    border-radius:12px; padding:12px}
+  .result{border-bottom:1px solid var(--line); padding:10px 0}
+  .result:last-child{border-bottom:none}
+  .result .head{font-weight:800}
+  .result .line{font-size:13px; color:#57534e; margin:2px 0}
+  .plus{color:var(--good); font-weight:800}.minus{color:var(--bad); font-weight:800}
+  .toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px);
+    background:#292524; color:#fff; padding:12px 20px; border-radius:999px; font-size:14px;
+    font-weight:700; opacity:0; pointer-events:none; transition:.25s; z-index:50; max-width:92vw; text-align:center}
+  .toast.show{opacity:1; transform:translateX(-50%)}
+  .toast.err{background:#991b1b}
+  .modal-bg{display:none; position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:40;
+    align-items:center; justify-content:center; padding:20px}
+  .modal-bg.show{display:flex}
+  .modal{background:#fff; border-radius:20px; padding:26px 22px; text-align:center; max-width:340px; width:100%}
+  .modal .em{font-size:72px; animation:pop .45s ease}
+  @keyframes pop{0%{transform:scale(.3) rotate(-8deg)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+  .log{font-size:13px; padding:6px 0; border-bottom:1px solid var(--line)}
+  .log:last-child{border-bottom:none}
+  .flex-between{display:flex; justify-content:space-between; align-items:center; gap:8px}
+  footer{text-align:center; color:var(--muted); font-size:12px; margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🎸 バンドゲーム</h1>
+    <p>鶏育成ゲーム（共有版）</p>
+  </header>
+
+  <div id="setup-banner" class="banner"></div>
+
+  <nav class="tabs">
+    <button id="tab-chicken" class="active" onclick="switchTab('chicken')">🐔 鶏育成</button>
+    <button id="tab-room" style="display:none" onclick="switchTab('room')">🃏 対戦部屋</button>
+    <button id="tab-cpu" style="display:none" onclick="switchTab('cpu')">🤖 CPU対戦</button>
+  </nav>
+
+  <section id="pane-chicken"></section>
+  <section id="pane-room" style="display:none"></section>
+  <section id="pane-cpu" style="display:none"></section>
+
+  <footer>バンドコードをメンバーに共有して一緒に育てよう</footer>
+</div>
+
+<div id="modal-bg" class="modal-bg" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modal-box"></div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+'use strict';
+/* ===== 設定（publishable keyは公開用。secret/service_roleは絶対に入れない） ===== */
+const SUPABASE_URL = 'https://cdiassdaljxouetndvmg.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_M3KuqsO4zzp-VGXaMUAxsg_rM24JNZx';
+
+/* ===== 共通ユーティリティ ===== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtCode = c => c ? c.slice(0,4) + '-' + c.slice(4) : '';
+const signed = n => (n > 0 ? '+' : '') + n;
+function uuid() {
+  if (crypto.randomUUID) return crypto.randomUUID();
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+    const r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8);
+    return v.toString(16);
+  });
+}
+let toastTimer = null;
+function toast(msg, isErr) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (isErr ? ' err' : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.className = 'toast', 3400);
+}
+function showModal(html) { $('modal-box').innerHTML = html; $('modal-bg').classList.add('show'); }
+function closeModal() { $('modal-bg').classList.remove('show'); }
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); toast('コピーしました: ' + text); }
+  catch (e) { toast('コピーできませんでした。長押しでコピーしてください', true); }
+}
+function preserveInputs(containerId, renderFn) {
+  const box = $(containerId);
+  const saved = {};
+  box.querySelectorAll('input,select,textarea').forEach(el => { if (el.id) saved[el.id] = el.value; });
+  renderFn();
+  Object.entries(saved).forEach(([id, v]) => { const el = $(id); if (el) el.value = v; });
+}
+
+/* ===== RPC呼び出し（apikeyヘッダーのみ。Authorizationには入れない） ===== */
+class SetupError extends Error {}
+async function rpc(name, params) {
+  let res;
+  try {
+    res = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + name, {
+      method: 'POST',
+      headers: { 'apikey': SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(params || {})
+    });
+  } catch (e) {
+    throw new Error('通信に失敗しました。電波の良い場所で再試行してください');
+  }
+  let data = null;
+  try { data = await res.json(); } catch (e) { /* 空レスポンス */ }
+  if (!res.ok) {
+    const code = data && data.code;
+    if (res.status === 404 || code === 'PGRST202' || code === '42883') {
+      throw new SetupError('セットアップSQLが未適用です。SupabaseのSQL Editorで setup.sql を実行してください。');
+    }
+    if (res.status === 401 || res.status === 403) {
+      throw new Error('APIキーが拒否されました（' + res.status + '）。publishable keyを確認してください');
+    }
+    throw new Error((data && (data.message || data.hint)) || ('エラーが発生しました（' + res.status + '）'));
+  }
+  return data;
+}
+function handleError(e) {
+  if (e instanceof SetupError) {
+    const b = $('setup-banner');
+    b.innerHTML = '⚠️ <b>' + esc(e.message) + '</b><br>' +
+      '手順: Supabaseダッシュボード → SQL Editor → setup.sql の全文を貼って Run。' +
+      '終わったらこのページを再読み込みしてください。';
+    b.classList.add('show');
+  } else {
+    toast(e.message, true);
+  }
+}
+
+/* ===== カード定義（サーバーから取得。表示とサーバー計算を一致させる） ===== */
+let catalog = null, cardById = {}, genreMap = {}, emotionMap = {};
+async function loadCatalog() {
+  catalog = await rpc('bg_card_catalog', {});
+  cardById = {}; genreMap = {}; emotionMap = {};
+  catalog.cards.forEach(c => cardById[c.id] = c);
+  catalog.genres.forEach(g => genreMap[g.name] = g);
+  catalog.emotions.forEach(e => emotionMap[e.name] = e);
+}
+function judgeGenre(genre, trend) {
+  if (genre === trend) return 'match';
+  const a = genreMap[genre], b = genreMap[trend];
+  if (!a || !b) return 'far';
+  if (a.opposite === trend || b.opposite === genre) return 'opposite';
+  if (a.grp === b.grp) return 'close';
+  return 'far';
+}
+function judgeEmotion(emotion, trend) {
+  if (emotion === trend) return 'match';
+  const a = emotionMap[emotion], b = emotionMap[trend];
+  if (!a || !b) return 'far';
+  if (a.opposite === trend || b.opposite === emotion) return 'opposite';
+  if ((a.close_to || []).includes(trend) || (b.close_to || []).includes(emotion)) return 'close';
+  return 'far';
+}
+const JUDGE_LABEL = { match:'流行一致！', close:'近い', far:'流行から遠い', opposite:'真反対…' };
+function predictSong(song, trendGenre, trendEmotion, effTech) {
+  const gj = judgeGenre(song.genre, trendGenre);
+  const ej = judgeEmotion(song.emotion, trendEmotion);
+  const bonus = (gj === 'match' ? 6 : 0) + (ej === 'match' ? 3 : 0) +
+                (gj === 'match' && ej === 'match' ? 2 : 0);
+  const penalty = ({close:-2, far:-5, opposite:-10, match:0})[gj] +
+                  ({close:-1, far:-2, opposite:-6, match:0})[ej];
+  const songPop = Math.round((song.pop + bonus) * (1 + effTech / 200)) + penalty;
+  return { gj, ej, bonus, penalty, songPop };
+}
+function effectChips(card) {
+  const parts = [];
+  const add = (label, v, suffix) => {
+    if (v) parts.push(`<span class="chip ${v > 0 ? 'plus' : 'minus'}">${label}${signed(v)}${suffix || ''}</span>`);
+  };
+  add('人気', card.pop); add('技術', card.tech); add('結束', card.unity); add('資金', card.funds, '万');
+  return parts.length ? `<div class="chips">${parts.join('')}</div>` : '';
+}
+function songCardHtml(song, trendGenre, trendEmotion, effTech, selected, onclick, disabled) {
+  const p = predictSong(song, trendGenre, trendEmotion, effTech);
+  const judgeChip = (label, j) =>
+    `<span class="chip ${j === 'match' ? 'plus' : j === 'close' ? 'warn' : 'minus'}">${label}: ${JUDGE_LABEL[j]}</span>`;
+  return `<button class="pcard ${selected ? 'sel' : ''}" ${disabled ? 'disabled' : ''}
+      onclick="${onclick}">
+    <div class="t">🎵 ${esc(song.name)}</div>
+    <div class="d">${esc(song.genre)} ／ ${esc(song.emotion)} ・ 基礎人気${song.pop}</div>
+    <div class="chips">${judgeChip('ジャンル', p.gj)}${judgeChip('感情', p.ej)}
+      <span class="chip ${p.songPop >= 0 ? 'plus' : 'minus'}">人気見込み ${signed(p.songPop)}</span></div>
+  </button>`;
+}
+function actionCardHtml(card, selected, onclick, disabled) {
+  return `<button class="pcard ${selected ? 'sel' : ''}" ${disabled ? 'disabled' : ''}
+      onclick="${onclick}">
+    <div class="t">🎬 ${esc(card.name)}</div>
+    <div class="d">${esc(card.description)}</div>
+    ${effectChips(card)}
+  </button>`;
+}
+function gearCardHtml(gear, opts) {
+  opts = opts || {};
+  let foot = '';
+  if (opts.purchased) foot = '<div class="chips"><span class="chip plus">購入済み・装備中</span></div>';
+  else if (opts.onBuy) {
+    const afford = opts.funds >= gear.price;
+    foot = `<button class="mini" style="margin-top:8px;width:100%" ${afford && !opts.buyDisabled ? '' : 'disabled'}
+      onclick="${opts.onBuy}">${afford ? '購入する' : '資金不足（あと' + (gear.price - opts.funds) + '万円）'}</button>`;
+  }
+  return `<div class="pcard bd-${gear.rarity}" style="cursor:default">
+    <div class="t">🎸 ${esc(gear.name)} <span class="rarity r-${gear.rarity}">${gear.rarity}</span></div>
+    <div class="d">技術+${gear.tech} ・ ${gear.price}万円</div>
+    <div class="d">${esc(gear.description)}</div>${foot}
+  </div>`;
+}
+function deltaSpan(v, suffix) {
+  return `<span class="${v > 0 ? 'plus' : v < 0 ? 'minus' : ''}">${signed(v)}${suffix || ''}</span>`;
+}
+function resultsHtml(results) {
+  if (!results || !results.length) return '';
+  const r0 = results[0];
+  let h = `<div class="card"><h2>📣 ${r0.turn}年目の結果</h2>
+    <p class="muted">流行: ${esc(r0.trend_genre)} ／ ${esc(r0.trend_emotion)}</p>`;
+  results.forEach(r => {
+    const d = r.detail, s = d.song, a = d.action;
+    h += `<div class="result">
+      <div class="head">${esc(r.display_name)}
+        人気 ${deltaSpan(r.pop_delta)}（${d.before.popularity}→${d.after.popularity}）
+        技術 ${deltaSpan(r.tech_delta)} 結束 ${deltaSpan(r.unity_delta)} 資金 ${deltaSpan(r.funds_delta, '万')}</div>
+      <div class="line">🎵「${esc(s.name)}」${esc(s.genre)}/${esc(s.emotion)}
+        ジャンル:${JUDGE_LABEL[s.genre_judge]} 感情:${JUDGE_LABEL[s.emotion_judge]}
+        → 人気 ${deltaSpan(s.song_pop)}（基礎${s.base_pop}${s.match_bonus ? ' +一致' + s.match_bonus : ''}${s.penalty ? ' ' + s.penalty : ''}、技術${d.eff_tech}で伸び補正）</div>
+      <div class="line">🎬「${esc(a.name)}」人気${signed(a.pop)} 技術${signed(a.tech)} 結束${signed(a.unity)} 資金${signed(a.funds)}万</div>
+      <div class="line">💰 収入${d.income}万 − 活動費${d.activity_cost}万
+        ${d.unity_bonus_pop ? '／ 結束ボーナス 人気' + signed(d.unity_bonus_pop) : ''}
+        ${d.funds_unity_penalty ? '／ <span class="minus">資金不足で結束-' + d.funds_unity_penalty + '</span>' : ''}</div>
+    </div>`;
+  });
+  return h + '</div>';
+}
+function standingsHtml(players) {
+  const sorted = [...players].sort((a, b) =>
+    b.popularity - a.popularity || b.eff_tech - a.eff_tech || b.unity - a.unity);
+  let h = '<table><tr><th>順位</th><th class="name">バンド</th><th>人気</th><th>技術</th><th>結束</th><th>資金</th><th>機材</th></tr>';
+  sorted.forEach((p, i) => {
+    h += `<tr><td>${['🥇','🥈','🥉'][i] || (i + 1)}</td><td class="name">${esc(p.display_name)}</td>
+      <td><b>${p.popularity}</b></td><td>${p.eff_tech}</td><td>${p.unity}</td>
+      <td>${p.funds}万</td><td class="muted">${esc(p.gear_name || '')}</td></tr>`;
+  });
+  return h + '</table>';
+}
+
+/* ===== タブ ===== */
+let activeTab = 'chicken';
+function switchTab(tab) {
+  activeTab = tab;
+  ['chicken','room','cpu'].forEach(t => {
+    $('tab-' + t).classList.toggle('active', t === tab);
+    $('pane-' + t).style.display = t === tab ? '' : 'none';
+  });
+  if (tab === 'chicken') refreshChicken();
+  if (tab === 'room') refreshRoom();
+  if (tab === 'cpu') renderCpu();
+}
+
+/* ============================================================
+   鶏育成
+   ============================================================ */
+let chickenState = null, chickenJson = '';
+const chickenToken = () => localStorage.getItem('bg_chicken_token');
+let practiceMinutes = 30;
+
+function renderChickenForms(notice) {
+  const name = esc(localStorage.getItem('bg_name') || '');
+  $('pane-chicken').innerHTML = `
+    ${notice ? `<div class="card"><p style="margin:0">${esc(notice)}</p></div>` : ''}
+    <div class="card">
+      <h2>🐔 バンドを作る</h2>
+      <p class="muted">バンドコードが発行されます。メンバーにコードを共有すると、各自のスマホから練習を記録できます。</p>
+      <label>バンド名</label><input id="cb-band" maxlength="20" placeholder="例: きなこバンド">
+      <label>あなたの表示名</label><input id="cb-name" maxlength="20" value="${name}" placeholder="例: たろう">
+      <label>パート</label><input id="cb-part" maxlength="20" list="parts" placeholder="例: ギター">
+      <button class="btn" onclick="createBand()">バンドを作って始める</button>
+    </div>
+    <div class="card">
+      <h2>🔑 バンドコードで参加</h2>
+      <label>バンドコード</label><input id="jb-code" maxlength="12" placeholder="例: ABCD-EFGH" style="text-transform:uppercase">
+      <label>あなたの表示名</label><input id="jb-name" maxlength="20" value="${name}" placeholder="例: はなこ">
+      <label>パート</label><input id="jb-part" maxlength="20" list="parts" placeholder="例: ドラム">
+      <button class="btn sub" onclick="joinBand()">参加する</button>
+    </div>
+    <datalist id="parts"><option value="ボーカル"><option value="ギター"><option value="ベース">
+      <option value="ドラム"><option value="キーボード"><option value="その他"></datalist>`;
+}
+async function createBand() {
+  try {
+    const name = $('cb-name').value.trim();
+    const r = await rpc('bg_create_band', {
+      p_band_name: $('cb-band').value.trim(), p_display_name: name, p_part: $('cb-part').value.trim() });
+    localStorage.setItem('bg_chicken_token', r.member_token);
+    localStorage.setItem('bg_name', name);
+    setChickenState(r.state);
+    toast('バンドを作成しました！コードをメンバーに共有しよう');
+  } catch (e) { handleError(e); }
+}
+async function joinBand() {
+  try {
+    const name = $('jb-name').value.trim();
+    const r = await rpc('bg_join_band', {
+      p_code: $('jb-code').value.trim(), p_display_name: name, p_part: $('jb-part').value.trim() });
+    localStorage.setItem('bg_chicken_token', r.member_token);
+    localStorage.setItem('bg_name', name);
+    setChickenState(r.state);
+    toast('参加しました！');
+  } catch (e) { handleError(e); }
+}
+function leaveBandLocal() {
+  if (!confirm('この端末のメンバー情報を消して、参加画面に戻りますか？（記録はサーバーに残ります）')) return;
+  localStorage.removeItem('bg_chicken_token');
+  chickenState = null; chickenJson = '';
+  renderChickenForms();
+}
+function setChickenState(state) {
+  chickenState = state;
+  chickenJson = JSON.stringify(state);
+  preserveInputs('pane-chicken', renderChicken);
+}
+async function refreshChicken() {
+  if (!chickenToken()) { if (!chickenState) renderChickenForms(); return; }
+  try {
+    const state = await rpc('bg_chicken_state', { p_token: chickenToken() });
+    if (JSON.stringify(state) !== chickenJson) setChickenState(state);
+  } catch (e) {
+    if (e instanceof SetupError) { handleError(e); if (!chickenState) renderChickenForms(); }
+    else if (/認証/.test(e.message)) {
+      localStorage.removeItem('bg_chicken_token'); chickenState = null; chickenJson = '';
+      renderChickenForms('メンバー情報が見つかりませんでした。バンドコードで参加し直してください。');
+    }
+  }
+}
+function renderChicken() {
+  const s = chickenState; if (!s) return;
+  const me = s.me, stage = me.stage;
+  const skin = s.items.find(i => i.id === me.equipped_skin);
+  const deco = s.items.find(i => i.id === me.equipped_deco);
+  const progress = stage.next_xp
+    ? Math.min(100, Math.round((me.xp - stage.threshold) / (stage.next_xp - stage.threshold) * 100))
+    : 100;
+  const menus = ['基礎練習','曲練習','耳コピ','リズム練習','理論・譜読み','ライブ練習','その他'];
+  let h = `
+  <div class="card">
+    <div class="flex-between"><h2 style="margin:0">🎸 ${esc(s.band.name)}</h2>
+      <button class="mini" onclick="leaveBandLocal()">退出</button></div>
+    <p class="muted" style="margin:6px 0 0">バンドコード（メンバーに共有）</p>
+    <div class="code">${fmtCode(s.band.code)}</div>
+    <button class="mini" style="width:100%" onclick="copyText('${fmtCode(s.band.code)}')">コードをコピー</button>
+  </div>
+  <div class="card">
+    <div class="chicken">${stage.emoji}${deco ? deco.emoji : ''}</div>
+    <div class="stage-name">${esc(stage.name)}</div>
+    <p class="center muted" style="margin:2px 0">
+      ${esc(me.display_name)}${me.part ? '（' + esc(me.part) + '）' : ''}の鶏
+      ${skin ? '／ ' + skin.emoji + ' ' + esc(skin.name) : ''}${deco ? '／ ' + deco.emoji + ' ' + esc(deco.name) : ''}
+    </p>
+    <div class="bar"><div style="width:${progress}%"></div></div>
+    <p class="center muted" style="margin:0">累計XP ${me.xp}${stage.next_xp ? ' ／ 次の進化まで あと' + (stage.next_xp - me.xp) + 'XP' : ' ／ 最終形態！'}</p>
+    <div class="stats">
+      <div class="stat"><div class="v">${me.points}pt</div><div class="k">ポイント</div></div>
+      <div class="stat"><div class="v">${Math.floor(me.points / 30)}回</div><div class="k">ガチャ可能</div></div>
+    </div>
+    <h3>🎼 練習を記録する（1分 = 1pt）</h3>
+    <div class="presets">${[15,30,45,60,90,120].map(m =>
+      `<button class="${practiceMinutes === m ? 'sel' : ''}" onclick="setPracticeMinutes(${m})">${m}分</button>`).join('')}</div>
+    <div class="row">
+      <div><label>時間（分）</label><input id="pr-minutes" type="number" min="1" max="600" value="${practiceMinutes}"></div>
+      <div><label>メニュー</label><select id="pr-menu">${menus.map(m => `<option>${m}</option>`).join('')}</select></div>
+    </div>
+    <p class="muted">30分でXP×1.2、60分で×1.5、120分で×2.0。連続練習日数で最大+50%ボーナス！</p>
+    <button class="btn" id="pr-btn" onclick="logPractice()">練習を記録する</button>
+    <button class="btn sub" id="gacha-btn" onclick="drawGacha()" ${me.points < 30 ? 'disabled' : ''}>
+      🎁 ガチャを引く（30pt）</button>
+    <p class="muted center">排出率 N 60% / R 27% / SR 10% / SSR 2.7% / UR 0.3%</p>
+  </div>
+  <div class="card">
+    <h2>👥 メンバーの練習量</h2>
+    <table><tr><th class="name">メンバー</th><th>鶏</th><th>今日</th><th>今週</th><th>累計</th><th>pt</th></tr>
+    ${s.members.map(m => `<tr class="${m.id === me.id ? 'me' : ''}">
+      <td class="name">${esc(m.display_name)}${m.part ? `<br><span class="muted">${esc(m.part)}</span>` : ''}</td>
+      <td title="${esc(m.stage.name)}">${m.stage.emoji}<br><span class="muted">${esc(m.stage.name)}</span></td>
+      <td>${m.today_minutes}分</td><td>${m.week_minutes}分</td><td><b>${m.total_minutes}分</b></td>
+      <td>${m.points}</td></tr>`).join('')}
+    </table>
+    <p class="muted">2〜3秒ごとに自動更新されます</p>
+  </div>
+  <div class="card">
+    <h2>🎒 スキン・デコ図鑑（タップで装備）</h2>
+    <div class="items">
+    ${s.items.map(i => {
+      const equipped = me.equipped_skin === i.id || me.equipped_deco === i.id;
+      return `<div class="item bd-${i.rarity} ${i.owned ? '' : 'locked'} ${equipped ? 'equipped' : ''}"
+        ${i.owned ? `onclick="equipItem('${i.kind}','${equipped ? '' : i.id}')" style="cursor:pointer"` : ''}>
+        <div class="em">${i.owned ? i.emoji : '❓'}</div>
+        <div class="nm">${i.owned ? esc(i.name) : '？？？'}</div>
+        <div class="rarity r-${i.rarity}">${i.rarity}</div>
+        <div class="muted">${i.kind === 'skin' ? 'スキン' : 'デコ'}${i.owned > 1 ? ' ×' + i.owned : ''}${equipped ? ' ・装備中' : ''}</div>
+      </div>`;
+    }).join('')}
+    </div>
+  </div>
+  <div class="card">
+    <h2>📝 最近の練習記録</h2>
+    ${s.recent_logs.length ? s.recent_logs.map(l =>
+      `<div class="log"><b>${esc(l.display_name)}</b> ${esc(l.menu)} ${l.minutes}分
+       <span class="muted">XP+${l.xp_gained} / ${l.points_gained}pt ・ ${esc(l.practiced_on)}</span></div>`).join('')
+      : '<p class="muted">まだ記録がありません。最初の練習を記録しよう！</p>'}
+  </div>`;
+  $('pane-chicken').innerHTML = h;
+}
+function setPracticeMinutes(m) {
+  practiceMinutes = m;
+  const input = $('pr-minutes'); if (input) input.value = m;
+  document.querySelectorAll('.presets button').forEach(b =>
+    b.classList.toggle('sel', b.textContent === m + '分'));
+}
+async function logPractice() {
+  const minutes = parseInt($('pr-minutes').value, 10);
+  if (!minutes || minutes < 1 || minutes > 600) { toast('練習時間は1〜600分で入力してください', true); return; }
+  const btn = $('pr-btn'); btn.disabled = true;
+  try {
+    const r = await rpc('bg_log_practice', {
+      p_token: chickenToken(), p_minutes: minutes,
+      p_menu: $('pr-menu').value, p_request_id: uuid() });
+    setChickenState(r.state);
+    const x = r.result;
+    toast(`記録しました！ XP+${x.xp_gained}（×${x.multiplier}${x.streak_bonus ? ' 連続' + x.streak_days + '日ボーナス' : ''}）/ ${x.points_gained}pt獲得`);
+  } catch (e) { handleError(e); }
+  finally { const b = $('pr-btn'); if (b) b.disabled = false; }
+}
+async function drawGacha() {
+  const btn = $('gacha-btn'); if (btn) btn.disabled = true;
+  try {
+    const r = await rpc('bg_draw_gacha', { p_token: chickenToken(), p_request_id: uuid() });
+    setChickenState(r.state);
+    const i = r.item;
+    showModal(`<div class="rarity r-${i.rarity}" style="font-size:20px">${i.rarity}</div>
+      <div class="em">${i.emoji}</div>
+      <h2 style="margin:4px 0">${esc(i.name)}</h2>
+      <p class="muted">${i.kind === 'skin' ? 'スキン' : 'デコ'} ・ ${esc(i.description)}</p>
+      <button class="btn" onclick="closeModal()">やった！</button>`);
+  } catch (e) { handleError(e); }
+  finally { const b = $('gacha-btn'); if (b && chickenState) b.disabled = chickenState.me.points < 30; }
+}
+async function equipItem(kind, itemId) {
+  try {
+    const r = await rpc('bg_equip_item', {
+      p_token: chickenToken(), p_kind: kind, p_item_id: itemId || null });
+    setChickenState(r.state);
+    toast(itemId ? '装備しました' : '装備を外しました');
+  } catch (e) { handleError(e); }
+}
+
+
+/* ============================================================
+   対戦部屋（友達対戦）
+   ============================================================ */
+let roomState = null, roomJson = '';
+let selSong = null, selAction = null;
+const roomToken = () => localStorage.getItem('bg_room_token');
+
+function renderRoomForms(notice) {
+  const name = esc(localStorage.getItem('bg_name') || '');
+  $('pane-room').innerHTML = `
+    ${notice ? `<div class="card"><p style="margin:0">${esc(notice)}</p></div>` : ''}
+    <div class="card">
+      <h2>🃏 対戦部屋を作る</h2>
+      <p class="muted">部屋コードを友達に共有して、最大6人で対戦できます。全員が同時にカードを出し、一斉に結果が公開されます。</p>
+      <label>あなたの表示名</label><input id="cr-name" maxlength="20" value="${name}" placeholder="例: たろう">
+      <div class="row">
+        <div><label>ターン数（年数）</label>
+          <select id="cr-turns"><option value="10">10年</option><option value="20">20年</option><option value="30">30年</option></select></div>
+        <div><label>最大人数</label>
+          <select id="cr-max">${[2,3,4,5,6].map(n => `<option value="${n}" ${n === 6 ? 'selected' : ''}>${n}人</option>`).join('')}</select></div>
+      </div>
+      <button class="btn" onclick="createRoom()">部屋を作る</button>
+    </div>
+    <div class="card">
+      <h2>🔑 部屋コードで参加</h2>
+      <label>部屋コード</label><input id="jr-code" maxlength="12" placeholder="例: ABCD-EFGH" style="text-transform:uppercase">
+      <label>あなたの表示名</label><input id="jr-name" maxlength="20" value="${name}" placeholder="例: はなこ">
+      <button class="btn sub" onclick="joinRoom()">参加する</button>
+    </div>`;
+}
+async function createRoom() {
+  try {
+    const name = $('cr-name').value.trim();
+    const r = await rpc('bg_create_room', {
+      p_display_name: name,
+      p_total_turns: parseInt($('cr-turns').value, 10),
+      p_max_players: parseInt($('cr-max').value, 10) });
+    localStorage.setItem('bg_room_token', r.player_token);
+    localStorage.setItem('bg_name', name);
+    selSong = selAction = null;
+    setRoomState(r.state);
+  } catch (e) { handleError(e); }
+}
+async function joinRoom() {
+  try {
+    const name = $('jr-name').value.trim();
+    const r = await rpc('bg_join_room', { p_code: $('jr-code').value.trim(), p_display_name: name });
+    localStorage.setItem('bg_room_token', r.player_token);
+    localStorage.setItem('bg_name', name);
+    selSong = selAction = null;
+    setRoomState(r.state);
+    toast('部屋に参加しました！ホストの開始を待とう');
+  } catch (e) { handleError(e); }
+}
+function setRoomState(state) {
+  const prevTurn = roomState && roomState.room.current_turn;
+  roomState = state;
+  roomJson = JSON.stringify(state);
+  if (prevTurn !== state.room.current_turn) { selSong = selAction = null; }
+  preserveInputs('pane-room', renderRoom);
+}
+async function refreshRoom() {
+  if (!roomToken()) { if (!roomState) renderRoomForms(); return; }
+  try {
+    const state = await rpc('bg_room_state', { p_token: roomToken() });
+    if (JSON.stringify(state) !== roomJson) setRoomState(state);
+  } catch (e) {
+    if (e instanceof SetupError) { handleError(e); if (!roomState) renderRoomForms(); }
+    else if (/認証/.test(e.message)) {
+      localStorage.removeItem('bg_room_token'); roomState = null; roomJson = '';
+      renderRoomForms('部屋の情報が見つかりませんでした（部屋が閉じられた可能性があります）。');
+    }
+  }
+}
+function renderRoom() {
+  const s = roomState; if (!s) return;
+  const room = s.room, me = s.me;
+  const mePlayer = s.players.find(p => p.id === me.id) || {};
+  let h = '';
+
+  if (room.status === 'waiting') {
+    h += `<div class="card">
+      <h2>🚪 対戦部屋（${room.total_turns}年 / 最大${room.max_players}人）</h2>
+      <p class="muted" style="margin:0">部屋コードを友達に共有しよう</p>
+      <div class="code">${fmtCode(room.code)}</div>
+      <button class="mini" style="width:100%" onclick="copyText('${fmtCode(room.code)}')">コードをコピー</button>
+      <h3>参加者 ${s.players.length} / ${room.max_players}人</h3>
+      ${s.players.map(p => `<div class="log">${p.is_host ? '👑' : '🎸'} <b>${esc(p.display_name)}</b>${p.id === me.id ? '（あなた）' : ''}</div>`).join('')}
+      ${me.is_host
+        ? `<button class="btn" onclick="startRoom()">対戦スタート！</button>
+           <p class="muted center">全員そろったら押してください（1人でも開始できます）</p>`
+        : '<p class="center muted">ホストが開始するのを待っています…</p>'}
+      <button class="btn sub" onclick="leaveRoom()">${me.is_host ? '部屋を閉じる' : '部屋を抜ける'}</button>
+    </div>`;
+  } else if (room.status === 'playing') {
+    const submitted = !!me.my_move;
+    const bought = me.shop.some(x => x.purchased);
+    h += `<div class="card">
+      <div class="trend">📅 結成${room.current_turn}年目 / ${room.total_turns}年<br>
+        今年の流行: ${esc(room.trend_genre)} ／ ${esc(room.trend_emotion)}</div>
+      <div class="stats">
+        <div class="stat"><div class="v">${me.popularity}</div><div class="k">人気</div></div>
+        <div class="stat"><div class="v">${mePlayer.eff_tech ?? me.technique}</div><div class="k">技術（機材込）</div></div>
+        <div class="stat"><div class="v">${me.unity}</div><div class="k">結束</div></div>
+        <div class="stat"><div class="v">${me.funds}万</div><div class="k">資金</div></div>
+      </div>
+      <p class="muted center" style="margin:0">装備中: ${esc(mePlayer.gear_name || '')}
+        <span class="rarity r-${mePlayer.gear_rarity || 'N'}">${mePlayer.gear_rarity || ''}</span>
+        （技術+${mePlayer.gear_tech ?? 0}）</p>
+      ${me.funds < 50 ? '<p class="center" style="color:var(--bad);font-weight:700;margin:6px 0 0">⚠️ 資金が50万円未満！結束が下がりやすく、「借金」カードが出やすくなっています</p>' : ''}
+    </div>
+    <div class="card">
+      <h2>👥 みんなの状況</h2>
+      <table><tr><th class="name">バンド</th><th>人気</th><th>技術</th><th>結束</th><th>資金</th><th>提出</th></tr>
+      ${s.players.map(p => `<tr class="${p.id === me.id ? 'me' : ''}">
+        <td class="name">${esc(p.display_name)}${p.is_host ? ' 👑' : ''}<br><span class="muted">${esc(p.gear_name)}</span></td>
+        <td><b>${p.popularity}</b></td><td>${p.eff_tech}</td><td>${p.unity}</td><td>${p.funds}万</td>
+        <td>${p.submitted ? '✅' : '…考え中'}</td></tr>`).join('')}
+      </table>
+    </div>`;
+
+    if (submitted) {
+      const song = cardById[me.my_move.song_card_id], act = cardById[me.my_move.action_card_id];
+      h += `<div class="card"><h2>✅ 提出済み</h2>
+        <p>🎵「${esc(song ? song.name : '')}」／ 🎬「${esc(act ? act.name : '')}」</p>
+        <p class="muted">全員の提出がそろうと結果が一斉公開されます。この画面のまま待ってね。</p></div>`;
+    } else if (catalog) {
+      h += `<div class="card"><h2>🎵 楽曲カードを選ぶ（1枚）</h2>
+        <div class="hand">${me.hand_song.map(id => {
+          const c = cardById[id]; if (!c) return '';
+          return songCardHtml(c, room.trend_genre, room.trend_emotion,
+            mePlayer.eff_tech ?? me.technique, selSong === id, `selectSong('${id}')`, false);
+        }).join('')}</div>
+        <h2 style="margin-top:18px">🎬 行動カードを選ぶ（1枚）</h2>
+        <div class="hand">${me.hand_action.map(id => {
+          const c = cardById[id]; if (!c) return '';
+          return actionCardHtml(c, selAction === id, `selectAction('${id}')`, false);
+        }).join('')}</div>
+        <button class="btn" id="submit-btn" onclick="submitMove()" ${selSong && selAction ? '' : 'disabled'}>
+          ${selSong && selAction ? 'この2枚で提出する' : '楽曲と行動を1枚ずつ選んでね'}</button>
+      </div>`;
+    }
+
+    if (catalog && me.shop.length) {
+      h += `<div class="card"><h2>🛒 機材ショップ（1ターンに1つまで）</h2>
+        <p class="muted">購入した機材は買い替えるまで使い続けられます。買わなかった選択肢は来年入れ替わります。</p>
+        <div class="hand">${me.shop.map(x => {
+          const g = cardById[x.gear_id]; if (!g) return '';
+          return gearCardHtml(g, { funds: me.funds, purchased: x.purchased,
+            buyDisabled: bought && !x.purchased, onBuy: `buyGear('${g.id}')` });
+        }).join('')}</div></div>`;
+    }
+    h += resultsHtml(s.last_results);
+  } else if (room.status === 'finished') {
+    const sorted = [...s.players].sort((a, b) => b.popularity - a.popularity);
+    const winner = sorted[0];
+    h += `<div class="card"><h2 class="center">🏆 最終結果（${room.total_turns}年）</h2>
+      <p class="center" style="font-size:19px;font-weight:800">
+        優勝は ${esc(winner.display_name)}！（人気${winner.popularity}）</p>
+      ${standingsHtml(s.players)}
+      <button class="btn" onclick="resetRoom()">新しい部屋で遊ぶ</button></div>`;
+    h += resultsHtml(s.last_results);
+  }
+  $('pane-room').innerHTML = h;
+}
+function selectSong(id) { selSong = id; renderRoom(); }
+function selectAction(id) { selAction = id; renderRoom(); }
+async function startRoom() {
+  try {
+    if (!catalog) await loadCatalog();
+    const r = await rpc('bg_start_room', { p_token: roomToken() });
+    setRoomState(r.state);
+    toast('対戦スタート！');
+  } catch (e) { handleError(e); }
+}
+async function submitMove() {
+  if (!selSong || !selAction) return;
+  const btn = $('submit-btn'); if (btn) btn.disabled = true;
+  try {
+    const r = await rpc('bg_submit_move', {
+      p_token: roomToken(), p_song_card_id: selSong, p_action_card_id: selAction });
+    selSong = selAction = null;
+    setRoomState(r.state);
+    toast(r.resolved ? '全員そろいました！結果を公開します' : '提出しました。全員そろうのを待とう');
+  } catch (e) { handleError(e); refreshRoom(); }
+}
+async function buyGear(gearId) {
+  try {
+    const r = await rpc('bg_buy_gear', { p_token: roomToken(), p_gear_id: gearId });
+    setRoomState(r.state);
+    toast('機材を購入して装備しました！');
+  } catch (e) { handleError(e); }
+}
+async function leaveRoom() {
+  if (!confirm(roomState && roomState.me.is_host
+      ? '部屋を閉じますか？参加者全員が退出になります。' : '部屋を抜けますか？')) return;
+  try {
+    await rpc('bg_leave_room', { p_token: roomToken() });
+    resetRoom();
+  } catch (e) { handleError(e); }
+}
+function resetRoom() {
+  localStorage.removeItem('bg_room_token');
+  roomState = null; roomJson = ''; selSong = selAction = null;
+  renderRoomForms();
+}
+
+
+/* ============================================================
+   CPU対戦（フロント内ローカル実装。計算式はサーバーと同一）
+   ============================================================ */
+let cpu = null, cpuSelSong = null, cpuSelAction = null;
+const CPU_NAMES = ['レッドホットチキンズ','たまごサンド','夜更かし同盟','ギターヒーローズ','そらまめ','爆音プリン'];
+
+function drawCardLocal(kind, funds) {
+  const pool = catalog.cards.filter(c => c.kind === kind);
+  let total = 0;
+  const weights = pool.map(c => {
+    let w = Number(c.weight);
+    if (c.id === 'action_debt' && funds < 50) w += (50 - funds) / 50 * 4;
+    total += w; return w;
+  });
+  let r = Math.random() * total;
+  for (let i = 0; i < pool.length; i++) { r -= weights[i]; if (r <= 0) return pool[i].id; }
+  return pool[pool.length - 1].id;
+}
+function genShopLocal() {
+  const pool = catalog.cards.filter(c => c.kind === 'gear' && c.shop_pool);
+  const picked = [];
+  const rest = [...pool];
+  while (picked.length < 3 && rest.length) {
+    let total = 0; rest.forEach(c => total += Number(c.weight));
+    let r = Math.random() * total, idx = 0;
+    for (let i = 0; i < rest.length; i++) { r -= Number(rest[i].weight); if (r <= 0) { idx = i; break; } }
+    picked.push(rest.splice(idx, 1)[0].id);
+  }
+  return picked;
+}
+function randomTrendLocal(exclG, exclE) {
+  let g, e, i = 0;
+  do {
+    g = catalog.genres[Math.floor(Math.random() * catalog.genres.length)].name;
+    e = catalog.emotions[Math.floor(Math.random() * catalog.emotions.length)].name;
+  } while (g === exclG && e === exclE && ++i < 10);
+  return { genre: g, emotion: e };
+}
+function newCpuPlayer(name, isCpu) {
+  return { display_name: name, isCpu, popularity: 10, technique: 10, unity: 50,
+    funds: 50, gear_id: 'gear_beginner',
+    hand_song: [1,2,3].map(() => drawCardLocal('song', 50)),
+    hand_action: [1,2,3].map(() => drawCardLocal('action', 50)),
+    shop: genShopLocal(), bought: false };
+}
+function effTech(p) { return p.technique + (cardById[p.gear_id] ? cardById[p.gear_id].tech : 0); }
+
+/* サーバー bg_resolve_turn と同一の計算 */
+function computeTurn(p, song, action, trend) {
+  const gear = cardById[p.gear_id];
+  const et = effTech(p);
+  const pr = predictSong(song, trend.genre, trend.emotion, et);
+  const unityBonus = p.unity >= 70 ? 2 : p.unity < 30 ? -3 : 0;
+  const newPop = Math.max(0, p.popularity + pr.songPop + action.pop + unityBonus);
+  const popDelta = newPop - p.popularity;
+  const newTech = Math.min(200, Math.max(0, p.technique + song.tech + action.tech));
+  const income = Math.floor(newPop / 5) + Math.max(popDelta, 0);
+  const newFunds = Math.max(-200, p.funds + income - 10 + action.funds);
+  const unityMid = Math.min(100, Math.max(0, p.unity + song.unity + action.unity));
+  const fundsPenalty = newFunds < 50 ? Math.min(10, Math.ceil((50 - newFunds) / 10)) : 0;
+  const newUnity = Math.max(0, unityMid - fundsPenalty);
+  return {
+    detail: {
+      song: { id: song.id, name: song.name, genre: song.genre, emotion: song.emotion,
+        genre_judge: pr.gj, emotion_judge: pr.ej, base_pop: song.pop,
+        match_bonus: pr.bonus, penalty: pr.penalty, song_pop: pr.songPop },
+      action: { id: action.id, name: action.name, pop: action.pop, tech: action.tech,
+        unity: action.unity, funds: action.funds },
+      gear_name: gear.name, eff_tech: et, unity_bonus_pop: unityBonus,
+      income, activity_cost: 10, funds_unity_penalty: fundsPenalty,
+      before: { popularity: p.popularity, technique: p.technique, unity: p.unity, funds: p.funds },
+      after: { popularity: newPop, technique: newTech, unity: newUnity, funds: newFunds }
+    },
+    pop_delta: popDelta, tech_delta: newTech - p.technique,
+    unity_delta: newUnity - p.unity, funds_delta: newFunds - p.funds,
+    after: { popularity: newPop, technique: newTech, unity: newUnity, funds: newFunds }
+  };
+}
+function actionScore(p, a) {
+  let s = a.pop * 2 + a.tech * 1.5 + a.unity + a.funds / 12;
+  if (a.id === 'action_debt') s = p.funds < 30 ? 6 : -20;
+  if (p.funds < 30 && a.funds > 0) s += 4;
+  if (p.unity < 35 && a.unity < 0) s -= 6;
+  return s;
+}
+function cpuChoose(p, difficulty) {
+  const noise = difficulty === 'easy' ? 999 : difficulty === 'normal' ? 7 : 2;
+  const pickBest = (ids, scoreFn) => {
+    if (difficulty === 'easy') return ids[Math.floor(Math.random() * ids.length)];
+    let best = ids[0], bestScore = -Infinity;
+    ids.forEach(id => {
+      const s = scoreFn(cardById[id]) + Math.random() * noise;
+      if (s > bestScore) { bestScore = s; best = id; }
+    });
+    return best;
+  };
+  // 機材購入
+  const affordable = p.shop.map(id => cardById[id]).filter(g => g.price <= p.funds)
+    .sort((a, b) => b.tech - a.tech);
+  if (affordable.length && !p.bought) {
+    const best = affordable[0];
+    const curTech = cardById[p.gear_id].tech;
+    let want = false;
+    if (difficulty === 'hard') want = best.tech > curTech + 2 && best.price <= p.funds - 5;
+    else if (difficulty === 'normal') want = Math.random() < 0.55 && best.tech > curTech;
+    else want = Math.random() < 0.2;
+    if (want) { p.funds -= best.price; p.gear_id = best.id; p.bought = true; }
+  }
+  return {
+    song: pickBest(p.hand_song, c =>
+      predictSong(c, cpu.trend.genre, cpu.trend.emotion, effTech(p)).songPop),
+    action: pickBest(p.hand_action, c => actionScore(p, c))
+  };
+}
+function startCpuGame() {
+  if (!catalog) { toast('カード定義を読み込み中です。少し待ってね', true); return; }
+  const difficulty = $('cpu-diff').value;
+  const opponents = parseInt($('cpu-opp').value, 10);
+  const turns = parseInt($('cpu-turns').value, 10);
+  const myName = $('cpu-name').value.trim() || 'あなたのバンド';
+  localStorage.setItem('bg_name', myName);
+  const names = [...CPU_NAMES].sort(() => Math.random() - 0.5).slice(0, opponents);
+  cpu = {
+    difficulty, totalTurns: turns, turn: 1, finished: false,
+    trend: randomTrendLocal(null, null), lastResults: [],
+    players: [newCpuPlayer(myName, false), ...names.map(n => newCpuPlayer(n, true))]
+  };
+  cpuSelSong = cpuSelAction = null;
+  renderCpu();
+}
+function cpuBuyGear(gearId) {
+  const me = cpu.players[0], g = cardById[gearId];
+  if (me.bought || me.funds < g.price) return;
+  me.funds -= g.price; me.gear_id = gearId; me.bought = true;
+  toast('機材を購入して装備しました！');
+  renderCpu();
+}
+function submitCpuTurn() {
+  if (!cpuSelSong || !cpuSelAction) return;
+  const moves = cpu.players.map((p, i) =>
+    i === 0 ? { song: cpuSelSong, action: cpuSelAction } : cpuChoose(p, cpu.difficulty));
+  const results = cpu.players.map((p, i) => {
+    const song = cardById[moves[i].song], action = cardById[moves[i].action];
+    const r = computeTurn(p, song, action, cpu.trend);
+    Object.assign(p, r.after);
+    p.hand_song.splice(p.hand_song.indexOf(moves[i].song), 1);
+    p.hand_action.splice(p.hand_action.indexOf(moves[i].action), 1);
+    return { turn: cpu.turn, display_name: p.display_name,
+      trend_genre: cpu.trend.genre, trend_emotion: cpu.trend.emotion,
+      pop_delta: r.pop_delta, tech_delta: r.tech_delta,
+      unity_delta: r.unity_delta, funds_delta: r.funds_delta, detail: r.detail };
+  });
+  cpu.lastResults = results.sort((a, b) => b.pop_delta - a.pop_delta);
+  cpuSelSong = cpuSelAction = null;
+  if (cpu.turn >= cpu.totalTurns) {
+    cpu.finished = true;
+  } else {
+    cpu.turn++;
+    cpu.trend = randomTrendLocal(cpu.trend.genre, cpu.trend.emotion);
+    cpu.players.forEach(p => {
+      p.hand_song.push(drawCardLocal('song', p.funds));
+      p.hand_action.push(drawCardLocal('action', p.funds));
+      p.shop = genShopLocal(); p.bought = false;
+    });
+  }
+  renderCpu();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function renderCpu() {
+  const pane = $('pane-cpu');
+  if (!catalog) {
+    pane.innerHTML = '<div class="card"><p>カード定義を読み込んでいます…（セットアップSQL適用後に遊べます）</p></div>';
+    return;
+  }
+  if (!cpu) {
+    const name = esc(localStorage.getItem('bg_name') || '');
+    pane.innerHTML = `<div class="card">
+      <h2>🤖 CPU対戦</h2>
+      <p class="muted">流行に合う楽曲と行動カードで人気を競うバンド対戦。機材ショップとバンド資金のやりくりも重要！</p>
+      <label>あなたのバンド名</label><input id="cpu-name" maxlength="20" value="${name}" placeholder="例: きなこバンド">
+      <div class="row">
+        <div><label>強さ</label><select id="cpu-diff">
+          <option value="easy">かんたん</option><option value="normal" selected>ふつう</option>
+          <option value="hard">つよい</option></select></div>
+        <div><label>相手の数</label><select id="cpu-opp">
+          <option value="1">1バンド</option><option value="2" selected>2バンド</option>
+          <option value="3">3バンド</option></select></div>
+        <div><label>ターン数</label><select id="cpu-turns">
+          <option value="10">10年</option><option value="20">20年</option><option value="30">30年</option></select></div>
+      </div>
+      <button class="btn" onclick="startCpuGame()">対戦スタート！</button>
+      <button class="btn sub" onclick="showCatalog()">📖 カード図鑑を見る</button>
+    </div>`;
+    return;
+  }
+  const me = cpu.players[0];
+  const playersView = cpu.players.map(p => ({ ...p, eff_tech: effTech(p),
+    gear_name: cardById[p.gear_id].name }));
+  let h = '';
+  if (cpu.finished) {
+    const sorted = [...playersView].sort((a, b) => b.popularity - a.popularity);
+    h += `<div class="card"><h2 class="center">🏆 最終結果（${cpu.totalTurns}年）</h2>
+      <p class="center" style="font-size:19px;font-weight:800">優勝は ${esc(sorted[0].display_name)}！（人気${sorted[0].popularity}）</p>
+      ${standingsHtml(playersView)}
+      <button class="btn" onclick="cpu=null;renderCpu()">もう一度遊ぶ</button></div>`;
+    h += resultsHtml(cpu.lastResults);
+    pane.innerHTML = h;
+    return;
+  }
+  h += `<div class="card">
+    <div class="trend">📅 結成${cpu.turn}年目 / ${cpu.totalTurns}年<br>
+      今年の流行: ${esc(cpu.trend.genre)} ／ ${esc(cpu.trend.emotion)}</div>
+    <div class="stats">
+      <div class="stat"><div class="v">${me.popularity}</div><div class="k">人気</div></div>
+      <div class="stat"><div class="v">${effTech(me)}</div><div class="k">技術（機材込）</div></div>
+      <div class="stat"><div class="v">${me.unity}</div><div class="k">結束</div></div>
+      <div class="stat"><div class="v">${me.funds}万</div><div class="k">資金</div></div>
+    </div>
+    <p class="muted center" style="margin:0">装備中: ${esc(cardById[me.gear_id].name)}
+      <span class="rarity r-${cardById[me.gear_id].rarity}">${cardById[me.gear_id].rarity}</span>
+      （技術+${cardById[me.gear_id].tech}）</p>
+    ${me.funds < 50 ? '<p class="center" style="color:var(--bad);font-weight:700;margin:6px 0 0">⚠️ 資金が50万円未満！結束が下がりやすく、「借金」カードが出やすくなっています</p>' : ''}
+  </div>
+  <div class="card"><h2>👥 みんなの状況</h2>
+    <table><tr><th class="name">バンド</th><th>人気</th><th>技術</th><th>結束</th><th>資金</th></tr>
+    ${playersView.map((p, i) => `<tr class="${i === 0 ? 'me' : ''}">
+      <td class="name">${esc(p.display_name)}${p.isCpu ? ' 🤖' : ''}<br><span class="muted">${esc(p.gear_name)}</span></td>
+      <td><b>${p.popularity}</b></td><td>${p.eff_tech}</td><td>${p.unity}</td><td>${p.funds}万</td></tr>`).join('')}
+    </table></div>
+  <div class="card"><h2>🎵 楽曲カードを選ぶ（1枚）</h2>
+    <div class="hand">${me.hand_song.map(id =>
+      songCardHtml(cardById[id], cpu.trend.genre, cpu.trend.emotion, effTech(me),
+        cpuSelSong === id, `cpuSelSong='${id}';renderCpu()`, false)).join('')}</div>
+    <h2 style="margin-top:18px">🎬 行動カードを選ぶ（1枚）</h2>
+    <div class="hand">${me.hand_action.map(id =>
+      actionCardHtml(cardById[id], cpuSelAction === id,
+        `cpuSelAction='${id}';renderCpu()`, false)).join('')}</div>
+    <button class="btn" onclick="submitCpuTurn()" ${cpuSelSong && cpuSelAction ? '' : 'disabled'}>
+      ${cpuSelSong && cpuSelAction ? 'この2枚で提出する' : '楽曲と行動を1枚ずつ選んでね'}</button>
+  </div>
+  <div class="card"><h2>🛒 機材ショップ（1ターンに1つまで）</h2>
+    <div class="hand">${me.shop.map(id => gearCardHtml(cardById[id], {
+      funds: me.funds, purchased: me.bought && me.gear_id === id,
+      buyDisabled: me.bought, onBuy: `cpuBuyGear('${id}')` })).join('')}</div>
+  </div>`;
+  h += resultsHtml(cpu.lastResults);
+  h += `<div class="card"><button class="btn sub" onclick="if(confirm('対戦をやめますか？')){cpu=null;renderCpu()}">対戦をやめる</button></div>`;
+  pane.innerHTML = h;
+}
+function showCatalog() {
+  if (!catalog) return;
+  const songs = catalog.cards.filter(c => c.kind === 'song');
+  const actions = catalog.cards.filter(c => c.kind === 'action');
+  const gears = catalog.cards.filter(c => c.kind === 'gear' && c.shop_pool);
+  $('pane-cpu').innerHTML = `<div class="card">
+    <div class="flex-between"><h2 style="margin:0">📖 カード図鑑</h2>
+      <button class="mini" onclick="renderCpu()">戻る</button></div>
+    <h3>🎵 楽曲カード（${songs.length}種）</h3>
+    ${songs.map(c => `<div class="log"><b>${esc(c.name)}</b>
+      <span class="muted">${esc(c.genre)}／${esc(c.emotion)} 基礎人気${c.pop}</span></div>`).join('')}
+    <h3>🎬 行動カード（${actions.length}種）</h3>
+    ${actions.map(c => `<div class="log"><b>${esc(c.name)}</b>
+      <span class="muted">人気${signed(c.pop)} 技術${signed(c.tech)} 結束${signed(c.unity)} 資金${signed(c.funds)}万</span></div>`).join('')}
+    <h3>🎸 機材カード（${gears.length}種）</h3>
+    ${gears.map(c => `<div class="log"><b>${esc(c.name)}</b>
+      <span class="rarity r-${c.rarity}">${c.rarity}</span>
+      <span class="muted">技術+${c.tech} ${c.price}万円</span></div>`).join('')}
+  </div>`;
+  window.scrollTo({ top: 0 });
+}
+
+/* ===== 初期化・ポーリング ===== */
+(async function init() {
+  renderChickenForms();
+  renderRoomForms();
+  try {
+    await loadCatalog();
+    $('setup-banner').classList.remove('show');
+  } catch (e) { handleError(e); }
+  refreshChicken();
+  refreshRoom();
+  if (activeTab === 'cpu') renderCpu();
+  setInterval(() => {
+    if (document.hidden) return;
+    if (activeTab === 'chicken') refreshChicken();
+    if (activeTab === 'room') refreshRoom();
+  }, 2500);
+})();
+
+</script>
+</body>
+</html>
