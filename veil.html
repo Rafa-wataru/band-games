@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROJECT: VEIL</title>
+<style>
+:root{--bg:#0a1128;--panel:#111c3f;--panel2:#16244f;--line:#2a3a6e;--text:#f2f4ff;
+--muted:#a9b4d8;--blue:#5ea8ff;--gold:#e8c268;--red:#ff7a8a;--green:#6fe3a5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#1b2c63,var(--bg));
+color:var(--text);font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+line-height:1.6;padding:12px;max-width:860px;margin:0 auto}
+h1{letter-spacing:.25em;text-align:center;margin:18px 0 2px;font-size:30px}
+h1 .veil{color:var(--gold)} .catch{text-align:center;color:var(--muted);margin:0 0 14px;font-size:13px}
+h2{font-size:17px;border-left:4px solid var(--gold);padding-left:8px;margin:18px 0 8px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+input,select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);
+background:#0c1633;color:var(--text);font-size:16px;margin:6px 0}
+button{background:linear-gradient(135deg,#2b4c9b,#1d3572);color:#fff;border:1px solid var(--blue);
+border-radius:10px;padding:10px 14px;font-size:15px;cursor:pointer;margin:4px 4px 4px 0}
+button:active{transform:translateY(1px)} button:disabled{opacity:.4;cursor:default}
+button.gold{background:linear-gradient(135deg,#a8842c,#7d5f16);border-color:var(--gold)}
+button.ghost{background:transparent;border-color:var(--line);color:var(--muted)}
+button.danger{background:linear-gradient(135deg,#8c2b3a,#5f1a26);border-color:var(--red)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.code{font-size:34px;letter-spacing:.35em;color:var(--gold);text-align:center;font-weight:700}
+.card{background:linear-gradient(160deg,var(--panel2),#0e1838);border:1px solid var(--line);
+border-radius:12px;padding:12px;margin:8px 0;cursor:pointer}
+.card.selected{border-color:var(--gold);box-shadow:0 0 0 2px rgba(232,194,104,.35)}
+.card .kind{font-size:11px;letter-spacing:.15em;color:var(--blue)}
+.card.secret{border-color:#7a4d8c}.card.secret .kind{color:#d8a6ff}
+.card h3{margin:2px 0 4px;font-size:16px}.card p{margin:0;color:#dbe2ff;font-size:14px}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 9px;
+font-size:12px;color:var(--muted);margin-right:5px}
+.badge.gold{color:var(--gold);border-color:var(--gold)} .badge.red{color:var(--red);border-color:var(--red)}
+.badge.green{color:var(--green);border-color:var(--green)}
+.muted{color:var(--muted);font-size:13px}.small{font-size:13px}
+.player{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:7px 2px}
+.log{font-size:13px;color:var(--muted);max-height:220px;overflow:auto}
+.log div{padding:3px 0;border-bottom:1px dashed #22315f}
+.event{background:#2a2110;border:1px solid var(--gold);border-radius:12px;padding:10px 12px;margin:10px 0}
+.goal{background:#141034;border:1px solid #5b4d9e;border-radius:12px;padding:12px}
+.topbar{position:sticky;top:0;background:rgba(10,17,40,.92);backdrop-filter:blur(6px);
+padding:8px 4px;z-index:5;border-bottom:1px solid var(--line)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1d2c5e;
+border:1px solid var(--gold);color:#fff;border-radius:12px;padding:11px 16px;display:none;
+z-index:50;max-width:92vw;text-align:center}
+.modal{display:none;position:fixed;inset:0;background:rgba(4,8,24,.78);z-index:60;
+overflow:auto;padding:14px}
+.modal.open{display:block}
+.modal .sheet{background:var(--panel);border:1px solid var(--gold);border-radius:16px;
+max-width:640px;margin:24px auto;padding:18px 18px 8px}
+.modal h2{margin-top:14px}.modal li{margin:5px 0}.modal table{width:100%;border-collapse:collapse;font-size:14px}
+.modal td{border-bottom:1px solid var(--line);padding:5px 4px}
+.win{color:var(--gold);font-weight:700}.lose{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="topbar row" style="justify-content:space-between">
+  <strong>PROJECT: <span style="color:var(--gold)">VEIL</span></strong>
+  <span id="topinfo" class="muted"></span>
+  <button class="ghost" onclick="openRules()">📖 ルール</button>
+</div>
+<div id="app"></div>
+<div id="toast"></div>
+
+<div id="rules" class="modal" onclick="if(event.target===this)closeRules()">
+ <div class="sheet">
+  <div class="row" style="justify-content:space-between">
+    <h2 style="border:none;padding:0;margin:0">📖 ルール</h2>
+    <button class="ghost" onclick="closeRules()">閉じる ✕</button>
+  </div>
+  <h2>勝利条件</h2>
+  <ul>
+    <li>全員が<b>異なる秘密と個人目標</b>を持ちます。敵・味方の陣営はありません。</li>
+    <li><b>個人目標を達成した人だけが勝者</b>です。複数勝利も、全員敗北もあります。</li>
+    <li>自分の目標は自分だけが見られます（ホストにも見えません）。</li>
+  </ul>
+  <h2>進行</h2>
+  <ul>
+    <li>4〜6人、全<b>3ラウンド</b>。ラウンド1=情報収集、2=情報戦、3=最終局面。</li>
+    <li>各ラウンド、<b>全員が「終了」を押したら</b>次へ進みます（時間切れでは進みません）。</li>
+    <li>誰かが離脱して進めないときだけ、ホストが強制進行できます。</li>
+    <li>各ラウンド開始時にイベントが1つ起きます。</li>
+  </ul>
+  <h2>行動ポイント（毎ラウンド3）</h2>
+  <table>
+    <tr><td>調査</td><td>1</td><td>カード提示</td><td>1</td></tr>
+    <tr><td>交換申請（承認側は無料）</td><td>1</td><td>カード公開</td><td>1</td></tr>
+    <tr><td>譲渡</td><td>1</td><td>封印</td><td>1</td></tr>
+    <tr><td>情報照合</td><td>1</td><td>最終推理の提出</td><td>1</td></tr>
+  </table>
+  <p class="small">特殊能力は回数制限付きで、ポイントなしで使えるものもあります。</p>
+  <h2>カード操作</h2>
+  <ul>
+    <li><b>提示</b>：相手1人だけにカードを見せます。所有権は移りません。</li>
+    <li><b>公開</b>：全員に見せます。秘密カードも公開できますが、取り消せません。</li>
+    <li><b>交換</b>：自分のカードを提示して申請し、相手が自分のカードを選んで承認すると成立します。申請中のカードはロックされます。</li>
+    <li><b>譲渡</b>：自分のカードを相手に渡します。</li>
+    <li><b>封印</b>：公開済みカードか、自分に提示されたカードだけが対象です。次のラウンド終了まで、そのカードは提示・交換・公開・照合ができません。</li>
+  </ul>
+  <h2>調査と照合</h2>
+  <ul>
+    <li><b>調査</b>：場所を選ぶと情報カードを1枚入手します。同じ場所は1人1回までで、場所の情報が尽きると調査できません。</li>
+    <li><b>照合</b>：自分のカード2枚を組み合わせます。正しい組み合わせなら新しい情報が得られ、外れるとポイントだけ消費します。</li>
+  </ul>
+  <h2>最終推理</h2>
+  <ul>
+    <li>ラウンド3で、犯人・動機・手口を選択肢から選んで提出します（1回だけ）。</li>
+    <li>提出に1ポイント必要なので、ラウンド3はポイントを残しておきましょう。</li>
+  </ul>
+  <h2>交流について</h2>
+  <ul>
+    <li><b>チャットはありません。</b>交流はカードの提示・交換・公開・譲渡・封印だけです。</li>
+    <li>カードの原文は改ざんできません。ただし、見せる相手やタイミングで駆け引きが生まれます。</li>
+    <li>誰が何をしたかは行動ログに残りますが、カードの内容は含まれません。</li>
+  </ul>
+  <p style="text-align:center"><button class="gold" onclick="closeRules()">閉じる</button></p>
+ </div>
+</div>
+
+<script>
+const SUPABASE_URL = "https://cdiassdaljxouetndvmg.supabase.co";
+const SUPABASE_KEY = "sb_publishable_M3KuqsO4zzp-VGXaMUAxsg_rM24JNZx";
+let token = localStorage.getItem("veil_token") || "";
+let S = null, selectedCard = null, collateSel = [], abilityMode = false;
+let ui = {target:"", exchangeCard:{}, culprit:"", motive:"", method:"", name:"", code:""};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const kindName = k => ({evidence:"証拠",testimony:"証言",secret:"秘密",insight:"照合情報",event:"イベント"}[k]||k);
+
+function openRules(){ $("rules").classList.add("open"); }
+function closeRules(){ $("rules").classList.remove("open"); }
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.style.display="block";
+  clearTimeout(t._h); t._h=setTimeout(()=>t.style.display="none",3600); }
+
+async function rpc(fn, args){
+  const res = await fetch(SUPABASE_URL + "/rest/v1/rpc/" + fn, {
+    method:"POST",
+    headers:{ "apikey":SUPABASE_KEY, "Content-Type":"application/json" },
+    body: JSON.stringify(args||{})
+  });
+  const data = await res.json().catch(()=>null);
+  if(!res.ok){
+    const m = (data && (data.message||data.hint)) || ("通信エラー ("+res.status+")");
+    if(res.status===404) throw new Error("セットアップSQLが未適用の可能性があります");
+    throw new Error(m);
+  }
+  return data;
+}
+async function call(fn, args){
+  try{ const r = await rpc(fn,args);
+    if(r && r.message) toast(r.message);
+    if(r && r.state) S = r.state; else if(r && r.room) S = r;
+    render(); return r;
+  }catch(e){ toast(e.message); }
+}
+async function refresh(){
+  if(!token) return;
+  try{ S = await rpc("veil_state",{p_token:token}); render(); }
+  catch(e){ /* ポーリング失敗は静かに */ }
+}
+setInterval(refresh, 2500);
+setInterval(()=>{ const el=$("elapsed"); if(el&&S&&S.room.started_at){
+  const sec=Math.max(0,Math.floor((Date.now()-new Date(S.room.started_at))/1000));
+  el.textContent = Math.floor(sec/60)+"分"+String(sec%60).padStart(2,"0")+"秒";
+}},1000);
+
+function saveUi(){
+  const t=$("targetSel"); if(t) ui.target=t.value;
+  for(const k of ["culprit","motive","method"]){ const el=$("ded_"+k); if(el) ui[k]=el.value; }
+  document.querySelectorAll("[data-excard]").forEach(el=>ui.exchangeCard[el.dataset.excard]=el.value);
+  const n=$("nameIn"); if(n) ui.name=n.value;
+  const c=$("codeIn"); if(c) ui.code=c.value;
+}
+function cardHtml(c, opts={}){
+  const sealed = S && c.sealed_through_round >= S.room.round && S.room.status==="playing";
+  return `<div class="card ${c.kind==="secret"?"secret":""} ${selectedCard===c.instance_id?"selected":""}"
+    ${opts.onclick?`onclick="${opts.onclick}"`:""}>
+    <span class="kind">${kindName(c.kind)}カード</span>
+    ${c.is_public?'<span class="badge gold">公開中</span>':""}
+    ${c.locked?'<span class="badge red">交換申請中</span>':""}
+    ${sealed?'<span class="badge red">封印中</span>':""}
+    ${opts.from?`<span class="badge">${esc(opts.from)}から提示</span>`:""}
+    ${c.owner_name&&opts.showOwner?`<span class="badge">所有: ${esc(c.owner_name)}</span>`:""}
+    <h3>${esc(c.title)}</h3><p>${esc(c.body)}</p>
+    ${opts.buttons||""}</div>`;
+}
+function render(){
+  saveUi();
+  const app=$("app");
+  if(!token || !S){ app.innerHTML = titleHtml(); $("topinfo").textContent=""; return; }
+  const r=S.room;
+  $("topinfo").textContent = r.status==="waiting" ? "ロビー" :
+    r.status==="playing" ? `ラウンド ${r.round}/3` : "結果発表";
+  if(r.status==="waiting") app.innerHTML = lobbyHtml();
+  else if(r.status==="playing") app.innerHTML = gameHtml();
+  else app.innerHTML = resultHtml();
+}
+function titleHtml(){
+  return `<h1>PROJECT: <span class="veil">VEIL</span></h1>
+  <p class="catch">真実は、カードの向こう側にある。</p>
+  <div class="panel"><h2>部屋を作る</h2>
+    <input id="nameIn" placeholder="あなたの名前" maxlength="20" value="${esc(ui.name)}">
+    <button class="gold" onclick="createRoom()">部屋を作成（ホスト）</button>
+    <p class="muted">4〜6人で遊べます。6桁の部屋コードが発行されます。</p></div>
+  <div class="panel"><h2>部屋に参加する</h2>
+    <input id="codeIn" placeholder="部屋コード（6桁）" inputmode="numeric" maxlength="6" value="${esc(ui.code)}">
+    <button onclick="joinRoom()">参加する</button>
+    <p class="muted">名前は上の入力欄のものを使います。</p></div>
+  <p style="text-align:center"><button class="ghost" onclick="openRules()">📖 まずルールを読む</button></p>
+  ${token?'<p style="text-align:center"><button class="ghost" onclick="resetToken()">保存された参加情報を消す</button></p>':""}`;
+}
+async function createRoom(){
+  saveUi(); if(!ui.name.trim()) return toast("名前を入力してください");
+  const r = await call("veil_create_room",{p_name:ui.name.trim(),p_scenario_id:"manor"});
+  if(r&&r.token){ token=r.token; localStorage.setItem("veil_token",token); S=r.state; render(); }
+}
+async function joinRoom(){
+  saveUi(); if(!ui.name.trim()) return toast("名前を入力してください");
+  if(!/^\d{6}$/.test(ui.code.trim())) return toast("部屋コードは6桁の数字です");
+  const r = await call("veil_join_room",{p_code:ui.code.trim(),p_name:ui.name.trim()});
+  if(r&&r.token){ token=r.token; localStorage.setItem("veil_token",token); S=r.state; render(); }
+}
+function resetToken(){ if(confirm("参加情報を消しますか？同じプレイヤーとして戻れなくなります。")){
+  token=""; S=null; localStorage.removeItem("veil_token"); render(); } }
+
+function lobbyHtml(){
+  const r=S.room, me=S.me;
+  const allReady = S.players.every(p=>p.ready);
+  return `<h1>PROJECT: <span class="veil">VEIL</span></h1>
+  <div class="panel"><p class="muted" style="text-align:center;margin:0">部屋コード</p>
+    <div class="code">${esc(r.code)}</div>
+    <p class="muted" style="text-align:center">このコードを参加者に伝えてください（4〜6人）</p></div>
+  <div class="panel"><h2>${esc(r.scenario_title)}「${esc(r.scenario_subtitle)}」</h2>
+    <p>${esc(r.intro)}</p></div>
+  <div class="panel"><h2>参加者（${S.players.length}人）</h2>
+    ${S.players.map(p=>`<div class="player"><span>${esc(p.name)}${p.is_host?' <span class="badge gold">ホスト</span>':""}${p.id===me.id?' <span class="badge">あなた</span>':""}</span>
+      <span class="${p.ready?"win":"muted"}">${p.ready?"準備完了":"待機中"}</span></div>`).join("")}
+    <div class="row" style="margin-top:10px">
+      <button onclick="call('veil_set_ready',{p_token:token,p_ready:${!me.ready}})">${me.ready?"準備を取り消す":"準備完了にする"}</button>
+      ${me.is_host?`<button class="gold" ${S.players.length<4||!allReady?"disabled":""}
+        onclick="if(confirm('ゲームを開始しますか？'))call('veil_start',{p_token:token})">ゲーム開始</button>`:""}
+      <button class="ghost" onclick="openRules()">📖 ルール</button>
+    </div>
+    ${me.is_host&&S.players.length<4?'<p class="muted">あと'+(4-S.players.length)+'人必要です。</p>':""}
+    ${me.is_host&&S.players.length>=4&&!allReady?'<p class="muted">全員の準備完了を待っています。</p>':""}
+    <p><button class="ghost" onclick="resetToken()">この部屋を離れる（参加情報を消す）</button></p>
+  </div>`;
+}
+
+function gameHtml(){
+  const r=S.room, me=S.me;
+  const others=S.players.filter(p=>p.id!==me.id);
+  const sel=S.my_cards.find(c=>c.instance_id===selectedCard);
+  const finishedCount=S.players.filter(p=>p.finished).length;
+  let h=`<div class="panel"><div class="row" style="justify-content:space-between">
+    <strong>ラウンド ${r.round}/3</strong>
+    <span class="badge gold">行動ポイント ${me.ap}</span>
+    <span class="muted">経過 <span id="elapsed">-</span></span></div>
+    <p class="muted" style="margin:4px 0">${esc(r.scenario_title)}「${esc(r.scenario_subtitle)}」／部屋コード ${esc(r.code)}</p>
+    ${r.event_text?`<div class="event">${esc(r.event_text)}</div>`:""}
+    <div class="row">
+      <button class="gold" ${me.finished?"disabled":""}
+        onclick="if(confirm('このラウンドを終了しますか？全員が終了すると次へ進みます。'))call('veil_finish_round',{p_token:token})">
+        ${me.finished?"終了済み（他を待っています）":"このラウンドを終了する"}</button>
+      <span class="muted">終了 ${finishedCount}/${S.players.length}人</span>
+      <button class="ghost" onclick="openRules()">📖 ルール</button>
+    </div>
+    ${me.is_host?`<p class="small muted">ホスト専用：誰かが離脱して進めないときだけ
+      <button class="danger" onclick="if(confirm('強制的に次のラウンドへ進めますか？未解決の交換申請は取り消されます。'))call('veil_force_advance',{p_token:token})">強制進行</button></p>`:""}
+  </div>`;
+
+  h+=`<div class="panel"><h2>あなたの立場</h2>
+    <p><strong>${esc(me.role_name)}</strong>（${esc(me.role_title)}）</p>
+    <p class="small">${esc(me.profile||"")}</p>
+    <div class="goal"><span class="badge gold">個人目標</span>
+      <strong>${esc(me.goal?me.goal.title:"")}</strong>
+      <p style="margin:4px 0">${esc(me.goal?me.goal.text:"")}</p>
+      <p class="muted" style="margin:0">目標はあなただけが見られます。達成した人だけが勝者です。</p></div>
+    <p class="small"><span class="badge">特殊能力</span><strong>${esc(me.ability_name||"")}</strong>
+      （残り${me.ability_uses_left}回）<br>${esc(me.ability_text||"")}</p>
+    ${abilityHtml(others)}
+  </div>`;
+
+  h+=`<div class="panel"><h2>プレイヤー</h2>
+    ${S.players.map(p=>`<div class="player"><span>${esc(p.name)}${p.is_host?' <span class="badge gold">ホスト</span>':""}
+      <span class="muted">${esc(p.role_name||"")}（${esc(p.role_title||"")}）</span></span>
+      <span class="muted">手札${p.hand_count}枚 / AP${p.ap}${p.finished?' / <span class="win">終了</span>':""}</span></div>`).join("")}
+  </div>`;
+
+  if(S.exchanges_in.length){
+    h+=`<div class="panel"><h2>交換の申請が届いています</h2>`;
+    for(const e of S.exchanges_in){
+      h+=`<p><strong>${esc(e.from_name)}</strong> から交換申請（提示されたカード）</p>`
+        + cardHtml(e.offered)
+        + `<label class="small">交換に出す自分のカード</label>
+           <select data-excard="${e.id}">
+             ${S.my_cards.filter(c=>!c.is_public&&!c.locked).map(c=>
+               `<option value="${c.instance_id}" ${ui.exchangeCard[e.id]===c.instance_id?"selected":""}>${esc(c.title)}（${kindName(c.kind)}）</option>`).join("")}
+           </select>
+           <div class="row">
+             <button class="gold" onclick="respondExchange('${e.id}',true)">このカードで承認</button>
+             <button class="danger" onclick="respondExchange('${e.id}',false)">拒否</button>
+           </div>`;
+    }
+    h+=`</div>`;
+  }
+  if(S.exchanges_out.length){
+    h+=`<div class="panel"><h2>申請中の交換</h2>
+      ${S.exchanges_out.map(e=>`<p class="small">${esc(e.to_name)} へ「${esc(e.offered.title)}」で申請中（相手の応答待ち）</p>`).join("")}</div>`;
+  }
+
+  h+=`<div class="panel"><h2>あなたの手札（タップで選択）</h2>
+    ${S.my_cards.length?S.my_cards.map(c=>cardHtml(c,{onclick:`selectCard('${c.instance_id}')`})).join("")
+      :'<p class="muted">手札がありません。</p>'}
+    <label class="small">相手を選ぶ（提示・交換・譲渡用）</label>
+    <select id="targetSel">${others.map(p=>`<option value="${p.id}" ${ui.target===p.id?"selected":""}>${esc(p.name)}（${esc(p.role_name||"")}）</option>`).join("")}</select>
+    <div class="row">
+      <button ${!sel||me.finished?"disabled":""} onclick="cardAction('present')">提示（1）</button>
+      <button ${!sel||me.finished?"disabled":""} onclick="cardAction('exchange')">交換申請（1）</button>
+      <button ${!sel||me.finished?"disabled":""} onclick="cardAction('give')">譲渡（1）</button>
+      <button ${!sel||me.finished?"disabled":""} onclick="publishCard()">公開（1）</button>
+    </div>
+    ${abilityMode?'<p class="small" style="color:var(--gold)">能力モード：次の対象操作がポイントなしになります。</p>':""}
+    <h2>情報照合（1）</h2>
+    <p class="muted">自分のカードを2枚選んで照合します。外れるとポイントだけ消費します。</p>
+    ${S.combo_hints.map(x=>`<span class="badge">${esc(x)}</span>`).join("")}
+    <div>${S.my_cards.map(c=>`<button class="ghost" onclick="toggleCollate('${c.instance_id}')">
+      ${collateSel.includes(c.instance_id)?"☑":"☐"} ${esc(c.title)}</button>`).join("")}</div>
+    <button ${collateSel.length!==2||me.finished?"disabled":""} onclick="collate()">選んだ2枚を照合する</button>
+  </div>`;
+
+  h+=`<div class="panel"><h2>調査（1）</h2>
+    ${S.locations.map(l=>{
+      const locked=l.unlock_round>r.round;
+      return `<div class="player"><span><strong>${esc(l.name)}</strong>
+        <span class="muted">${esc(l.description)}</span><br>
+        <span class="muted">${locked?"ラウンド"+l.unlock_round+"で解放":"残り情報 "+l.remaining+"件"}${l.investigated?" / 調査済み":""}</span></span>
+        <button ${locked||l.investigated||l.remaining===0||me.finished?"disabled":""}
+          onclick="investigate('${l.id}')">調査</button></div>`;}).join("")}
+  </div>`;
+
+  if(S.presented_to_me.length){
+    h+=`<div class="panel"><h2>あなたに提示されたカード</h2>
+      ${S.presented_to_me.map(c=>cardHtml(c,{from:c.from_name,showOwner:true,
+        buttons:sealButton(c)})).join("")}</div>`;
+  }
+  h+=`<div class="panel"><h2>公開情報</h2>
+    ${S.public_cards.length?S.public_cards.map(c=>cardHtml(c,{showOwner:true,buttons:sealButton(c)})).join("")
+      :'<p class="muted">まだ公開された情報はありません。</p>'}</div>`;
+
+  if(r.round===3){
+    h+=`<div class="panel"><h2>最終推理（提出に1ポイント・1回だけ）</h2>`;
+    if(me.deduction){
+      h+=`<p>提出済み：犯人「${esc(me.deduction.culprit)}」／動機「${esc(me.deduction.motive)}」／手口「${esc(me.deduction.method)}」</p>`;
+    }else{
+      for(const [k,label] of [["culprit","犯人"],["motive","動機"],["method","手口"]]){
+        h+=`<label class="small">${label}</label><select id="ded_${k}">
+          ${(r.options[k]||[]).map(o=>`<option ${ui[k]===o?"selected":""}>${esc(o)}</option>`).join("")}</select>`;
+      }
+      h+=`<button class="gold" ${me.finished?"disabled":""} onclick="submitDeduction()">最終推理を提出する</button>
+          <p class="muted">提出後は変更できません。全員がラウンドを終了すると結果発表です。</p>`;
+    }
+    h+=`</div>`;
+  }
+
+  h+=`<div class="panel"><h2>行動ログ</h2><div class="log">
+    ${S.logs.map(g=>`<div>[R${g.round}] ${esc(g.text)}</div>`).join("")||'<div>まだありません。</div>'}
+    </div><p class="muted">ログにカードの内容は含まれません。参加情報はこのブラウザに保存されるので、履歴やサイトデータを消すと戻れなくなります。</p></div>`;
+  return h;
+}
+function sealButton(c){
+  const sealed=c.sealed_through_round>=S.room.round;
+  return `<div class="row"><button class="ghost" ${sealed||S.me.finished?"disabled":""}
+    onclick="sealCard('${c.instance_id}')">${sealed?"封印中":"封印する（1）"}</button></div>`;
+}
+function abilityHtml(others){
+  const me=S.me; if(!me.ability_type||me.ability_uses_left<=0) return "";
+  if(me.ability_type==="extra_ap")
+    return `<button onclick="call('veil_action',{p_token:token,p_action:'ability',p_params:{}})">能力を使う：行動ポイント+1</button>`;
+  if(me.ability_type==="peek")
+    return `<div class="row"><select id="peekSel" style="flex:1">${others.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select>
+      <button onclick="peek()">能力を使う：手札の種類を確認</button></div>`;
+  if(me.ability_type==="unseal"){
+    const sealed=[...S.public_cards,...S.presented_to_me,...S.my_cards]
+      .filter(c=>c.sealed_through_round>=S.room.round);
+    if(!sealed.length) return '<p class="muted small">封印中のカードがありません。</p>';
+    return `<div class="row"><select id="unsealSel" style="flex:1">${sealed.map(c=>`<option value="${c.instance_id}">${esc(c.title)}</option>`).join("")}</select>
+      <button onclick="unseal()">能力を使う：封印を解く</button></div>`;
+  }
+  const label={free_present:"次の提示が無料",free_investigate:"次の調査が無料",free_collate:"次の照合が無料"}[me.ability_type];
+  return `<button onclick="abilityMode=!abilityMode;render()">${abilityMode?"能力モードを解除":"能力を使う："+label}</button>`;
+}
+function selectCard(id){ selectedCard = selectedCard===id?null:id; render(); }
+function toggleCollate(id){
+  collateSel = collateSel.includes(id)?collateSel.filter(x=>x!==id):[...collateSel,id].slice(-2);
+  render();
+}
+function act(action, params){
+  const useAbility = abilityMode && ["present","investigate","collate"].includes(action);
+  abilityMode=false;
+  return call("veil_action",{p_token:token,p_action:useAbility?"ability":action,p_params:params});
+}
+function cardAction(action){
+  saveUi(); if(!selectedCard) return toast("カードを選んでください");
+  if(action==="exchange" && !confirm("交換を申請しますか？相手にはこのカードが見えます。申請中はロックされます。")) return;
+  act(action,{instance_id:selectedCard,target_id:ui.target});
+}
+function publishCard(){
+  const c=S.my_cards.find(x=>x.instance_id===selectedCard);
+  if(c&&c.kind==="secret"&&!confirm("秘密カードを全員に公開しますか？取り消せません。")) return;
+  if(!confirm("このカードを全員に公開しますか？")) return;
+  act("publish",{instance_id:selectedCard});
+}
+function sealCard(id){
+  if(!confirm("このカードを封印しますか？次のラウンド終了まで提示・交換・公開・照合ができなくなります。")) return;
+  act("seal",{instance_id:id});
+}
+function investigate(loc){ act("investigate",{location_id:loc}); }
+function collate(){ act("collate",{instance_a:collateSel[0],instance_b:collateSel[1]}); collateSel=[]; }
+function peek(){ call("veil_action",{p_token:token,p_action:"ability",p_params:{target_id:$("peekSel").value}}); }
+function unseal(){ call("veil_action",{p_token:token,p_action:"ability",p_params:{instance_id:$("unsealSel").value}}); }
+function respondExchange(id,accept){
+  saveUi();
+  const inst = accept ? ui.exchangeCard[id] : null;
+  if(accept&&!inst) return toast("交換に出すカードを選んでください");
+  call("veil_respond_exchange",{p_token:token,p_exchange_id:id,p_accept:accept,p_instance_id:inst});
+}
+function submitDeduction(){
+  saveUi();
+  if(!confirm("最終推理を提出しますか？変更できません。")) return;
+  act("deduction",{culprit:ui.culprit||$("ded_culprit").value,
+    motive:ui.motive||$("ded_motive").value,method:ui.method||$("ded_method").value});
+}
+function resultHtml(){
+  const res=S.results;
+  return `<h1>PROJECT: <span class="veil">VEIL</span></h1>
+  <div class="panel"><h2>真相</h2><p>${esc(res?res.truth_text:"")}</p>
+    ${res?`<p class="small">犯人：${esc(res.answer.culprit)}／動機：${esc(res.answer.motive)}／手口：${esc(res.answer.method)}</p>`:""}</div>
+  <div class="panel"><h2>結果発表</h2>
+    ${res?res.players.map(p=>`<div class="card">
+      <span class="${p.achieved?"win":"lose"}">${p.achieved?"🏆 勝者":"敗北"}</span>
+      <h3>${esc(p.name)}（${esc(p.role_name)}・${esc(p.role_title)}）</h3>
+      <p class="small"><strong>目標「${esc(p.goal?p.goal.title:"")}」</strong>：${esc(p.goal?p.goal.text:"")}<br>
+      判定：${esc(p.reason||"")}</p>
+      <p class="small"><strong>秘密「${esc(p.secret?p.secret.title:"")}」</strong>：${esc(p.secret?p.secret.body:"")}</p>
+      ${p.deduction?`<p class="small muted">最終推理：${esc(p.deduction.culprit)}／${esc(p.deduction.motive)}／${esc(p.deduction.method)}</p>`
+        :'<p class="small muted">最終推理：未提出</p>'}
+    </div>`).join(""):""}
+    <div class="row"><button class="ghost" onclick="openRules()">📖 ルール</button>
+    <button class="gold" onclick="resetToken()">タイトルへ戻る</button></div>
+  </div>`;
+}
+render();
+if(token) refresh();
+</script>
+</body>
+</html>
