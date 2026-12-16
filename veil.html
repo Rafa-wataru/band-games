@@ -78,7 +78,8 @@ max-width:640px;margin:24px auto;padding:18px 18px 8px}
   </ul>
   <h2>進行</h2>
   <ul>
-    <li>4〜6人、全<b>3ラウンド</b>。ラウンド1=情報収集、2=情報戦、3=最終局面。</li>
+    <li>1〜6人、全<b>3ラウンド</b>。ラウンド1=情報収集、2=情報戦、3=最終局面。</li>
+    <li><b>4人未満で開始すると、不足分をCPUが補充して合計4人</b>で始まります。CPUも秘密と個人目標を持ち、勝者になることがあります。CPUへの交換申請には自動で応答します。</li>
     <li>各ラウンド、<b>全員が「終了」を押したら</b>次へ進みます（時間切れでは進みません）。</li>
     <li>誰かが離脱して進めないときだけ、ホストが強制進行できます。</li>
     <li>各ラウンド開始時にイベントが1つ起きます。</li>
@@ -203,7 +204,7 @@ function titleHtml(){
   <div class="panel"><h2>部屋を作る</h2>
     <input id="nameIn" placeholder="あなたの名前" maxlength="20" value="${esc(ui.name)}">
     <button class="gold" onclick="createRoom()">部屋を作成（ホスト）</button>
-    <p class="muted">4〜6人で遊べます。6桁の部屋コードが発行されます。</p></div>
+    <p class="muted">1〜6人で遊べます（4人未満の場合はCPUが補充されます）。6桁の部屋コードが発行されます。</p></div>
   <div class="panel"><h2>部屋に参加する</h2>
     <input id="codeIn" placeholder="部屋コード（6桁）" inputmode="numeric" maxlength="6" value="${esc(ui.code)}">
     <button onclick="joinRoom()">参加する</button>
@@ -227,24 +228,24 @@ function resetToken(){ if(confirm("参加情報を消しますか？同じプレ
 
 function lobbyHtml(){
   const r=S.room, me=S.me;
-  const allReady = S.players.every(p=>p.ready);
+  const allReady = S.players.filter(p=>!p.is_host).every(p=>p.ready);
   return `<h1>PROJECT: <span class="veil">VEIL</span></h1>
   <div class="panel"><p class="muted" style="text-align:center;margin:0">部屋コード</p>
     <div class="code">${esc(r.code)}</div>
-    <p class="muted" style="text-align:center">このコードを参加者に伝えてください（4〜6人）</p></div>
+    <p class="muted" style="text-align:center">このコードを参加者に伝えてください（1〜6人。4人未満の場合はCPUが補充されます）</p></div>
   <div class="panel"><h2>${esc(r.scenario_title)}「${esc(r.scenario_subtitle)}」</h2>
     <p>${esc(r.intro)}</p></div>
   <div class="panel"><h2>参加者（${S.players.length}人）</h2>
-    ${S.players.map(p=>`<div class="player"><span>${esc(p.name)}${p.is_host?' <span class="badge gold">ホスト</span>':""}${p.id===me.id?' <span class="badge">あなた</span>':""}</span>
+    ${S.players.map(p=>`<div class="player"><span>${esc(p.name)}${p.is_cpu?' <span class="badge">🤖 CPU</span>':""}${p.is_host?' <span class="badge gold">ホスト</span>':""}${p.id===me.id?' <span class="badge">あなた</span>':""}</span>
       <span class="${p.ready?"win":"muted"}">${p.ready?"準備完了":"待機中"}</span></div>`).join("")}
     <div class="row" style="margin-top:10px">
       <button onclick="call('veil_set_ready',{p_token:token,p_ready:${!me.ready}})">${me.ready?"準備を取り消す":"準備完了にする"}</button>
-      ${me.is_host?`<button class="gold" ${S.players.length<4||!allReady?"disabled":""}
+      ${me.is_host?`<button class="gold" ${S.players.length<1||!allReady?"disabled":""}
         onclick="if(confirm('ゲームを開始しますか？'))call('veil_start',{p_token:token})">ゲーム開始</button>`:""}
       <button class="ghost" onclick="openRules()">📖 ルール</button>
     </div>
-    ${me.is_host&&S.players.length<4?'<p class="muted">あと'+(4-S.players.length)+'人必要です。</p>':""}
-    ${me.is_host&&S.players.length>=4&&!allReady?'<p class="muted">全員の準備完了を待っています。</p>':""}
+    ${me.is_host&&S.players.length<4?'<p class="muted">このまま開始すると、CPUが'+(4-S.players.length)+'人補充されて合計4人で始まります。</p>':""}
+    ${me.is_host&&!allReady?'<p class="muted">全員の準備完了を待っています。</p>':""}
     <p><button class="ghost" onclick="resetToken()">この部屋を離れる（参加情報を消す）</button></p>
   </div>`;
 }
@@ -284,7 +285,7 @@ function gameHtml(){
   </div>`;
 
   h+=`<div class="panel"><h2>プレイヤー</h2>
-    ${S.players.map(p=>`<div class="player"><span>${esc(p.name)}${p.is_host?' <span class="badge gold">ホスト</span>':""}
+    ${S.players.map(p=>`<div class="player"><span>${esc(p.name)}${p.is_cpu?' <span class="badge">🤖 CPU</span>':""}${p.is_host?' <span class="badge gold">ホスト</span>':""}
       <span class="muted">${esc(p.role_name||"")}（${esc(p.role_title||"")}）</span></span>
       <span class="muted">手札${p.hand_count}枚 / AP${p.ap}${p.finished?' / <span class="win">終了</span>':""}</span></div>`).join("")}
   </div>`;
@@ -440,7 +441,7 @@ function resultHtml(){
     ${res?`<p class="small">犯人：${esc(res.answer.culprit)}／動機：${esc(res.answer.motive)}／手口：${esc(res.answer.method)}</p>`:""}</div>
   <div class="panel"><h2>結果発表</h2>
     ${res?res.players.map(p=>`<div class="card">
-      <span class="${p.achieved?"win":"lose"}">${p.achieved?"🏆 勝者":"敗北"}</span>
+      <span class="${p.achieved?"win":"lose"}">${p.achieved?"🏆 勝者":"敗北"}</span>${p.is_cpu?' <span class="badge">🤖 CPU</span>':""}
       <h3>${esc(p.name)}（${esc(p.role_name)}・${esc(p.role_title)}）</h3>
       <p class="small"><strong>目標「${esc(p.goal?p.goal.title:"")}」</strong>：${esc(p.goal?p.goal.text:"")}<br>
       判定：${esc(p.reason||"")}</p>
