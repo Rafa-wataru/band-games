@@ -153,9 +153,17 @@ box-shadow:0 24px 60px rgba(0,0,0,.75),0 0 34px rgba(233,196,106,.18)}
 .modal table{width:100%;border-collapse:collapse;font-size:14px}
 .modal td{border-bottom:1px solid var(--line);padding:6px 4px;vertical-align:top}
 .modal td:first-child{white-space:nowrap;color:var(--gold)}
-table.settings{width:100%;border-collapse:collapse;font-size:13px}
-table.settings td,table.settings th{border-bottom:1px solid var(--line);padding:4px 3px;text-align:left}
-table.settings input[type=number]{width:58px;padding:5px;font-size:14px}
+.settings-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.settings{width:100%;min-width:430px;border-collapse:collapse;font-size:13px}
+table.settings td,table.settings th{border-bottom:1px solid var(--line);padding:5px 3px;text-align:left;vertical-align:middle}
+table.settings th{font-size:12px;color:var(--gold);white-space:nowrap}
+table.settings input[type=number]{width:56px;padding:5px;font-size:14px}
+table.settings tr.faction-head td{background:rgba(233,196,106,.10);color:var(--gold);font-weight:700;font-size:12.5px;padding:7px 3px 4px}
+table.settings .share{display:block;font-size:11px;color:#aab3d4;white-space:nowrap;margin-top:2px}
+table.settings .must{font-size:10.5px;color:#0d1230;background:var(--gold);border-radius:8px;padding:1px 6px;margin-left:4px;white-space:nowrap;font-weight:700}
+.settings-help{font-size:12.5px;line-height:1.65;color:#c6cdea;background:rgba(20,26,56,.55);
+border:1px solid var(--line);border-radius:10px;padding:8px 11px;margin:8px 0}
+.settings-help b{color:var(--gold)}
 .win{color:var(--gold);font-weight:800;font-size:25px;text-align:center;
 text-shadow:0 0 22px rgba(233,196,106,.75)}
 .lose{color:#aab3d4;font-weight:700;font-size:21px;text-align:center}
@@ -231,7 +239,7 @@ text-shadow:0 0 22px rgba(233,196,106,.75)}
   <h2>その他</h2>
   <ul>
     <li>朝の発表では死亡者と役職が公開されます（死因は非公開、掃除屋に隠された人は「不明」）。処刑された人の役職も公開されます。</li>
-    <li>ロビーで第三陣営や各役職のON/OFF、出現ウェイト、上限を設定できます。占い師と人狼はONなら毎試合登場します。</li>
+    <li>ロビーで役職の登場を設定できます。<b>登場する？（ON/OFF）</b>は登場候補に入れるか、<b>出やすさ（ウェイト）</b>は大きいほど選ばれやすい相対的な値（2は1の約2倍出やすく、0はほぼ出ません）、<b>最大人数</b>はその役職が最大何人まで出るかです。抽選は陣営ごとの人数枠の中で行われ、占い師と人狼はONなら毎試合必ず1人登場します。第三陣営は全体で最大1人です。</li>
     <li>人数別配分：6人=市民4/人狼2、8人=5/2/第三1、10人=6/3/1、12人=7/4/1 など。6人のときは第三陣営は登場しません。</li>
   </ul>
   <p style="text-align:center"><button class="gold" onclick="closeRules()">閉じる</button></p>
@@ -327,6 +335,7 @@ function render(){
   else if(r.status==="playing") app.innerHTML = gameHtml();
   else app.innerHTML = resultHtml();
   restoreInputs();
+  updateRoleShares();
   const chat=$("chatbox"); if(chat) chat.scrollTop = chat.scrollHeight;
 }
 
@@ -377,17 +386,32 @@ function lobbyHtml(){
   const r=S.room, me=S.me, a=r.allocation;
   let settingsHtml = "";
   if(me.is_host){
-    const rows = ROLE_ORDER.map(role=>{
-      const s = r.settings.roles[role] || {on:true,weight:1,cap:1};
-      return `<tr><td>${ROLE_NAMES[role]}</td>
-        <td><input type="checkbox" id="set_${role}_on" data-save ${s.on?"checked":""}></td>
-        <td><input type="number" id="set_${role}_weight" data-save min="0" max="10" step="0.5" value="${s.weight}"></td>
-        <td><input type="number" id="set_${role}_cap" data-save min="0" max="99" value="${s.cap}"></td></tr>`;
+    const FACTIONS = [
+      {label:"市民陣営", roles:["citizen","baka","seer","medium","watcher","knight","doctor"]},
+      {label:"人狼陣営", roles:["wolf","madman","sniper","cleaner"]},
+      {label:"第三陣営（全体で1人まで）", roles:["fox","avenger","jester","bomber"]}
+    ];
+    const rows = FACTIONS.map(f=>{
+      const head = `<tr class="faction-head"><td colspan="4">${f.label}</td></tr>`;
+      const body = f.roles.map(role=>{
+        const s = r.settings.roles[role] || {on:true,weight:1,cap:1};
+        const must = (role==="seer"||role==="wolf") ? '<span class="must">必ず登場</span>' : "";
+        return `<tr><td>${ROLE_NAMES[role]}${must}<span class="share" id="share_${role}"></span></td>
+          <td><input type="checkbox" id="set_${role}_on" data-save ${s.on?"checked":""} onchange="updateRoleShares()"></td>
+          <td><input type="number" id="set_${role}_weight" data-save min="0" max="10" step="0.5" value="${s.weight}" oninput="updateRoleShares()"></td>
+          <td><input type="number" id="set_${role}_cap" data-save min="0" max="99" value="${s.cap}"></td></tr>`;
+      }).join("");
+      return head + body;
     }).join("");
     settingsHtml = `<div class="panel"><h2>ゲーム設定（ホスト）</h2>
       <label><input type="checkbox" id="set_third_on" data-save ${r.settings.third_on?"checked":""}> 第三陣営を登場させる</label>
-      <p class="muted">6人のときは配分の都合で第三陣営は登場しません。占い師と人狼はONなら毎試合登場します。</p>
-      <table class="settings"><tr><th>役職</th><th>ON</th><th>ウェイト</th><th>上限</th></tr>${rows}</table>
+      <div class="settings-help">
+        <b>登場する？（ON/OFF）</b>：登場候補に入れるかどうか。OFFの役職は出ません。<br>
+        <b>出やすさ（ウェイト）</b>：大きいほど選ばれやすい相対的な値です。2は1の約2倍出やすく、0はほぼ出ません。各行の「割合の目安」は、同じ陣営のON役職の中でのウェイトの割合です。<br>
+        <b>最大人数</b>：その役職が最大何人まで出るかです。<br>
+        抽選は陣営ごとの人数枠の中で行われます。占い師と人狼はONなら毎試合必ず1人登場します。第三陣営は全体で最大1人で、6人のときは配分の都合で登場しません。
+      </div>
+      <div class="settings-wrap"><table class="settings"><tr><th>役職</th><th>登場する？<br>（ON/OFF）</th><th>出やすさ<br>（ウェイト）</th><th>最大人数</th></tr>${rows}</table></div>
       <button onclick="saveSettings()">設定を保存</button></div>`;
   } else {
     settingsHtml = `<div class="panel"><h2>ゲーム設定</h2>
@@ -411,6 +435,25 @@ function lobbyHtml(){
     ${me.is_host?'<p class="muted">全員が準備完了したら開始できます（ホスト自身は開始操作で兼ねます）。</p>':""}
   </div>
   ${settingsHtml}`;
+}
+function updateRoleShares(){
+  const groups = [["citizen","baka","seer","medium","watcher","knight","doctor"],
+    ["wolf","madman","sniper","cleaner"],["fox","avenger","jester","bomber"]];
+  for(const group of groups){
+    let total = 0;
+    for(const role of group){
+      const onEl = $("set_"+role+"_on"), wEl = $("set_"+role+"_weight");
+      if(onEl && wEl && onEl.checked) total += parseFloat(wEl.value)||0;
+    }
+    for(const role of group){
+      const el = $("share_"+role); if(!el) continue;
+      const onEl = $("set_"+role+"_on"), wEl = $("set_"+role+"_weight");
+      if(!onEl || !onEl.checked){ el.textContent = "割合の目安：—（OFF）"; continue; }
+      if(role==="seer" || role==="wolf"){ el.textContent = "割合の目安：—（必ず1人登場）"; continue; }
+      const w = parseFloat(wEl.value)||0;
+      el.textContent = "割合の目安：" + (total>0 ? Math.round(w/total*100) : 0) + "%";
+    }
+  }
 }
 async function saveSettings(){
   const settings = {third_on: $("set_third_on").checked, roles:{}};
