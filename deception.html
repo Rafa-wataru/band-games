@@ -212,6 +212,7 @@ text-shadow:0 0 22px rgba(233,196,106,.75)}
   <h2>進行</h2>
   <ul>
     <li>6〜12人。<b>6人未満で開始するとCPUが補充</b>されて合計6人で始まります。</li>
+    <li>ロビーでホストが<b>CPU追加人数</b>を選べます。「自動」は合計6人になるまで補充、数値を選ぶとその人数のCPUが追加されます（合計6〜12人の範囲で開始できます）。</li>
     <li>初日昼は自己紹介のみ（投票なし）→ 夜 → 朝の発表 → 昼の話し合い → 投票 → 夜…と繰り返します。</li>
     <li>昼のチャットは生存者全員、夜はチャットなし。死亡者は死亡者同士で話せます。</li>
     <li>夜は能力を持つ全員が行動を確定すると処理されます。確定後は変更できません。「使わない」も選べます。</li>
@@ -336,6 +337,7 @@ function render(){
   else app.innerHTML = resultHtml();
   restoreInputs();
   updateRoleShares();
+  updateCpuPreview();
   const chat=$("chatbox"); if(chat) chat.scrollTop = chat.scrollHeight;
 }
 
@@ -346,7 +348,7 @@ function titleHtml(){
   <div class="panel"><h2>部屋を作る</h2>
     <input type="text" id="nameIn" data-save placeholder="あなたの名前" maxlength="20">
     <button class="gold" onclick="createRoom()">部屋を作る</button>
-    <p class="muted">人数が6人未満でも、不足分をCPUが補充して開始できます。1人でも遊べます。</p>
+    <p class="muted">人数が6人未満でも、不足分をCPUが補充して開始できます。ロビーでCPUの追加人数も選べます。1人でも遊べます。</p>
   </div>
   <div class="panel"><h2>部屋に参加する</h2>
     <input type="text" id="codeIn" data-save placeholder="6桁の部屋コード" maxlength="6" inputmode="numeric">
@@ -384,6 +386,12 @@ function playersHtml(showReady){
 
 function lobbyHtml(){
   const r=S.room, me=S.me, a=r.allocation;
+  const cpuSetting = (r.settings && r.settings.cpu_count!==undefined)
+    ? r.settings.cpu_count : null;
+  const cpuPlanned = r.cpu_fill||0, totalPlanned = r.total_count ?? (r.human_count+cpuPlanned);
+  const totalOk = totalPlanned>=6 && totalPlanned<=12;
+  const cpuSettingLabel = cpuSetting===null || cpuSetting===undefined
+    ? "自動（合計6人になるまで補充）" : `CPUを${cpuSetting}人追加`;
   let settingsHtml = "";
   if(me.is_host){
     const FACTIONS = [
@@ -403,7 +411,14 @@ function lobbyHtml(){
       }).join("");
       return head + body;
     }).join("");
+    const cpuOptions = [`<option value="auto" ${cpuSetting===null||cpuSetting===undefined?"selected":""}>自動（合計6人になるまで補充）</option>`]
+      .concat(Array.from({length:12},(_,i)=>
+        `<option value="${i}" ${cpuSetting===i?"selected":""}>CPUを${i}人追加</option>`)).join("");
     settingsHtml = `<div class="panel"><h2>ゲーム設定（ホスト）</h2>
+      <label>CPU追加人数：
+        <select id="set_cpu_count" data-save onchange="updateCpuPreview()">${cpuOptions}</select>
+      </label>
+      <p class="small" id="cpu_preview" style="margin:2px 0 8px"></p>
       <label><input type="checkbox" id="set_third_on" data-save ${r.settings.third_on?"checked":""}> 第三陣営を登場させる</label>
       <div class="settings-help">
         <b>登場する？（ON/OFF）</b>：登場候補に入れるかどうか。OFFの役職は出ません。<br>
@@ -415,20 +430,24 @@ function lobbyHtml(){
       <button onclick="saveSettings()">設定を保存</button></div>`;
   } else {
     settingsHtml = `<div class="panel"><h2>ゲーム設定</h2>
-      <p class="small">第三陣営：${r.settings.third_on?"あり（6人のときは登場しません）":"なし"}<br>
+      <p class="small">CPU追加人数：${cpuSettingLabel}<br>
+      第三陣営：${r.settings.third_on?"あり（6人のときは登場しません）":"なし"}<br>
       無効な役職：${ROLE_ORDER.filter(x=>!(r.settings.roles[x]||{}).on).map(x=>ROLE_NAMES[x]).join("、")||"なし"}</p></div>`;
   }
   return `<h1>Fool <span class="wolf">werewolf</span> game</h1>
   <div class="claws" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="panel"><p class="muted" style="text-align:center;margin:0">部屋コード</p>
     <div class="code">${esc(r.code)}</div>
-    <p class="small" style="text-align:center">参加者 ${r.human_count}人
-    ${r.cpu_fill>0?`／このまま開始するとCPUが${r.cpu_fill}人補充されて合計6人で始まります`:""}<br>
-    配分予定：市民陣営${a.citizen}人・人狼陣営${a.wolf}人・第三陣営${a.third}人（合計${a.total}人）</p>
+    <p class="small" style="text-align:center">人間${r.human_count}人 + CPU${cpuPlanned}人 = 合計${totalPlanned}人<br>
+    ${totalOk
+      ? `配分予定：市民陣営${a.citizen}人・人狼陣営${a.wolf}人・第三陣営${a.third}人`
+      : `<span style="color:var(--red)">合計が${totalPlanned}人です。${totalPlanned<6
+          ? "6人以上になるようCPUを増やしてください"
+          : "12人以下になるようCPUを減らしてください"}</span>`}</p>
     ${playersHtml(true)}
     <div class="row" style="margin-top:10px">
       <button onclick="call('dec_set_ready',{p_token:token,p_ready:${!me.ready}})">${me.ready?"準備を取り消す":"準備完了"}</button>
-      ${me.is_host?`<button class="gold" onclick="call('dec_start',{p_token:token})">ゲーム開始</button>`:""}
+      ${me.is_host?`<button class="gold" ${totalOk?"":"disabled"} onclick="call('dec_start',{p_token:token})">ゲーム開始</button>`:""}
       <button class="ghost" onclick="if(confirm('部屋から退出しますか？'))call('dec_leave_room',{p_token:token})">退出</button>
       <button class="ghost" onclick="openRules()">📖 ルール</button>
     </div>
@@ -455,8 +474,22 @@ function updateRoleShares(){
     }
   }
 }
+function updateCpuPreview(){
+  const el = $("cpu_preview"), sel = $("set_cpu_count");
+  if(!el || !sel || !S) return;
+  const humans = S.room.human_count;
+  const cpu = sel.value==="auto" ? Math.max(6-humans,0) : parseInt(sel.value)||0;
+  const total = humans + cpu;
+  const ok = total>=6 && total<=12;
+  el.innerHTML = `この設定で保存すると：人間${humans}人 + CPU${cpu}人 = 合計${total}人`
+    + (ok ? "" : ` <span style="color:var(--red)">（${total<6
+        ? "6人以上になるようCPUを増やしてください"
+        : "12人以下になるようCPUを減らしてください"}）</span>`);
+}
 async function saveSettings(){
-  const settings = {third_on: $("set_third_on").checked, roles:{}};
+  const cpuSel = $("set_cpu_count").value;
+  const settings = {third_on: $("set_third_on").checked,
+    cpu_count: cpuSel==="auto" ? null : parseInt(cpuSel), roles:{}};
   for(const role of ROLE_ORDER){
     settings.roles[role] = {
       on: $("set_"+role+"_on").checked,
