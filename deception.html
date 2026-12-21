@@ -252,6 +252,133 @@ animation:confettifall 3.4s linear both}
 .chat .msg{box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07)}
 button.vote-target{font-weight:700}
 
+/* ---- 夜の行動・調査結果の演出 ---- */
+.actstage{position:relative;height:196px;display:grid;place-items:center;margin:8px auto 2px}
+.actstage .avatar.big{width:104px;height:104px;font-size:50px}
+.actcap{font-size:18px;font-weight:800;color:#f8efcf;margin-top:4px}
+.actsub{color:var(--muted);margin-top:4px;font-size:14px}
+.crystal{position:relative;width:168px;height:168px;border-radius:50%;
+background:radial-gradient(circle at 35% 30%,rgba(190,220,255,.95),rgba(90,120,220,.55) 45%,rgba(30,40,110,.9) 78%);
+box-shadow:0 0 46px rgba(125,180,255,.65),inset 0 0 34px rgba(255,255,255,.35);
+display:grid;place-items:center;overflow:hidden}
+.crystal::before{content:"";position:absolute;inset:-40%;
+background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.35),transparent 30%,rgba(160,200,255,.3),transparent 60%);
+animation:mistspin 3.2s linear infinite}
+@keyframes mistspin{to{transform:rotate(360deg)}}
+.crystal .avatar{position:relative;z-index:1;animation:crystalface 1.6s ease both}
+@keyframes crystalface{0%{opacity:0;transform:scale(.6);filter:blur(6px)}
+60%{opacity:.85}100%{opacity:1;transform:scale(1);filter:none}}
+.crystal .ballresult{position:relative;z-index:1;font-size:30px;font-weight:900;
+letter-spacing:.06em;text-shadow:0 2px 14px rgba(0,0,0,.65);animation:crystalface 1.8s ease both}
+.crystal.red{background:radial-gradient(circle at 35% 30%,rgba(255,200,200,.95),rgba(220,70,80,.6) 45%,rgba(110,16,30,.92) 78%);
+box-shadow:0 0 46px rgba(255,93,115,.7),inset 0 0 34px rgba(255,255,255,.3)}
+.crystal.purple{background:radial-gradient(circle at 35% 30%,rgba(235,210,255,.95),rgba(160,110,230,.55) 45%,rgba(70,30,130,.92) 78%);
+box-shadow:0 0 46px rgba(199,146,255,.7),inset 0 0 34px rgba(255,255,255,.3)}
+.crystal.gray{background:radial-gradient(circle at 35% 30%,rgba(230,230,235,.9),rgba(140,145,160,.55) 45%,rgba(60,64,78,.92) 78%);
+box-shadow:0 0 36px rgba(180,185,200,.55),inset 0 0 34px rgba(255,255,255,.3)}
+.ballbase{width:110px;height:20px;margin:-8px auto 0;border-radius:50%;
+background:radial-gradient(ellipse,#8a6a2f,#4a3510 75%);box-shadow:0 8px 16px rgba(0,0,0,.6)}
+.sparkles i{position:absolute;font-style:normal;color:#ffe9a8;opacity:0;
+animation:sparkle 1.5s ease infinite}
+@keyframes sparkle{0%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1.2)}
+100%{opacity:0;transform:scale(.5) translateY(-12px)}}
+.candlewrap{position:relative;display:grid;place-items:center}
+.candle{font-size:96px;line-height:1;animation:flameflicker .5s ease-in-out infinite alternate;
+filter:drop-shadow(0 0 26px rgba(255,180,80,.75))}
+@keyframes flameflicker{from{transform:scale(1) rotate(-1.5deg)}to{transform:scale(1.06) rotate(1.5deg)}}
+.ghostface{position:absolute;top:-34px;opacity:0;animation:ghostrise 2s ease .4s both;
+filter:grayscale(.4) brightness(1.25)}
+@keyframes ghostrise{0%{opacity:0;transform:translateY(26px) scale(.8)}
+55%{opacity:.95}100%{opacity:1;transform:translateY(0) scale(1)}}
+.smokecard{animation:ghostrise 2.1s ease .35s both}
+.smokecard img.roleimg{width:104px;aspect-ratio:2/3;object-fit:cover;border-radius:10px;
+border:1px solid rgba(233,196,106,.7);box-shadow:0 14px 30px rgba(0,0,0,.65)}
+.eyewrap{position:relative;display:grid;place-items:center}
+.bigeye{font-size:104px;line-height:1;animation:eyeopen 1.7s ease both;
+filter:drop-shadow(0 0 24px rgba(125,180,255,.55))}
+@keyframes eyeopen{0%{transform:scaleY(.08)}35%{transform:scaleY(1.08)}
+55%{transform:scaleY(.92)}100%{transform:scaleY(1)}}
+.footprints{position:absolute;bottom:-16px;display:flex;gap:7px;font-size:25px}
+.footprints i{font-style:normal;opacity:.14;animation:footstep .45s ease both}
+@keyframes footstep{to{opacity:1;transform:translateY(-4px) scale(1.12)}}
+.shieldfx{position:relative;display:grid;place-items:center}
+.barrier{position:absolute;width:168px;height:168px;border-radius:50%;
+border:3px solid rgba(125,220,255,.85);box-shadow:0 0 34px rgba(125,220,255,.65),
+inset 0 0 34px rgba(125,220,255,.4);animation:barrierpulse 1.15s ease-in-out infinite alternate}
+@keyframes barrierpulse{from{transform:scale(.94);opacity:.75}to{transform:scale(1.04);opacity:1}}
+.bigshield{position:absolute;font-size:74px;right:-30px;bottom:-16px;z-index:2;
+animation:shieldin .55s cubic-bezier(.2,1.5,.4,1) .25s both;
+filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
+@keyframes shieldin{from{opacity:0;transform:translateX(64px) rotate(18deg)}
+to{opacity:1;transform:none}}
+.doctorfx{position:relative;display:grid;place-items:center}
+.medcross{position:absolute;top:-30px;font-size:52px;color:#5eeaa0;font-weight:900;
+text-shadow:0 0 24px rgba(94,234,160,.9);animation:crossglow 1s ease-in-out infinite alternate}
+@keyframes crossglow{from{transform:scale(.92);opacity:.8}to{transform:scale(1.1);opacity:1}}
+.ecg{position:absolute;bottom:-24px;width:190px;height:38px;overflow:visible}
+.ecg path{fill:none;stroke:#5eeaa0;stroke-width:3;stroke-linejoin:round;
+stroke-dasharray:320;stroke-dashoffset:320;animation:ecgdraw 1.7s ease .2s both;
+filter:drop-shadow(0 0 7px rgba(94,234,160,.9))}
+@keyframes ecgdraw{to{stroke-dashoffset:0}}
+.attackfx{position:relative;display:grid;place-items:center}
+.attackfx .iconwrap{animation:attackshake .55s ease .32s both}
+@keyframes attackshake{0%,100%{transform:none}20%{transform:translateX(-7px) rotate(-3deg)}
+45%{transform:translateX(6px) rotate(3deg)}70%{transform:translateX(-4px)}}
+.splatter{position:absolute;inset:-26px;pointer-events:none;z-index:3}
+.splatter i{position:absolute;border-radius:50%;opacity:0;
+background:radial-gradient(circle at 38% 35%,#ff4d63,#a30f24 72%);
+animation:splat .5s ease both}
+@keyframes splat{0%{opacity:0;transform:scale(.2)}55%{opacity:1}100%{opacity:.92;transform:scale(1)}}
+.wolfshadow{position:absolute;font-size:118px;opacity:0;z-index:0;
+animation:wolflunge 1.5s ease both;filter:brightness(.25) drop-shadow(0 0 22px rgba(224,17,43,.65))}
+@keyframes wolflunge{0%{opacity:0;transform:translateX(-92px) scale(.8)}
+42%{opacity:.9;transform:translateX(-16px) scale(1.06)}
+100%{opacity:.55;transform:translateX(0) scale(1)}}
+.scopefx{position:relative;display:grid;place-items:center}
+.reticle{position:absolute;width:176px;height:176px;z-index:2;
+animation:scopezoom 1.5s cubic-bezier(.2,.8,.3,1) both}
+@keyframes scopezoom{0%{transform:scale(1.9) rotate(-14deg);opacity:0}
+45%{opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+.scopeflash{position:absolute;inset:-70px;border-radius:50%;pointer-events:none;opacity:0;
+background:radial-gradient(circle,rgba(255,240,200,.95),rgba(255,120,80,.4) 42%,transparent 68%);
+animation:scopeflash .45s ease 1.45s both;z-index:3}
+@keyframes scopeflash{0%{opacity:0;transform:scale(.5)}35%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+.cleanfx{position:relative;display:grid;place-items:center}
+.broom{position:absolute;font-size:88px;z-index:3;transform-origin:50% 18%;
+animation:broomsweep .62s ease-in-out .25s 3 alternate;
+filter:drop-shadow(0 8px 12px rgba(0,0,0,.55))}
+@keyframes broomsweep{from{transform:translateX(-58px) rotate(-24deg)}
+to{transform:translateX(58px) rotate(24deg)}}
+.dust i{position:absolute;font-style:normal;font-size:26px;opacity:0;animation:dustpuff 1.5s ease both}
+@keyframes dustpuff{0%{opacity:0;transform:none}35%{opacity:.9}
+100%{opacity:0;transform:translateY(-34px) scale(1.5)}}
+.rolename-fade{position:absolute;bottom:-30px;font-size:21px;font-weight:900;color:#f8efcf;white-space:nowrap}
+.rolename-fade .before{animation:roleerase 1.7s ease .5s both}
+.rolename-fade .after{position:absolute;left:50%;transform:translateX(-50%);opacity:0;
+color:#9aa3c7;animation:roleunknown .6s ease 1.75s both}
+@keyframes roleerase{to{opacity:0;filter:blur(7px);letter-spacing:.35em}}
+@keyframes roleunknown{to{opacity:1}}
+.bombfx{position:relative;display:grid;place-items:center}
+.bigbomb{position:absolute;right:-38px;bottom:-24px;font-size:66px;z-index:2;
+animation:bombplace .8s cubic-bezier(.2,1.4,.4,1) .3s both;
+filter:drop-shadow(0 8px 12px rgba(0,0,0,.6))}
+@keyframes bombplace{from{opacity:0;transform:translateY(-58px) rotate(-24deg)}
+to{opacity:1;transform:none}}
+.fusespark{position:absolute;right:-6px;bottom:34px;font-size:28px;z-index:3;
+animation:sparkle .5s ease .95s infinite}
+.sleepfx{font-size:82px;animation:sleepmoon 2.6s ease-in-out infinite alternate;
+filter:drop-shadow(0 0 30px rgba(233,196,106,.55))}
+@keyframes sleepmoon{from{transform:translateY(0)}to{transform:translateY(-9px)}}
+.zzz{position:absolute;top:8px;right:16%;font-size:27px;font-weight:900;color:#9fc2ff;
+animation:zzzfloat 2.2s ease-in-out infinite}
+@keyframes zzzfloat{0%{opacity:0;transform:translateY(10px) scale(.7)}
+45%{opacity:1}100%{opacity:0;transform:translateY(-22px) scale(1.15)}}
+.avengermark{position:relative;display:inline-block}
+.avengermark::after{content:"◎";position:absolute;inset:-26px;display:grid;place-items:center;
+font-size:150px;color:rgba(255,77,99,.9);animation:avengerpulse 1.1s ease-in-out infinite alternate;
+text-shadow:0 0 22px rgba(255,77,99,.8)}
+@keyframes avengerpulse{from{transform:scale(.92);opacity:.65}to{transform:scale(1.05);opacity:1}}
+
 /* ---- 投票ステージ演出（人型フィギュア＋落とし穴＋役職カード） ---- */
 .votestage{position:relative;display:flex;justify-content:center;align-items:flex-end;
 gap:1px;margin:26px auto 4px;max-width:94vw}
@@ -523,6 +650,14 @@ function playSound(kind){
   else if(kind==="claw"){ noiseBurst(.28,.12,.15); noiseBurst(.28,.12,.42); noiseBurst(.34,.13,.69); tone(110,.8,"sawtooth",.035,.2,55); }
   else if(kind==="vote"){ tone(147,.5,"triangle",.07,0); tone(147,.5,"triangle",.07,.45); }
   else if(kind==="exec"){ tone(392,.7,"triangle",.06,0,196); noiseBurst(.4,.05,.5); }
+  else if(kind==="crystal"){ [1047,1319,1568,2093].forEach((f,i)=>tone(f,.65,"sine",.04,i*.16)); }
+  else if(kind==="candle"){ tone(392,.9,"sine",.045,0,330); tone(587,.8,"sine",.035,.35,494); }
+  else if(kind==="eye"){ tone(220,.7,"triangle",.05,0,440); tone(880,.4,"sine",.035,.55); }
+  else if(kind==="shield"){ tone(1568,.5,"square",.025,.25,1175); tone(784,.8,"triangle",.05,.3); }
+  else if(kind==="doctor"){ tone(988,.16,"sine",.055,.25); tone(988,.16,"sine",.055,.75); tone(1319,.5,"sine",.045,1.25); }
+  else if(kind==="snipe"){ tone(660,.8,"sine",.03,0,880); noiseBurst(.32,.14,1.45); tone(82,.7,"sawtooth",.05,1.45,49); }
+  else if(kind==="broom"){ noiseBurst(.4,.07,.3); noiseBurst(.4,.07,.92); noiseBurst(.4,.07,1.54); }
+  else if(kind==="bomb"){ [0,.45,.9].forEach(d=>tone(1568,.12,"square",.03,.95+d)); noiseBurst(.5,.03,1.0); }
   else if(kind==="trapfall"){
     tone(147,.4,"triangle",.07,.1); tone(147,.4,"triangle",.07,.55);
     tone(880,.35,"sine",.05,.95,1320);
@@ -576,11 +711,17 @@ function detectEffects(){
   const r = S.room, me = S.me;
   const cur = {status:r.status, phase:r.phase, day:r.day, room:r.id};
   const prev = prevFx; prevFx = cur;
+  const resultKey = x => x.day+":"+x.kind+":"+x.target_name+":"+x.result_text;
   if(!prev || prev.room !== cur.room){
-    /* 初回表示: 開始直後（1日目昼）だけ役職めくりを出す */
+    /* 初回表示: 開始直後（1日目昼）だけ役職めくりを出す。過去の結果は再生しない */
+    detectEffects._results = new Set((S.my_results||[]).map(resultKey));
     if(r.status==="playing" && r.phase==="day_intro" && me.role) maybeFlip();
     return;
   }
+  if(!detectEffects._results) detectEffects._results = new Set();
+  const newResults = (S.my_results||[]).filter(x=>!detectEffects._results.has(resultKey(x)));
+  newResults.forEach(x=>detectEffects._results.add(resultKey(x)));
+  const showResults = () => newResults.slice().reverse().forEach(resultFx);
   const execKey = r.last_execution
     ? r.id+":"+r.day+":"+(r.last_execution.executed_id||"none")+":"+
       JSON.stringify(r.last_execution.tally||[]) : "";
@@ -590,13 +731,17 @@ function detectEffects(){
     if(!first || prev.phase==="vote") executionFx(r.last_execution);
   }
   if(prev.status==="waiting" && r.status==="playing"){ maybeFlip(); return; }
-  if(prev.phase === r.phase && prev.day === r.day && prev.status === r.status) return;
-  if(r.status==="finished"){ finishedFx(); return; }
+  if(prev.phase === r.phase && prev.day === r.day && prev.status === r.status){
+    showResults(); return;
+  }
+  if(r.status==="finished"){ showResults(); finishedFx(); return; }
   if(r.phase==="night" && prev.phase!=="night"){
-    fxEnqueue(`<div style="font-size:64px">🌕</div><div class="fxtitle">${r.day}日目の夜</div>
+    if(me.alive && !me.has_night_action) sleepFx();
+    else fxEnqueue(`<div style="font-size:64px">🌕</div><div class="fxtitle">${r.day}日目の夜</div>
       <div class="fxsub">村は眠りにつく…能力を持つ人は行動を確定してください</div>`, "night", 2300);
   }else if(r.phase==="day" && prev.phase==="night"){
     morningFx(r);
+    showResults();
   }else if(r.phase==="vote" && prev.phase!=="vote"){
     fxEnqueue(`<div style="font-size:64px">🗳️</div><div class="fxtitle">投票の時間</div>
       <div class="fxsub">処刑したい人を選んでください。同票なら処刑なしです</div>`, "vote", 2300);
@@ -635,6 +780,150 @@ function morningFx(r){
     <div class="fxdeath">${items}</div>
     <div class="fxsub">${dead.map(d=>esc(d.name)).join("、")} が死亡していました</div>`,
     hasClaw ? "claw" : "morning", 4200);
+}
+
+function sparkleHtml(){
+  const pos=[[8,16],[84,10],[16,78],[88,72],[50,2]];
+  return `<span class="sparkles">${pos.map((q,i)=>
+    `<i style="left:${q[0]}%;top:${q[1]}%;animation-delay:${(i*.28).toFixed(2)}s">✦</i>`).join("")}</span>`;
+}
+function splatterHtml(){
+  const dots=[[12,20,15],[78,12,11],[88,58,17],[20,82,12],[58,90,9],[4,52,9],[66,30,8],[38,6,8]];
+  return `<span class="splatter">${dots.map((d,i)=>
+    `<i style="left:${d[0]}%;top:${d[1]}%;width:${d[2]}px;height:${d[2]}px;animation-delay:${(.38+i*.05).toFixed(2)}s"></i>`).join("")}</span>`;
+}
+function nightActionFx(kind, target){
+  const name = target ? target.name : "";
+  const av = target ? avatarHtml(target,"big") : "";
+  const cap = t => `<div class="actcap">${t}</div>`;
+  let html = "", sound = "night", ms = 2700;
+  if(kind==="seer"){
+    sound = "crystal";
+    html = `<div class="actstage"><div><div class="crystal">${av}${sparkleHtml()}</div>
+      <div class="ballbase"></div></div></div>
+      ${cap(`${esc(name)} を占っています…`)}
+      <div class="actsub">結果は朝に分かります</div>`;
+  }else if(kind==="medium"){
+    sound = "candle";
+    html = `<div class="actstage"><div class="candlewrap">
+      <span class="ghostface">${av}</span><span class="candle">🕯️</span></div></div>
+      ${cap(`${esc(name)} の霊を呼び出しています…`)}
+      <div class="actsub">結果は朝に分かります</div>`;
+  }else if(kind==="watcher"){
+    sound = "eye";
+    html = `<div class="actstage"><div class="eyewrap"><span class="bigeye">👁️</span>
+      <span class="footprints">${"<i>👣</i>".repeat(4)}</span></div></div>
+      ${cap(`${esc(name)} の家を見張っています…`)}
+      <div class="actsub">訪れた人数は朝に分かります</div>`;
+  }else if(kind==="knight"){
+    sound = "shield";
+    html = `<div class="actstage"><div class="shieldfx"><span class="barrier"></span>
+      ${av}<span class="bigshield">🛡️</span></div></div>
+      ${cap(`${esc(name)} を守ります`)}
+      <div class="actsub">通常襲撃から守ることができます</div>`;
+  }else if(kind==="doctor"){
+    sound = "doctor";
+    html = `<div class="actstage"><div class="doctorfx"><span class="medcross">✚</span>
+      ${av}<svg class="ecg" viewBox="0 0 190 38"><path d="M2 20 H58 L72 6 L88 34 L100 20 H188"/></svg>
+      </div></div>
+      ${cap(`${esc(name)} を訪問します`)}
+      <div class="actsub">今夜死亡していたら蘇生できます</div>`;
+  }else if(kind==="wolf" || kind==="sniper_normal"){
+    sound = "claw";
+    html = `<div class="actstage"><div class="attackfx"><span class="wolfshadow">🐺</span>
+      <span class="iconwrap">${av}${clawHtml(true)}</span>${splatterHtml()}</div></div>
+      ${cap(`${esc(name)} を襲撃しました`)}`;
+  }else if(kind==="sniper_special"){
+    sound = "snipe";
+    html = `<div class="actstage"><div class="scopefx">${av}
+      <svg class="reticle" viewBox="0 0 176 176">
+        <circle cx="88" cy="88" r="76" fill="none" stroke="#ff5d73" stroke-width="3"/>
+        <circle cx="88" cy="88" r="5" fill="#ff2244"/>
+        <path d="M88 2 V58 M88 118 V174 M2 88 H58 M118 88 H174"
+          stroke="#ff5d73" stroke-width="3"/></svg>
+      <span class="scopeflash"></span>${splatterHtml()}</div></div>
+      ${cap(`${esc(name)} を特殊襲撃しました`)}
+      <div class="actsub">騎士の防御を無視します</div>`;
+  }else if(kind==="cleaner"){
+    sound = "broom";
+    html = `<div class="actstage"><div class="cleanfx">${av}<span class="broom">🧹</span>
+      <span class="dust">${[18,42,66,84].map((x,i)=>
+        `<i style="left:${x}%;bottom:6px;animation-delay:${(.45+i*.32).toFixed(2)}s">💨</i>`).join("")}</span>
+      <span class="rolename-fade"><span class="before">役職情報</span><span class="after">不明</span></span>
+      </div></div>
+      ${cap(`${esc(name)} の役職情報を隠しました`)}`;
+  }else if(kind==="bomber"){
+    sound = "bomb";
+    let planted = [];
+    try{ planted = JSON.parse(localStorage.getItem("dec_bombs_"+S.room.id)||"[]"); }catch(e){}
+    if(target && !planted.includes(target.id)) planted.push(target.id);
+    localStorage.setItem("dec_bombs_"+S.room.id, JSON.stringify(planted));
+    const aliveOthers = S.players.filter(p=>p.alive && !p.is_me);
+    const done = aliveOthers.filter(p=>planted.includes(p.id)).length;
+    html = `<div class="actstage"><div class="bombfx">${av}
+      <span class="bigbomb">💣</span><span class="fusespark">✨</span></div></div>
+      ${cap(`${esc(name)} に爆弾を設置しました`)}
+      <div class="actsub">設置済み ${done}／${aliveOthers.length}人（生存者）</div>`;
+  }else if(kind==="none"){
+    ms = 1500;
+    html = `<div class="actstage"><span class="sleepfx">🌕</span><span class="zzz">Z z z</span></div>
+      ${cap("今夜は行動しません")}`;
+  }else{
+    return;
+  }
+  fxEnqueue(html, sound, ms);
+}
+function resultFx(r){
+  const name = r.target_name || "";
+  let html = "", sound = "crystal";
+  if(r.kind==="seer"){
+    const cls = r.result_text==="人狼陣営" ? "red"
+      : r.result_text==="市民陣営" ? "" : r.result_text==="不明" ? "gray" : "purple";
+    html = `<div class="actstage"><div><div class="crystal ${cls}">
+      <span class="ballresult">${esc(r.result_text)}</span>${sparkleHtml()}</div>
+      <div class="ballbase"></div></div></div>
+      <div class="actcap">占い結果</div>
+      <div class="actsub">${esc(name)} は「${esc(r.result_text)}」でした</div>`;
+  }else if(r.kind==="medium"){
+    sound = "candle";
+    const code = Object.keys(ROLE_NAMES).find(k=>ROLE_NAMES[k]===r.result_text);
+    html = `<div class="actstage"><div class="candlewrap">
+      <span class="smokecard">${code ? roleCardImg(code,"roleimg")
+        : `<span style="font-size:84px">🌕</span>`}</span></div></div>
+      <div class="actcap">霊媒結果</div>
+      <div class="actsub">${esc(name)} の役職は「${esc(r.result_text)}」でした</div>`;
+  }else if(r.kind==="watcher"){
+    sound = "eye";
+    const n = Math.max(0, parseInt(r.result_text,10) || 0);
+    const prints = Array.from({length:Math.max(n,1)},(_,i)=>
+      `<i style="animation-delay:${(.5+i*.32).toFixed(2)}s">👣</i>`).join("");
+    html = `<div class="actstage"><div class="eyewrap"><span class="bigeye">👁️</span>
+      <span class="footprints">${prints}</span></div></div>
+      <div class="actcap">監視結果</div>
+      <div class="actsub">${esc(name)} のもとを ${n}人 が訪れました</div>`;
+  }else{
+    return;
+  }
+  fxEnqueue(html, sound, 3400);
+}
+function sleepFx(){
+  const me = S.me;
+  let sub = "あなたには夜の行動がありません。朝を待ちましょう";
+  let stage = `<span class="sleepfx">🌕</span><span class="zzz">Z z z</span>`;
+  if(me.role==="avenger" && me.target_name){
+    const t = S.players.find(p=>p.name===me.target_name);
+    stage = `<span class="avengermark">${t?avatarHtml(t,"big"):""}</span>`;
+    sub = `標的は ${esc(me.target_name)}。その死を見届けましょう`;
+  }else if(me.role==="fox"){
+    sub = "襲撃では死にません。占い師に見つからないように…";
+  }else if(me.role==="jester"){
+    sub = "明日の投票で処刑されれば勝ちです";
+  }else if(me.role==="madman"){
+    sub = "人狼陣営の勝利を願いながら眠ります";
+  }
+  fxEnqueue(`<div class="actstage">${stage}</div>
+    <div class="actcap">村は眠っている…</div>
+    <div class="actsub">${sub}</div>`, "night", 3000);
 }
 function personHtml(p, i, votes, isExec){
   const face = p.icon_image
@@ -1086,11 +1375,20 @@ function nightHtml(){
   </div>`;
 }
 async function confirmNight(kind){
-  const target = kind==="none" ? null : selTarget;
+  const targetId = kind==="none" ? null : selTarget;
+  const target = S.players.find(p=>p.id===targetId) || null;
   selTarget=null; selKind=null;
-  await call("dec_night_action",{p_token:token,p_kind:kind,p_target_id:target});
+  try{
+    const r = await rpc("dec_night_action",
+      {p_token:token, p_kind:kind, p_target_id:targetId});
+    if(r && r.message) toast(r.message);
+    /* 確定演出を先に並べる（全員確定で朝になった場合は朝の演出がその後） */
+    nightActionFx(kind, target);
+    if(r && r.state) S = r.state;
+    else if(r && r.room) S = r;
+    render();
+  }catch(e){ toast(e.message); render(); }
 }
-
 function voteHtml(){
   const me=S.me;
   if(!me.alive) return `<div class="panel"><h2>投票</h2><p>死亡しているため投票できません。結果を待ちましょう。</p></div>`;
