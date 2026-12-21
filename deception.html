@@ -15,7 +15,7 @@
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./deception-sw.js').catch(function () {});
+    navigator.serviceWorker.register('./deception-sw.js', { scope: './deception.html' }).catch(function () {});
   });
 }
 </script>

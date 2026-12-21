@@ -1,4 +1,4 @@
-const CACHE = 'deception-v1';
+const CACHE = 'deception-v2';
 const ASSETS = [
   './deception.html',
   './deception.webmanifest',

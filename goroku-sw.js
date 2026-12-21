@@ -1,4 +1,4 @@
-const CACHE = 'goroku-v1';
+const CACHE = 'goroku-v2';
 const ASSETS = [
   './goroku.html',
   './goroku.webmanifest',

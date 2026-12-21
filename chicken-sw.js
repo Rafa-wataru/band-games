@@ -1,4 +1,4 @@
-const CACHE = 'chicken-v1';
+const CACHE = 'chicken-v2';
 const ASSETS = [
   './chicken.html',
   './chicken.webmanifest',

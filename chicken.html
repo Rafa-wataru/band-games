@@ -15,7 +15,7 @@
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./chicken-sw.js').catch(function () {});
+    navigator.serviceWorker.register('./chicken-sw.js', { scope: './chicken.html' }).catch(function () {});
   });
 }
 </script>
