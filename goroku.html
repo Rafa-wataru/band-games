@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>啓明テニス語録</title>
+<link rel="manifest" href="./goroku.webmanifest">
+<meta name="theme-color" content="#1e7a3c">
+<link rel="icon" type="image/png" sizes="192x192" href="./goroku-icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./goroku-apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="啓明テニス語録">
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./goroku-sw.js').catch(function () {});
+  });
+}
+</script>
+<style>
+:root{--ink:#202122;--muted:#54595d;--line:#a2a9b1;--line2:#eaecf0;--link:#1e7a3c;--bg:#fff;--soft:#f4f9f0;--accent:#1e7a3c;--bad:#b32424}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Hiragino Sans","Noto Sans JP",-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+header{border-bottom:1px solid var(--line2);padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:24px;font-weight:700;cursor:pointer}
+.logo small{display:block;font-size:11px;color:var(--muted);font-weight:400;font-family:inherit}
+header .sp{flex:1}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:30px;border-bottom:1px solid var(--line);padding-bottom:6px;margin:8px 0 4px;word-break:break-word}
+h2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:21px;border-bottom:1px solid var(--line2);padding-bottom:4px;margin:28px 0 10px}
+.reading{color:var(--muted);font-size:15px}
+.meta{color:var(--muted);font-size:13px;margin:6px 0 14px}
+a{color:var(--link);text-decoration:none;cursor:pointer}
+a:hover{text-decoration:underline}
+.btn{display:inline-block;padding:9px 18px;border:1px solid var(--accent);border-radius:4px;background:var(--accent);color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+.btn.sub{background:#fff;color:var(--accent)}
+.btn.danger{background:#fff;color:var(--bad);border-color:var(--bad)}
+.btn.small{padding:5px 12px;font-size:13px}
+input,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:4px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 4px}
+.searchbar{display:flex;gap:8px;margin:14px 0}
+.searchbar input{flex:1}
+.infobox{float:right;width:250px;border:1px solid var(--line);background:var(--soft);padding:12px 14px;margin:0 0 14px 18px;font-size:14px}
+.infobox h3{margin:0 0 8px;font-size:16px;text-align:center;border-bottom:1px solid var(--line2);padding-bottom:6px}
+.infobox dt{font-weight:700;color:var(--muted);font-size:12px;margin-top:8px}
+.infobox dd{margin:0;word-break:break-word}
+@media(max-width:640px){.infobox{float:none;width:auto;margin:0 0 14px}}
+.tag{display:inline-block;background:#e8f5e3;color:var(--link);border-radius:999px;padding:2px 11px;font-size:13px;margin:2px 4px 2px 0;cursor:pointer;border:1px solid #b9dcb0}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;margin:2px 4px 2px 0;cursor:pointer;background:#fff}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+ul.entries{list-style:none;padding:0;margin:0}
+ul.entries li{border-bottom:1px solid var(--line2);padding:10px 2px}
+.term-link{font-size:18px;font-weight:700}
+.snippet{color:var(--muted);font-size:14px;display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.box{border:1px solid var(--line2);background:var(--soft);padding:14px 16px;border-radius:4px}
+.box h2{margin-top:0;border:none;font-size:18px}
+.hist{font-size:14px}
+.hist li{margin:6px 0}
+.err{background:#fdf0f0;border:1px solid #e5b4b4;color:var(--bad);padding:12px 14px;border-radius:4px;margin:14px 0}
+.notice{background:#fff8e6;border:1px solid #e8d9a8;padding:12px 14px;border-radius:4px;margin:14px 0}
+.muted{color:var(--muted);font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+footer{border-top:1px solid var(--line2);margin-top:40px;padding:14px 16px;color:var(--muted);font-size:12px;text-align:center}
+.example{background:var(--soft);border-left:3px solid var(--line);padding:10px 14px;white-space:pre-wrap;word-break:break-word}
+.meaning{white-space:pre-wrap;word-break:break-word;font-size:16px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" onclick="goHome()">🎾 啓明テニス語録<small>みんなで作るテニス語句事典</small></div>
+  <div class="sp"></div>
+  <button class="btn sub small" onclick="showDeleted()">削除済み</button>
+  <button class="btn small" onclick="showForm(null)">＋ 語句を追加</button>
+</header>
+<div class="wrap" id="app"><p class="muted">読み込み中…</p></div>
+<footer>リンクを知っている人なら誰でも追加・編集できます。書き込むときは名前を入れてください。</footer>
+
+<script>
+const SUPABASE_URL = 'https://cdiassdaljxouetndvmg.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_M3KuqsO4zzp-VGXaMUAxsg_rM24JNZx';
+let state = {entries:[],recent:[],random:null,tags:[],speakers:[],total:0,deleted_count:0};
+let filter = {q:'',tag:'',speaker:''};
+let sortMode = localStorage.getItem('goroku_sort')||'gojuon';
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmtDate(s){if(!s)return '';const d=new Date(s);return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+async function rpc(fn,args){
+  const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/'+fn,{method:'POST',
+    headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},
+    body:JSON.stringify(args||{})});
+  const data=await r.json().catch(()=>null);
+  if(!r.ok){throw new Error((data&&data.message)||'通信に失敗しました。セットアップSQLが未適用かもしれません');}
+  return data;
+}
+function editorName(){return localStorage.getItem('goroku_editor')||'';}
+function saveEditor(n){if(n)localStorage.setItem('goroku_editor',n);}
+
+async function load(){
+  state=await rpc('goroku_list',{p_query:filter.q,p_tag:filter.tag,p_speaker:filter.speaker});
+}
+function entryItem(e){
+  return '<li><a class="term-link" onclick="showEntry(\''+e.id+'\')">'+esc(e.term)+'</a>'
+    +(e.reading?' <span class="reading">（'+esc(e.reading)+'）</span>':'')
+    +(e.speaker?' <span class="muted">— '+esc(e.speaker)+'</span>':'')
+    +(e.meaning?'<span class="snippet">'+esc(e.meaning.slice(0,80))+(e.meaning.length>80?'…':'')+'</span>':'')
+    +'</li>';
+}
+function tagChips(){
+  if(!state.tags.length)return '<span class="muted">まだタグがありません</span>';
+  return state.tags.map(t=>'<span class="chip'+(filter.tag===t.tag?' on':'')+'" onclick="setTag(\''+esc(t.tag).replace(/'/g,"\\'")+'\')">#'+esc(t.tag)+' ('+t.count+')</span>').join('');
+}
+function speakerChips(){
+  if(!state.speakers.length)return '<span class="muted">まだ発言者がいません</span>';
+  return state.speakers.map(s=>'<span class="chip'+(filter.speaker===s.speaker?' on':'')+'" onclick="setSpeaker(\''+esc(s.speaker).replace(/'/g,"\\'")+'\')">'+esc(s.speaker)+' ('+s.count+')</span>').join('');
+}
+async function goHome(){filter={q:'',tag:'',speaker:''};await renderHome();}
+async function setTag(t){filter.tag=(filter.tag===t?'':t);await renderHome();}
+async function setSpeaker(s){filter.speaker=(filter.speaker===s?'':s);await renderHome();}
+async function doSearch(){filter.q=document.getElementById('q').value.trim();await renderHome();}
+function kanaKey(e){return (e.reading||e.term||'');}
+function sortedEntries(){
+  const arr=[...state.entries];
+  const byKana=(a,b)=>kanaKey(a).localeCompare(kanaKey(b),'ja');
+  if(sortMode==='speaker')arr.sort((a,b)=>(a.speaker||'').localeCompare(b.speaker||'','ja')||byKana(a,b));
+  else if(sortMode==='newest')arr.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+  else if(sortMode==='oldest')arr.sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
+  else if(sortMode==='updated')arr.sort((a,b)=>new Date(b.updated_at)-new Date(a.updated_at));
+  else arr.sort(byKana);
+  return arr;
+}
+async function setSort(v){sortMode=v;localStorage.setItem('goroku_sort',v);await renderHome();}
+
+async function renderHome(){
+  const app=document.getElementById('app');
+  try{await load();}catch(e){app.innerHTML='<div class="err">'+esc(e.message)+'</div>';return;}
+  const filtering=filter.q||filter.tag||filter.speaker;
+  let h='<h1>🎾 啓明テニス語録</h1>'
+    +'<p class="meta">現在 '+state.total+' 語句を収録。リンクを知っている人なら誰でも追加・編集できます。</p>'
+    +'<div class="searchbar"><input id="q" placeholder="語句・意味・発言者で検索" value="'+esc(filter.q)+'" onkeydown="if(event.key===\'Enter\')doSearch()">'
+    +'<button class="btn" onclick="doSearch()">検索</button></div>';
+  if(!filtering){
+    h+='<div class="grid"><div class="box"><h2>🆕 新着・最近の更新</h2>';
+    h+=state.recent.length?'<ul class="entries">'+state.recent.map(entryItem).join('')+'</ul>':'<p class="muted">まだ語句がありません。最初の1件を追加してみましょう。</p>';
+    h+='</div><div class="box"><h2>🎲 ランダムな語句</h2>';
+    if(state.random){const r=state.random;
+      h+='<p><a class="term-link" onclick="showEntry(\''+r.id+'\')">'+esc(r.term)+'</a>'
+        +(r.reading?' <span class="reading">（'+esc(r.reading)+'）</span>':'')+'</p>'
+        +(r.meaning?'<p class="meaning">'+esc(r.meaning.slice(0,200))+'</p>':'')
+        +(r.speaker?'<p class="muted">発言者: '+esc(r.speaker)+'</p>':'')
+        +'<button class="btn sub small" onclick="renderHome()">別の語句を引く</button>';
+    }else{h+='<p class="muted">まだ語句がありません。</p>';}
+    h+='</div></div>';
+  }
+  h+='<h2>タグで絞り込む</h2><p>'+tagChips()+'</p>'
+    +'<h2>発言者で絞り込む</h2><p>'+speakerChips()+'</p>'
+    +'<h2>'+(filtering?'検索結果':'語句一覧')+'（'+state.entries.length+'件）</h2>'
+    +'<p class="muted">並び順: <select id="sort" onchange="setSort(this.value)" style="width:auto;padding:6px 10px">'
+    +[['gojuon','五十音順'],['speaker','発言者順'],['newest','新しい順'],['updated','最近更新された順'],['oldest','古い順']].map(o=>'<option value="'+o[0]+'"'+(sortMode===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')
+    +'</select></p>';
+  if(filtering)h+='<p><a onclick="goHome()">絞り込みを解除</a></p>';
+  h+=state.entries.length?'<ul class="entries">'+sortedEntries().map(entryItem).join('')+'</ul>'
+    :'<p class="muted">該当する語句がありません。</p>';
+  app.innerHTML=h;
+  window.scrollTo(0,0);
+}
+
+async function showEntry(id){
+  const app=document.getElementById('app');
+  let d;
+  try{d=await rpc('goroku_get',{p_id:id});}
+  catch(e){app.innerHTML='<div class="err">'+esc(e.message)+'</div><p><a onclick="goHome()">トップへ戻る</a></p>';return;}
+  const e=d.entry;
+  let h='<p><a onclick="goHome()">← トップへ戻る</a></p>';
+  if(e.deleted)h+='<div class="notice">この語句は削除済みです。一覧には表示されません。</div>';
+  h+='<h1>'+esc(e.term)+'</h1>';
+  if(e.reading)h+='<div class="reading">読み方: '+esc(e.reading)+'</div>';
+  h+='<div class="meta">最終更新: '+fmtDate(e.updated_at)+'（'+esc(e.updated_by)+'）／ 登録: '+fmtDate(e.created_at)+'（'+esc(e.created_by)+'）</div>';
+  h+='<div class="infobox"><h3>'+esc(e.term)+'</h3><dl>'
+    +(e.reading?'<dt>読み方</dt><dd>'+esc(e.reading)+'</dd>':'')
+    +(e.speaker?'<dt>発言者</dt><dd><a onclick="setSpeaker(\''+esc(e.speaker).replace(/'/g,"\\'")+'\')">'+esc(e.speaker)+'</a></dd>':'')
+    +'<dt>タグ</dt><dd>'+(e.tags&&e.tags.length?e.tags.map(t=>'<span class="tag" onclick="setTag(\''+esc(t).replace(/'/g,"\\'")+'\')">#'+esc(t)+'</span>').join(''):'なし')+'</dd>'
+    +'</dl></div>';
+  h+='<h2>意味・説明</h2>'+(e.meaning?'<p class="meaning">'+esc(e.meaning)+'</p>':'<p class="muted">まだ説明がありません。編集して書き足しましょう。</p>');
+  h+='<h2>使用例</h2>'+(e.example?'<div class="example">'+esc(e.example)+'</div>':'<p class="muted">まだ使用例がありません。</p>');
+  h+='<div class="row">';
+  if(!e.deleted){
+    h+='<button class="btn" onclick="showForm(\''+e.id+'\')">✏️ 編集する</button>'
+      +'<button class="btn danger" onclick="deleteEntry(\''+e.id+'\',\''+esc(e.term).replace(/'/g,"\\'")+'\')">削除する</button>';
+  }else{
+    h+='<button class="btn" onclick="restoreEntry(\''+e.id+'\')">復元する</button>';
+  }
+  h+='</div>';
+  const act={create:'追加',update:'編集',delete:'削除',restore:'復元'};
+  h+='<h2>編集履歴</h2><ul class="hist">'
+    +(d.history.length?d.history.map(x=>'<li>'+fmtDate(x.created_at)+' — <b>'+esc(x.editor)+'</b> が'+(act[x.action]||x.action)+'：'+esc(x.summary)+'</li>').join(''):'<li class="muted">履歴がありません</li>')
+    +'</ul>';
+  app.innerHTML=h;
+  window.scrollTo(0,0);
+}
+
+async function showForm(id){
+  const app=document.getElementById('app');
+  let e={term:'',reading:'',meaning:'',speaker:'',example:'',tags:[]};
+  if(id){
+    try{e=(await rpc('goroku_get',{p_id:id})).entry;}
+    catch(err){app.innerHTML='<div class="err">'+esc(err.message)+'</div>';return;}
+  }
+  app.innerHTML='<p><a onclick="'+(id?'showEntry(\''+id+'\')':'goHome()')+'">← 戻る</a></p>'
+    +'<h1>'+(id?'「'+esc(e.term)+'」を編集':'語句を追加')+'</h1>'
+    +'<div id="formerr"></div>'
+    +'<label>あなたの名前（必須・履歴に残ります）</label><input id="f_editor" maxlength="30" value="'+esc(editorName())+'" placeholder="例: わたる">'
+    +'<label>語句名（必須）</label><input id="f_term" maxlength="100" value="'+esc(e.term)+'" placeholder="例: ナイスボレー">'
+    +'<label>読み方</label><input id="f_reading" maxlength="100" value="'+esc(e.reading)+'" placeholder="例: ナイスボレー">'
+    +'<label>意味・説明</label><textarea id="f_meaning" rows="5" maxlength="2000" placeholder="どういう意味か、どんな場面で使うか（例: ネット際で決まったときに叫ぶ言葉）">'+esc(e.meaning)+'</textarea>'
+    +'<label>発言者</label><input id="f_speaker" maxlength="50" value="'+esc(e.speaker)+'" placeholder="例: わたる">'
+    +'<label>使用例</label><textarea id="f_example" rows="3" maxlength="1000" placeholder="例: 「今のボレー決まった！」「ナイスボレー！」">'+esc(e.example)+'</textarea>'
+    +'<label>タグ（カンマ区切りで複数可）</label><input id="f_tags" value="'+esc((e.tags||[]).join(', '))+'" placeholder="例: 口癖, 試合, 練習">'
+    +'<div class="row"><button class="btn" onclick="submitForm('+(id?'\''+id+'\'':'null')+')">'+(id?'保存する':'追加する')+'</button></div>';
+  window.scrollTo(0,0);
+}
+async function submitForm(id){
+  const v=i=>document.getElementById(i).value.trim();
+  const editor=v('f_editor');
+  const tags=v('f_tags').split(/[,、]/).map(s=>s.trim()).filter(Boolean);
+  const args={p_editor:editor,p_term:v('f_term'),p_reading:v('f_reading'),
+    p_meaning:v('f_meaning'),p_speaker:v('f_speaker'),p_example:v('f_example'),p_tags:tags};
+  try{
+    const d=id?await rpc('goroku_update',Object.assign({p_id:id},args))
+              :await rpc('goroku_create',args);
+    saveEditor(editor);
+    showEntry(d.entry.id);
+  }catch(e){
+    document.getElementById('formerr').innerHTML='<div class="err">'+esc(e.message)+'</div>';
+    window.scrollTo(0,0);
+  }
+}
+async function deleteEntry(id,term){
+  const editor=prompt('削除する人の名前を入れてください（履歴に残ります）',editorName());
+  if(editor===null)return;
+  if(!confirm('「'+term+'」を削除しますか？\n削除済み一覧から復元できます。'))return;
+  try{await rpc('goroku_delete',{p_id:id,p_editor:editor.trim()});saveEditor(editor.trim());goHome();}
+  catch(e){alert(e.message);}
+}
+async function restoreEntry(id){
+  const editor=prompt('復元する人の名前を入れてください（履歴に残ります）',editorName());
+  if(editor===null)return;
+  try{await rpc('goroku_restore',{p_id:id,p_editor:editor.trim()});saveEditor(editor.trim());showEntry(id);}
+  catch(e){alert(e.message);}
+}
+async function showDeleted(){
+  const app=document.getElementById('app');
+  let d;
+  try{d=await rpc('goroku_deleted_list',{});}
+  catch(e){app.innerHTML='<div class="err">'+esc(e.message)+'</div>';return;}
+  app.innerHTML='<p><a onclick="goHome()">← トップへ戻る</a></p><h1>削除済みの語句</h1>'
+    +(d.entries.length?'<ul class="entries">'+d.entries.map(e=>'<li><a class="term-link" onclick="showEntry(\''+e.id+'\')">'+esc(e.term)+'</a>'
+      +'<span class="snippet">削除: '+fmtDate(e.updated_at)+'（'+esc(e.updated_by)+'）</span>'
+      +'<button class="btn sub small" onclick="restoreEntry(\''+e.id+'\')">復元する</button></li>').join('')+'</ul>'
+      :'<p class="muted">削除済みの語句はありません。</p>');
+  window.scrollTo(0,0);
+}
+renderHome();
+</script>
+</body>
+</html>
