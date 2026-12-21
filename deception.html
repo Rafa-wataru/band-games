@@ -684,17 +684,24 @@ function fxEnqueue(html, sound, ms){
   fxQueue.push({html, sound, ms: ms||2600});
   if(!fxShowing) fxNext();
 }
+let fxOpenedAt = 0;
 function fxNext(){
-  const fx = $("fx"); if(!fx) return;
+  const fx = $("fx"); if(!fx){ fxShowing=false; return; }
   const item = fxQueue.shift();
   if(!item){ fxShowing=false; fx.className=""; fx.innerHTML=""; return; }
   fxShowing = true;
+  fxOpenedAt = Date.now();
   fx.innerHTML = `<div class="fxinner">${item.html}<div class="fxhint">タップで次へ</div></div>`;
   fx.className = "open";
   if(item.sound) playSound(item.sound);
   clearTimeout(fxTimer); fxTimer = setTimeout(fxNext, item.ms);
 }
-function fxSkip(){ if(fxShowing){ clearTimeout(fxTimer); fxNext(); } }
+function fxSkip(){
+  /* 開いた直後のタップ（ボタン連打の余り）では飛ばさない */
+  if(fxShowing && Date.now() - fxOpenedAt > 450){
+    clearTimeout(fxTimer); fxNext();
+  }
+}
 function confettiOnce(){
   const c = document.createElement("div"); c.className="confetti";
   const colors=["#e9c46a","#ff5d73","#7db4ff","#6fe3a5","#c792ff","#f4f1e6"];
@@ -705,46 +712,61 @@ function confettiOnce(){
   c.innerHTML=h; document.body.appendChild(c);
   setTimeout(()=>c.remove(), 5200);
 }
-let prevFx = null;
+function fxSeen(key){
+  let seen = [];
+  try{ seen = JSON.parse(localStorage.getItem("dec_fx_seen")||"[]"); }catch(e){}
+  if(seen.includes(key)) return true;
+  seen.push(key);
+  if(seen.length > 240) seen = seen.slice(-240);
+  try{ localStorage.setItem("dec_fx_seen", JSON.stringify(seen)); }catch(e){}
+  return false;
+}
+/* フェーズ遷移の検知ではなく「今の状態＋見た記録」で判定する。
+   ポーリングの間にフェーズが2つ進んだり、再読み込みしたりしても
+   演出を取りこぼさない（同じ演出は端末ごとに1回だけ） */
 function detectEffects(){
-  if(!S || !token){ prevFx = null; return; }
+  if(!S || !token) return;
   const r = S.room, me = S.me;
-  const cur = {status:r.status, phase:r.phase, day:r.day, room:r.id};
-  const prev = prevFx; prevFx = cur;
-  const resultKey = x => x.day+":"+x.kind+":"+x.target_name+":"+x.result_text;
-  if(!prev || prev.room !== cur.room){
-    /* 初回表示: 開始直後（1日目昼）だけ役職めくりを出す。過去の結果は再生しない */
-    detectEffects._results = new Set((S.my_results||[]).map(resultKey));
-    if(r.status==="playing" && r.phase==="day_intro" && me.role) maybeFlip();
+  if(r.status === "waiting") return;
+  if(r.status === "playing" && me.role) maybeFlip();
+
+  /* 投票結果（処刑演出）: last_execution があるのは投票直後の夜・終了時だけ */
+  if(r.last_execution){
+    const e = r.last_execution;
+    const key = "exec:"+r.id+":"+r.day+":"+(e.executed_id||"none")+":"+
+      JSON.stringify(e.tally||[]);
+    if(!fxSeen(key)) executionFx(e);
+  }
+  /* 朝の発表: day/vote の間 morning_report が残っている */
+  if(r.phase==="day" || r.phase==="vote" ||
+     (r.status==="finished" && (r.morning_report||[]).length)){
+    if(r.day >= 2 || (r.morning_report||[]).length){
+      const key = "morning:"+r.id+":"+r.day+":"+JSON.stringify(r.morning_report||[]);
+      if(!fxSeen(key)) morningFx(r);
+    }
+  }
+  /* 調査結果: 直近の夜（昨夜）の分だけ。古い結果は再生しない */
+  const resultKey = x => "result:"+r.id+":"+x.day+":"+x.kind+":"+x.target_name+":"+x.result_text;
+  const fresh = (S.my_results||[]).filter(x =>
+    x.day >= r.day - 1 && !fxSeen(resultKey(x)));
+  (S.my_results||[]).forEach(x => fxSeen(resultKey(x)));
+  fresh.slice().reverse().forEach(resultFx);
+
+  if(r.status === "finished"){
+    if(!fxSeen("finished:"+r.id)) finishedFx();
     return;
   }
-  if(!detectEffects._results) detectEffects._results = new Set();
-  const newResults = (S.my_results||[]).filter(x=>!detectEffects._results.has(resultKey(x)));
-  newResults.forEach(x=>detectEffects._results.add(resultKey(x)));
-  const showResults = () => newResults.slice().reverse().forEach(resultFx);
-  const execKey = r.last_execution
-    ? r.id+":"+r.day+":"+(r.last_execution.executed_id||"none")+":"+
-      JSON.stringify(r.last_execution.tally||[]) : "";
-  if(execKey && execKey !== detectEffects._exec){
-    const first = !detectEffects._exec;
-    detectEffects._exec = execKey;
-    if(!first || prev.phase==="vote") executionFx(r.last_execution);
-  }
-  if(prev.status==="waiting" && r.status==="playing"){ maybeFlip(); return; }
-  if(prev.phase === r.phase && prev.day === r.day && prev.status === r.status){
-    showResults(); return;
-  }
-  if(r.status==="finished"){ showResults(); finishedFx(); return; }
-  if(r.phase==="night" && prev.phase!=="night"){
-    if(me.alive && !me.has_night_action) sleepFx();
-    else fxEnqueue(`<div style="font-size:64px">🌕</div><div class="fxtitle">${r.day}日目の夜</div>
-      <div class="fxsub">村は眠りにつく…能力を持つ人は行動を確定してください</div>`, "night", 2300);
-  }else if(r.phase==="day" && prev.phase==="night"){
-    morningFx(r);
-    showResults();
-  }else if(r.phase==="vote" && prev.phase!=="vote"){
-    fxEnqueue(`<div style="font-size:64px">🗳️</div><div class="fxtitle">投票の時間</div>
-      <div class="fxsub">処刑したい人を選んでください。同票なら処刑なしです</div>`, "vote", 2300);
+  if(r.phase === "night"){
+    if(!fxSeen("night:"+r.id+":"+r.day)){
+      if(me.alive && !me.has_night_action) sleepFx();
+      else fxEnqueue(`<div style="font-size:64px">🌕</div><div class="fxtitle">${r.day}日目の夜</div>
+        <div class="fxsub">村は眠りにつく…能力を持つ人は行動を確定してください</div>`, "night", 2300);
+    }
+  }else if(r.phase === "vote"){
+    if(!fxSeen("vote:"+r.id+":"+r.day)){
+      fxEnqueue(`<div style="font-size:64px">🗳️</div><div class="fxtitle">投票の時間</div>
+        <div class="fxsub">処刑したい人を選んでください。同票なら処刑なしです</div>`, "vote", 2300);
+    }
   }
 }
 function maybeFlip(){
