@@ -251,6 +251,107 @@ animation:confettifall 3.4s linear both}
 .winpanel{box-shadow:0 0 0 1px rgba(233,196,106,.55),0 0 44px rgba(233,196,106,.35),0 14px 34px rgba(0,0,0,.55)}
 .chat .msg{box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07)}
 button.vote-target{font-weight:700}
+
+/* ---- 投票ステージ演出（人型フィギュア＋落とし穴＋役職カード） ---- */
+.votestage{position:relative;display:flex;justify-content:center;align-items:flex-end;
+gap:1px;margin:26px auto 4px;max-width:94vw}
+.person{position:relative;flex:0 1 auto;width:min(74px,calc(94vw/var(--n,8)));
+text-align:center;padding-bottom:30px}
+.person .fig{position:relative;animation:personbob 1.5s ease-in-out infinite alternate}
+@keyframes personbob{from{transform:translateY(0) rotate(-1.2deg)}
+to{transform:translateY(-5px) rotate(1.2deg)}}
+.person svg{width:100%;height:auto;display:block;overflow:visible}
+.person svg *{transform-box:view-box}
+.person .arm{stroke:#f4f1e6;stroke-width:6;stroke-linecap:round;fill:none}
+.person .al{transform-origin:26px 80px;animation:armsway 1.5s ease-in-out infinite alternate}
+.person .ar{transform-origin:74px 80px;animation:armsway 1.5s ease-in-out infinite alternate-reverse}
+@keyframes armsway{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+.person .pname{font-size:11px;font-weight:700;color:#cfd6f5;margin-top:2px;
+white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.votebadge{position:absolute;top:-24px;left:50%;transform:translateX(-50%) scale(0);
+background:linear-gradient(180deg,#ff5d73,#8e1626);color:#fff;font-weight:800;
+font-size:12px;border-radius:999px;padding:2px 9px;white-space:nowrap;z-index:3;
+box-shadow:0 4px 12px rgba(0,0,0,.55);animation:badgepop .4s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes badgepop{to{transform:translateX(-50%) scale(1)}}
+.floorseg{position:absolute;left:-1px;right:-1px;bottom:16px;height:11px;z-index:1}
+.floorseg .plank{position:absolute;inset:0;border-radius:2px;
+background:repeating-linear-gradient(90deg,#5a4030 0 16px,#4a3426 16px 18px);
+box-shadow:0 3px 0 #2c1e14,0 8px 14px rgba(0,0,0,.5)}
+.floorseg .hole{position:absolute;inset:1px 4px;border-radius:50%;background:#000;
+box-shadow:inset 0 0 14px #000,0 0 0 2px rgba(0,0,0,.7);opacity:0}
+.person.exec .floorseg .hole{animation:holeopen .3s ease 1.75s both}
+@keyframes holeopen{to{opacity:1}}
+.floorseg .trap{position:absolute;top:0;width:50%;height:100%;opacity:0;
+background:repeating-linear-gradient(90deg,#6b4c36 0 16px,#543a29 16px 18px)}
+.floorseg .trap.l{left:0;transform-origin:left top;border-radius:2px 0 0 2px}
+.floorseg .trap.r{right:0;transform-origin:right top;border-radius:0 2px 2px 0}
+.person.exec .floorseg .plank{animation:plankgone .05s linear 1.78s both}
+@keyframes plankgone{to{opacity:0}}
+.person.exec .floorseg .trap{opacity:1}
+.person.exec .floorseg .trap.l{animation:trapopenl .55s cubic-bezier(.5,0,.8,.4) 1.78s both}
+.person.exec .floorseg .trap.r{animation:trapopenr .55s cubic-bezier(.5,0,.8,.4) 1.78s both}
+@keyframes trapopenl{to{transform:rotate(72deg)}}
+@keyframes trapopenr{to{transform:rotate(-72deg)}}
+.votestage.has-exec{margin-top:132px}
+.votestage.has-exec .person:not(.exec){animation:otherdim .7s ease .95s both}
+@keyframes otherdim{to{opacity:.38;filter:grayscale(.6) brightness(.75)}}
+.person.exec{z-index:4}
+.person.exec .fig{animation:execfall 5.9s ease both}
+@keyframes execfall{
+0%{transform:none}
+13%{transform:translateY(-3px)}
+16%{transform:scale(1.16)}
+24%{transform:scale(1.16) translateX(-2px)}
+27%{transform:scale(1.16) translateX(2px)}
+30%{transform:scale(1.16) translateX(-2px)}
+33%{transform:scale(1.16) translateY(0)}
+38%{transform:scale(1.13) translateY(16px) rotate(-3deg)}
+46%{transform:scale(1.08) translateY(86px) rotate(5deg);opacity:1}
+54%{transform:scale(1.02) translateY(196px) rotate(-7deg);opacity:0}
+100%{transform:translateY(196px);opacity:0}}
+.person.exec .al{animation:flaill .16s ease-in-out 1.95s 9 alternate}
+.person.exec .ar{animation:flailr .16s ease-in-out 1.95s 9 alternate}
+@keyframes flaill{from{transform:rotate(38deg)}to{transform:rotate(-52deg)}}
+@keyframes flailr{from{transform:rotate(-38deg)}to{transform:rotate(52deg)}}
+.person.exec .pname{animation:execname .5s ease 3.1s both}
+@keyframes execname{to{color:#ff8fa0}}
+.surprise{position:absolute;top:-16px;right:-4px;font-size:26px;font-weight:900;
+color:#ffd94d;text-shadow:0 2px 0 #8e1626,0 0 14px rgba(255,217,77,.8);
+opacity:0;z-index:5;pointer-events:none}
+.person.exec .surprise{animation:surprisepop 1.5s ease 1.55s both}
+@keyframes surprisepop{0%{opacity:0;transform:scale(.3) rotate(-16deg)}
+18%{opacity:1;transform:scale(1.45) rotate(8deg)}
+34%{transform:scale(1.1) rotate(-5deg)}
+70%{opacity:1}
+100%{opacity:0;transform:translateY(52px) scale(1)}}
+.sweat{position:absolute;top:6px;left:-6px;font-size:17px;opacity:0;z-index:5}
+.person.exec .sweat{animation:sweatfly 1.1s ease 1.95s both}
+@keyframes sweatfly{0%{opacity:0;transform:none}
+25%{opacity:1}
+100%{opacity:0;transform:translate(-20px,-16px) rotate(-30deg)}}
+.spotring{position:absolute;left:50%;bottom:8px;width:120%;aspect-ratio:2.6;
+transform:translateX(-50%);border-radius:50%;pointer-events:none;opacity:0;
+background:radial-gradient(ellipse,rgba(255,93,115,.5),rgba(255,93,115,0) 70%)}
+.person.exec .spotring{animation:spotin .5s ease .95s both}
+@keyframes spotin{to{opacity:1}}
+.fluttercard{position:absolute;bottom:6px;left:var(--ex,50%);width:92px;z-index:6;
+opacity:0;pointer-events:none;filter:drop-shadow(0 14px 22px rgba(0,0,0,.7))}
+.fluttercard img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;
+border:1px solid rgba(233,196,106,.75);display:block}
+.fluttercard .cardback{width:100%;aspect-ratio:2/3;border-radius:10px;display:grid;
+place-items:center;font-size:44px;border:1px solid rgba(233,196,106,.75);
+background:radial-gradient(circle at 50% 34%,#2a3768,#0a0f2c 72%)}
+.fluttercard.go{animation:flutter 2.5s ease-in-out 2.55s both}
+@keyframes flutter{
+0%{opacity:0;left:var(--ex,50%);transform:translate(-50%,-34px) rotate(0deg) scale(.55)}
+10%{opacity:1}
+30%{transform:translate(calc(-50% + 26px),-64px) rotate(15deg) scale(.78)}
+52%{transform:translate(calc(-50% - 24px),-88px) rotate(-14deg) scale(.92)}
+74%{left:50%;transform:translate(calc(-50% + 10px),-100px) rotate(7deg) scale(1.06)}
+100%{opacity:1;left:50%;transform:translate(-50%,-108px) rotate(0deg) scale(1.18)}}
+.revealtext{min-height:30px;margin-top:6px;font-size:18px;font-weight:800;color:#f8efcf;
+opacity:0;animation:revealtextin .6s ease 4.55s both}
+@keyframes revealtextin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -422,6 +523,14 @@ function playSound(kind){
   else if(kind==="claw"){ noiseBurst(.28,.12,.15); noiseBurst(.28,.12,.42); noiseBurst(.34,.13,.69); tone(110,.8,"sawtooth",.035,.2,55); }
   else if(kind==="vote"){ tone(147,.5,"triangle",.07,0); tone(147,.5,"triangle",.07,.45); }
   else if(kind==="exec"){ tone(392,.7,"triangle",.06,0,196); noiseBurst(.4,.05,.5); }
+  else if(kind==="trapfall"){
+    tone(147,.4,"triangle",.07,.1); tone(147,.4,"triangle",.07,.55);
+    tone(880,.35,"sine",.05,.95,1320);
+    noiseBurst(.5,.09,1.7); tone(90,.6,"sawtooth",.04,1.75,55);
+    tone(990,1.05,"sine",.055,2.0,180);
+    noiseBurst(.7,.035,2.7); noiseBurst(.6,.03,3.5);
+    [523,659,784].forEach((f,i)=>tone(f,.7,"triangle",.055,4.55+i*.14));
+  }
   else if(kind==="win"){ [523,659,784,1047].forEach((f,i)=>tone(f,.55,"triangle",.06,i*.17)); }
   else if(kind==="lose"){ tone(330,.8,"sine",.055,0,262); tone(262,1,"sine",.055,.4,196); }
 }
@@ -527,31 +636,58 @@ function morningFx(r){
     <div class="fxsub">${dead.map(d=>esc(d.name)).join("、")} が死亡していました</div>`,
     hasClaw ? "claw" : "morning", 4200);
 }
+function personHtml(p, i, votes, isExec){
+  const face = p.icon_image
+    ? `<defs><clipPath id="faceclip${i}"><circle cx="50" cy="34" r="20"/></clipPath></defs>
+       <image href="${esc(p.icon_image)}" x="30" y="14" width="40" height="40"
+         preserveAspectRatio="xMidYMid slice" clip-path="url(#faceclip${i})"/>`
+    : `<text x="50" y="44" font-size="${p.icon_preset||p.is_cpu?27:24}" text-anchor="middle"
+         fill="#f4f1e6" font-weight="800">${esc(p.icon_preset&&PRESETS[p.icon_preset]
+           ? PRESETS[p.icon_preset] : p.is_cpu ? "🤖" : (p.name||"?").slice(0,1))}</text>`;
+  return `<div class="person ${isExec?"exec":""}">
+    ${votes?`<span class="votebadge" style="animation-delay:${(0.25+i*0.09).toFixed(2)}s">${votes}票</span>`:""}
+    <div class="fig" style="animation-delay:${(i*0.17).toFixed(2)}s">
+      ${isExec?`<span class="surprise">‼</span><span class="sweat">💦</span>`:""}
+      <svg viewBox="0 0 100 130" aria-hidden="true">
+        <path class="arm al" d="M26 80 L9 104"/>
+        <path class="arm ar" d="M74 80 L91 104"/>
+        <path d="M18 126 L18 94 Q18 60 50 60 Q82 60 82 94 L82 126"
+          fill="#141c3d" stroke="#f4f1e6" stroke-width="6" stroke-linejoin="round"/>
+        <circle cx="50" cy="34" r="24" fill="#101736" stroke="#f4f1e6" stroke-width="6"/>
+        ${face}
+      </svg>
+    </div>
+    <div class="pname">${p.is_cpu?"🤖 ":""}${esc(p.name)}</div>
+    ${isExec?`<span class="spotring"></span>`:""}
+    <div class="floorseg"><span class="hole"></span><span class="plank"></span>
+      ${isExec?`<span class="trap l"></span><span class="trap r"></span>`:""}</div>
+  </div>`;
+}
 function executionFx(e){
   if(!e) return;
   const tally = e.tally||[];
-  const max = Math.max(1, ...tally.map(t=>t.count));
-  const bars = tally.map(t=>`<div class="tallybar">${avatarHtml(t,"")}
-    <span style="min-width:5em">${t.is_cpu?"🤖 ":""}${esc(t.name)}</span>
-    <span class="bar"><span class="fill" style="display:block;width:${Math.round(t.count/max*100)}%"></span></span>
-    <b>${t.count}票</b></div>`).join("");
-  let main;
+  const votes = {};
+  tally.forEach(t=>{ votes[t.id] = t.count; });
+  /* 投票時点で生きていた人 = 今の生存者 + 処刑された人 */
+  const stage = S.players.filter(p=>p.alive || p.id===e.executed_id);
+  const execIdx = stage.findIndex(p=>p.id===e.executed_id);
+  const people = stage.map((p,i)=>personHtml(p, i, votes[p.id]||0, p.id===e.executed_id)).join("");
+  const exPct = execIdx>=0 ? ((execIdx+0.5)/Math.max(1,stage.length)*100).toFixed(1) : 50;
+  let card = "", reveal = "", ms = 3400, sound = "vote";
   if(e.executed_name){
-    const pl = S.players.find(p=>p.id===e.executed_id) || {};
-    const who = {...pl, name:e.executed_name, is_cpu:e.executed_is_cpu,
-      icon_preset:e.executed_icon_preset, icon_image:e.executed_icon_image};
-    main = `<div class="fxdeath"><div class="one fall">
-      ${avatarHtml(who,"big")}
-      <div style="font-weight:800;margin-top:6px">${who.is_cpu?"🤖 ":""}${esc(e.executed_name)}</div>
-      <div class="fxsub" style="margin:0">（${esc(e.role||"不明")}）が処刑されました</div>
-      ${e.role_code?roleCardImg(e.role_code,"roleimg"):""}
-    </div></div>`;
+    ms = 6200; sound = "trapfall";
+    card = `<div class="fluttercard go" style="--ex:${exPct}%">
+      ${e.role_code ? roleCardImg(e.role_code,"") : `<div class="cardback">🌕</div>`}</div>`;
+    reveal = `<div class="revealtext">${e.executed_is_cpu?"🤖 ":""}${esc(e.executed_name)} は
+      （${esc(e.role||"不明")}）でした</div>`;
   }else{
-    main = `<div class="fxsub" style="font-size:18px">処刑者はいませんでした</div>`;
+    reveal = `<div class="fxsub" style="font-size:18px">処刑者はいませんでした</div>`;
   }
-  fxEnqueue(`<div class="fxtitle">投票結果</div><div style="margin:14px 0">${bars}
-    ${e.abstain?`<div class="fxsub">棄権 ${e.abstain}票</div>`:""}</div>${main}`,
-    e.executed_name ? "exec" : "vote", 4200);
+  fxEnqueue(`<div class="fxtitle">投票結果</div>
+    <div class="votestage ${e.executed_name?"has-exec":""}" style="--n:${Math.max(1,stage.length)}">
+      ${people}${card}</div>
+    ${e.abstain?`<div class="fxsub">棄権 ${e.abstain}票</div>`:""}${reveal}`,
+    sound, ms);
 }
 function finishedFx(){
   const me=S.me, r=S.room;
@@ -639,7 +775,7 @@ function accountHtml(){
     const presets = Object.keys(PRESETS).map(k=>
       `<button class="${account.icon_preset===k&&!account.icon_image?"sel":""}"
         title="${k}" onclick="setPresetIcon('${k}')">${PRESETS[k]}</button>`).join("");
-    return `<div class="panel"><h2>アカウント</h2>
+    return `<div class="panel"><h2>アカウント設定</h2>
       <div class="acctline">${avatarHtml({...account,name:account.display_name},"mid")}
         <span><b>${esc(account.display_name)}</b>
         <span class="muted">（ID: ${esc(account.login_id)}）</span></span>
@@ -740,28 +876,39 @@ async function loadAccount(){
     localStorage.setItem("dec_account",JSON.stringify(account));
     if(!token) render();
   }catch(e){
-    session=""; account=null;
-    localStorage.removeItem("dec_session"); localStorage.removeItem("dec_account");
-    if(!token) render();
+    /* 通信エラー等では保存済みログインを消さない。有効期限切れのときだけ消す */
+    if(String(e.message||"").includes("有効期限")){
+      session=""; account=null;
+      localStorage.removeItem("dec_session"); localStorage.removeItem("dec_account");
+      if(!token) render();
+    }
   }
 }
 
 function titleHtml(){
-  return `<h1>Fool <span class="wolf">werewolf</span> game</h1>
-  <div class="claws" aria-hidden="true"><i></i><i></i><i></i></div>
-  <p class="catch">満月の村で、正体を隠し、真実を暴け。6〜12人の人狼ゲーム</p>
-  ${accountHtml()}
-  <div class="panel"><h2>部屋を作る</h2>
+  const createPanel = `<div class="panel"><h2>部屋を作る</h2>
+    ${account?`<div class="acctline" style="margin-bottom:8px">
+      ${avatarHtml({...account,name:account.display_name},"mid")}
+      <span><b>${esc(account.display_name)}</b> としてプレイします</span></div>`:""}
     <input type="text" id="nameIn" data-save placeholder="あなたの名前" maxlength="20"
       value="${account?esc(account.display_name):""}">
     <button class="gold" onclick="createRoom()">部屋を作る</button>
     <p class="muted">人数が6人未満でも、不足分をCPUが補充して開始できます。ロビーでCPUの追加人数も選べます。1人でも遊べます。</p>
-  </div>
-  <div class="panel"><h2>部屋に参加する</h2>
+  </div>`;
+  const joinPanel = `<div class="panel"><h2>部屋に参加する</h2>
     <input type="text" id="codeIn" data-save placeholder="6桁の部屋コード" maxlength="6" inputmode="numeric">
     <button onclick="joinRoom()">参加する</button>
     <p class="muted">名前は上の欄に入力してください${account?"（空欄ならアカウント名になります）":""}。入室時に名前を変えても、アイコンはアカウントのものが使われます。</p>
-  </div>
+  </div>`;
+  /* ログイン中は部屋作成・参加を上に、アカウント設定を下に置く。
+     ログアウト中はアカウント欄を上に戻す */
+  const panels = account
+    ? createPanel + joinPanel + accountHtml()
+    : accountHtml() + createPanel + joinPanel;
+  return `<h1>Fool <span class="wolf">werewolf</span> game</h1>
+  <div class="claws" aria-hidden="true"><i></i><i></i><i></i></div>
+  <p class="catch">満月の村で、正体を隠し、真実を暴け。6〜12人の人狼ゲーム</p>
+  ${panels}
   <p style="text-align:center"><button class="ghost" onclick="openRules()">📖 ルールを見る</button></p>`;
 }
 async function createRoom(){
