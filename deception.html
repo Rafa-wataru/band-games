@@ -529,6 +529,49 @@ background:#ff2244;border:2px solid #0a0f26;box-shadow:0 0 8px rgba(255,34,68,.9
 border-radius:18px;letter-spacing:.06em;margin:0}
 .version-tag{position:fixed;right:12px;bottom:10px;z-index:30;color:#8b96c4;font-size:12px;
 letter-spacing:.08em;text-shadow:0 1px 5px #000;pointer-events:none}
+/* ---- v1.4.1 ホーム画面 ---- */
+.home-wrap{min-height:calc(100dvh - 150px);display:flex;flex-direction:column}
+.home-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.profile-card{display:flex;align-items:center;gap:10px;text-align:left;margin:0;
+background:linear-gradient(160deg,rgba(38,48,92,.78),rgba(13,18,42,.85));
+border:1px solid rgba(233,196,106,.55);border-radius:16px;padding:7px 16px 7px 8px;
+box-shadow:0 8px 22px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08)}
+.profile-card .avatar{width:46px;height:46px;font-size:23px}
+.profile-card .pname2{font-weight:900;font-size:16px;line-height:1.3;color:var(--text)}
+.profile-card .psub{font-size:11px;color:var(--muted);letter-spacing:.06em}
+.profile-card.guest{border-color:var(--line)}
+.home-logo{margin-top:6vh;text-align:center;animation:menuUp .55s cubic-bezier(.2,.9,.3,1) both}
+.home-logo h1{margin-top:0;font-size:clamp(36px,10.5vw,58px)}
+.home-menu{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:26px}
+.home-menu button{position:relative;margin:0;width:76px;padding:10px 2px 8px;border-radius:16px;
+background:linear-gradient(160deg,rgba(38,48,92,.78),rgba(13,18,42,.85));
+border:1px solid var(--line);color:var(--text);box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.home-menu button .mic{display:block;font-size:25px;line-height:1.25;filter:drop-shadow(0 2px 5px rgba(0,0,0,.7))}
+.home-menu button .mlb{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.04em;margin-top:2px}
+.home-menu button:active{transform:scale(.95)}
+.play-area{text-align:center;padding:20px 0 calc(26px + env(safe-area-inset-bottom))}
+.play-btn{position:relative;margin:0;width:min(430px,92%);padding:24px 10px;border-radius:999px;
+font-size:clamp(25px,7vw,32px);font-weight:900;letter-spacing:.14em;color:#fff8e2;
+background:linear-gradient(180deg,#e3b94e,#b98c2e 55%,#7d5f16);
+border:2px solid #ffe9a8;text-shadow:0 2px 4px rgba(60,40,0,.65);
+box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 34px rgba(233,196,106,.55),inset 0 2px 0 rgba(255,255,255,.55);
+animation:playpulse 1.6s ease-in-out infinite}
+@keyframes playpulse{0%,100%{transform:scale(1);box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 22px rgba(233,196,106,.4),inset 0 2px 0 rgba(255,255,255,.55)}
+50%{transform:scale(1.035);box-shadow:0 16px 38px rgba(0,0,0,.6),0 0 48px rgba(233,196,106,.85),inset 0 2px 0 rgba(255,255,255,.55)}}
+.play-btn:active{animation:none;transform:scale(.97)}
+.play-sub{margin-top:10px;color:#d8dcf2;font-size:12.5px;letter-spacing:.12em;text-shadow:0 1px 6px #000}
+.choose-wrap{max-width:520px;margin:8vh auto 0;text-align:center;animation:menuUp .45s cubic-bezier(.2,.9,.3,1) both}
+.choose-wrap h2{border:none;padding:0;font-size:24px;text-align:center;margin:0 0 6px}
+.choose-btn{display:block;width:100%;margin:14px 0;padding:26px 12px;border-radius:20px;
+font-size:clamp(21px,6vw,26px);font-weight:900;letter-spacing:.08em}
+.choose-btn .csub{display:block;font-size:13px;font-weight:400;letter-spacing:.04em;opacity:.85;margin-top:4px}
+.choose-btn.pop1{animation:choosepop .45s cubic-bezier(.2,1.5,.4,1) both}
+.choose-btn.pop2{animation:choosepop .45s cubic-bezier(.2,1.5,.4,1) .1s both}
+@keyframes choosepop{0%{opacity:0;transform:translateY(34px) scale(.92)}100%{opacity:1;transform:none}}
+.back-btn{margin:6px 0 0}
+.form-wrap{max-width:560px;margin:4vh auto 0;animation:menuUp .45s cubic-bezier(.2,.9,.3,1) both}
+.form-wrap .panel{margin-top:12px}
+
 /* ---- 称号バッジ ---- */
 .title-badge{display:inline-block;font-size:11px;font-weight:700;color:#ffe9a8;
 background:linear-gradient(160deg,rgba(125,95,22,.85),rgba(74,53,16,.85));
@@ -658,6 +701,78 @@ border-radius:12px;padding:9px 13px;margin:7px 0;
 background:linear-gradient(160deg,rgba(125,95,22,.35),rgba(24,20,8,.75))}
 .award-row .trophy{font-size:26px}
 
+
+/* ---- v1.5.0 コイン / スタンプ / ショップ / リアクション / 観戦 ---- */
+.avatar.custom{background:#141c3d;padding:0}
+.avatar.custom svg{width:100%;height:100%;display:block}
+.coin-chip{display:inline-block;background:linear-gradient(160deg,rgba(125,95,22,.85),rgba(74,53,16,.85));
+border:1px solid var(--gold);color:#ffe9a8;border-radius:999px;padding:4px 13px;font-weight:900;
+box-shadow:0 4px 14px rgba(0,0,0,.45);white-space:nowrap}
+.home-stamp{max-width:560px;margin:14px auto 0;width:100%}
+.stamp-cells{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}
+.stamp-cell{text-align:center;border:1px dashed var(--line);border-radius:12px;padding:7px 1px 5px;
+background:rgba(8,12,30,.5);min-height:66px}
+.stamp-cell.done{border-style:solid;border-color:var(--gold);background:rgba(125,95,22,.35)}
+.stamp-cell.today{box-shadow:0 0 0 2px rgba(233,196,106,.65),0 0 16px rgba(233,196,106,.35)}
+.stamp-date{font-size:10.5px;color:var(--muted);line-height:1.25}
+.stamp-mark{font-size:23px;line-height:1.35;filter:drop-shadow(0 2px 6px rgba(233,196,106,.7))}
+.stamp-cell:not(.done) .stamp-mark{color:#5a648f;filter:none}
+.just-stamped{display:inline-block;animation:stampPop .75s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stampPop{0%{transform:scale(2.4) rotate(-20deg);opacity:0}55%{transform:scale(.9) rotate(4deg);opacity:1}100%{transform:scale(1) rotate(-6deg)}}
+.coin-float{color:#ffe9a8;font-weight:900;font-size:19px;text-shadow:0 0 16px rgba(233,196,106,.8);
+animation:coinFloat 1.5s ease both}
+@keyframes coinFloat{0%{opacity:0;transform:translateY(14px) scale(.8)}35%{opacity:1;transform:translateY(0) scale(1.08)}100%{opacity:1;transform:none}}
+.shop-preview{text-align:center}
+.shop-preview .av-big{width:178px;height:178px;border-radius:30px;overflow:hidden;margin:6px auto;
+border:2px solid var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 30px rgba(233,196,106,.35)}
+.shop-preview .av-big svg{width:100%;height:100%;display:block}
+.mode-row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.mode-row button{margin:0;padding:8px 14px;border-radius:999px}
+.shop-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 10px;justify-content:center}
+.shop-tabs button{margin:0;padding:8px 13px;border-radius:999px;font-size:14px}
+.part-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+@media (max-width:560px){.part-grid{grid-template-columns:repeat(3,1fr)}}
+.part-card{margin:0;text-align:center;padding:9px 3px 7px;border-radius:15px;color:var(--text);
+background:linear-gradient(160deg,rgba(38,48,92,.7),rgba(16,21,46,.85))}
+.part-card .mini{width:62px;height:62px;border-radius:50%;overflow:hidden;margin:0 auto 4px;
+border:2px solid var(--line);background:#141c3d}
+.part-card .mini svg{width:100%;height:100%;display:block}
+.part-card.sel{border-color:var(--gold);box-shadow:0 0 0 2px rgba(233,196,106,.7),0 0 18px rgba(233,196,106,.4)}
+.part-card .pname3{display:block;font-size:12.5px;font-weight:800;line-height:1.3}
+.part-card .part-price{display:block;font-size:12px;font-weight:700;line-height:1.35}
+.rar-free{color:#b6bcdc}.rar-100{color:#a9f2c8}.rar-300{color:#bcd8ff}
+.rar-800{color:#e2c6ff}.rar-2000{color:#ffe9a8;text-shadow:0 0 10px rgba(233,196,106,.85)}
+.part-card.rar-b-100{border-color:#3f7d5a}.part-card.rar-b-300{border-color:#3f639e}
+.part-card.rar-b-800{border-color:#7a4fae}.part-card.rar-b-2000{border-color:var(--gold);
+background:linear-gradient(160deg,rgba(125,95,22,.5),rgba(40,30,8,.85))}
+.shop-action{margin-top:14px;text-align:center}
+.shop-warn{color:var(--red);font-weight:800}
+.chat .msg-main{min-width:0}
+.chat .msg.specch{background:linear-gradient(160deg,rgba(30,80,80,.85),rgba(16,44,52,.9));border-color:rgba(111,227,200,.45)}
+.reactions{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;align-items:center}
+.chat-newbtn{display:block;margin:6px auto 0;padding:6px 16px;border-radius:999px;
+  background:linear-gradient(160deg,#e9c46a,#c98a2e);color:#241a05;font-weight:bold;
+  border:none;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+.react-chip{margin:0;padding:2px 9px;font-size:13px;border-radius:999px;
+background:rgba(8,12,30,.55);border-color:var(--line);color:var(--text);box-shadow:none}
+.react-chip.mine{border-color:var(--gold);background:rgba(125,95,22,.6);color:#ffe9a8;font-weight:800}
+.react-add{margin:0;padding:2px 10px;font-size:13px;border-radius:999px;
+background:rgba(8,12,30,.4);border-color:var(--line);color:var(--muted);box-shadow:none}
+.react-picker{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.react-picker button{margin:0;padding:5px 10px;font-size:18px;border-radius:999px}
+.role-chip-row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.role-chip{margin:0;padding:7px 12px;border-radius:999px;font-size:13.5px}
+.role-chip.excluded{border-color:var(--red);background:linear-gradient(160deg,rgba(142,22,38,.75),rgba(70,10,22,.85));
+color:#ffd9de;text-decoration:line-through}
+.day-timer{text-align:center;font-size:19px;font-weight:900;color:#ffe9a8;margin:8px 0 2px;
+text-shadow:0 0 16px rgba(233,196,106,.65)}
+.day-timer.warn{color:var(--red);animation:tapblink .7s ease-in-out infinite}
+.spec-badge{display:inline-block;background:linear-gradient(160deg,rgba(30,80,80,.9),rgba(16,44,52,.9));
+border:1px solid #6fe3c8;color:#c8fff2;border-radius:999px;padding:4px 16px;font-weight:900;
+box-shadow:0 4px 16px rgba(0,0,0,.5)}
+.coin-reward{text-align:center;font-size:23px;font-weight:900;color:#ffe9a8;margin:12px 0;
+text-shadow:0 0 18px rgba(233,196,106,.75)}
+
 </style>
 </head>
 <body>
@@ -769,6 +884,18 @@ background:linear-gradient(160deg,rgba(125,95,22,.35),rgba(24,20,8,.75))}
  </div>
 </div>
 
+
+<div id="shopModal" class="modal" onclick="if(event.target===this)closeModal('shopModal')">
+ <div class="sheet">
+  <div class="row" style="justify-content:space-between">
+    <h2 style="border:none;padding:0;margin:0">🛍️ アバターショップ</h2>
+    <button class="ghost" onclick="closeModal('shopModal')">閉じる ✕</button>
+  </div>
+  <div id="shopBody"></div>
+  <p style="text-align:center"><button class="gold" onclick="closeModal('shopModal')">閉じる</button></p>
+ </div>
+</div>
+
 <div id="rules" class="modal" onclick="if(event.target===this)closeRules()">
  <div class="sheet">
   <div class="row" style="justify-content:space-between">
@@ -815,9 +942,21 @@ background:linear-gradient(160deg,rgba(125,95,22,.35),rgba(24,20,8,.75))}
     <li>朝の発表では死亡者と役職が公開されます（死因は非公開、掃除屋に隠された人は「不明」）。処刑された人の役職も公開されます。</li>
     <li>陣営の人数配分は合計人数で固定です（6人=市民4/人狼2、7人=4/2/第三1、8人=5/2/1、9人=6/2/1、10人=6/3/1、11人=7/3/1、12人=7/4/1）。6人のときは第三陣営は登場しません。第三陣営をOFFにすると、その枠は市民陣営になります。</li>
     <li>各陣営の中でどの役職が出るかは毎試合ランダムに決まります。ただし<b>占い師は必ず1人登場</b>し、<b>人狼陣営には人狼か狙撃手が必ず1人以上</b>います（人狼だけ・狙撃手だけ・両方のいずれもあり、狂人と掃除屋だけにはなりません）。第三陣営は全体で1人で、狐・復讐者・道化師・ボマー・狸のどれかになります。バカは比較的出やすくなっています。</li>
-    <li>ロビーで設定できるのは、第三陣営のON/OFFとCPU追加人数だけです。</li>
+    <li>ロビーでホストが設定できるのは、第三陣営のON/OFF、CPU追加人数、<b>昼の制限時間（なし／3分／5分）</b>、<b>出さない役職</b>です。占い師は必ず登場するため除外できず、人狼と狙撃手の両方を除外することもできません。制限時間がある場合、昼の残り時間が画面に表示されます。</li>
     <li>IDとパスワードでアカウントを作ると、アイコン（写真のアップロードまたはマーク選択）が別の端末でも引き継がれます。アカウントなしのゲスト参加もできます。</li>
     <li>朝の死亡発表では、襲撃で死亡した人のアイコンに赤い爪痕の演出が入ります。</li>
+  </ul>
+    <h2>コイン・スタンプ・ショップ</h2>
+  <ul>
+    <li>アカウントでログインして試合を終えると<b>コイン</b>がもらえます（結果画面に表示）。</li>
+    <li>ホームの<b>ログインスタンプ</b>を毎日押すと+30コイン、7日連続でボーナス込み+230コインもらえます。</li>
+    <li>コインは<b>🛍️ アバターショップ</b>でアバターのパーツ（髪型・髪色・目・口・服・装飾・フレーム・背景）と交換できます。買う前に試着でき、装備したアバターはロビー・チャット・投票・死亡発表・結果・ランキングなど、アイコンが出る場所すべてに表示されます。装備はサーバーに保存され、別の端末でも引き継がれます。</li>
+    <li>アイコンはカスタムアバター／プリセットマーク／写真から選べます。</li>
+  </ul>
+  <h2>リアクション・観戦</h2>
+  <ul>
+    <li>チャットの発言の下の「＋」から絵文字リアクション（👍🤔😱❤️🔥👀）を付けられます。同じ絵文字をもう一度押すと取り消せます。</li>
+    <li>ホームの「👁 観戦する」から部屋コードを入れて観戦できます。観戦者はプレイヤー一覧・昼チャット・投票結果・朝の発表・結果を見られ、観戦者同士のチャットもできます（夜の行動や投票はできません）。</li>
   </ul>
   <p style="text-align:center"><button class="gold" onclick="closeRules()">閉じる</button></p>
  </div>
@@ -851,8 +990,250 @@ function closeRules(){ $("rules").classList.remove("open"); }
 function toast(msg){ const t=$("toast"); t.textContent=msg; t.style.display="block";
   clearTimeout(t._h); t._h=setTimeout(()=>t.style.display="none",3600); }
 
+/* ================= v1.5.0 カスタムアバター ================= */
+const AVATAR_CATS = [["hair","髪型"],["hairColor","髪色"],["eyes","目"],["mouth","口"],
+  ["outfit","服"],["accessory","装飾"],["frame","フレーム"],["bg","背景"]];
+const AVATAR_PARTS = {
+  hair:[["hair1","ショート",0],["hair2","ロング",0],["hair3","ツインテール",100],
+    ["hair4","ポニーテール",100],["hair5","ツンツン",300],["hair6","ボブ",300],
+    ["hair7","ふわふわカール",800],["hair8","伝説のたてがみ",2000]],
+  hairColor:[["color1","黒",0],["color2","茶",0],["color3","金",100],["color4","ピンク",100],
+    ["color5","青",300],["color6","緑",300],["color7","銀",800],["color8","虹色",2000]],
+  eyes:[["eyes1","ぱっちり",0],["eyes2","にっこり",0],["eyes3","ウインク",100],
+    ["eyes4","きらきら星",300],["eyes5","ねむねむ",100],["eyes6","ハート",800]],
+  mouth:[["mouth1","にっこり",0],["mouth2","あーん",0],["mouth3","ねこ口",100],
+    ["mouth4","牙",300],["mouth5","にやり",100],["mouth6","おどろき",300]],
+  outfit:[["outfit1","Tシャツ",0],["outfit2","パーカー",0],["outfit3","ワンピース",100],
+    ["outfit4","スーツ",300],["outfit5","カフェ店員",300],["outfit6","忍者",800],
+    ["outfit7","騎士",800],["outfit8","王様",2000]],
+  accessory:[["acc0","なし",0],["acc1","リボン",100],["acc2","眼鏡",100],["acc3","猫耳",300],
+    ["acc4","狼耳",300],["acc5","帽子",300],["acc6","王冠",800],["acc7","天使の輪",2000],
+    ["acc8","眼帯",800]],
+  frame:[["frame1","シンプル",0],["frame2","ブロンズ",100],["frame3","シルバー",300],
+    ["frame4","ゴールド",800],["frame5","虹色",2000],["frame6","満月",800]],
+  bg:[["bg1","夜空",0],["bg2","青空",0],["bg3","桜",100],["bg4","森",300],
+    ["bg5","海",300],["bg6","銀河",800],["bg7","お城",2000]]
+};
+const AVATAR_DEFAULTS = {hair:"hair1",hairColor:"color1",eyes:"eyes1",mouth:"mouth1",
+  outfit:"outfit1",accessory:"acc0",frame:"frame1",bg:"bg1"};
+const HAIR_COLORS = {color1:"#2e2620",color2:"#7a4a26",color3:"#f2c94c",color4:"#ff8fb8",
+  color5:"#4a7dd4",color6:"#3fae6a",color7:"#cfd6e4"};
+const OUTFIT_MAIN = {outfit1:"#4a7dd4",outfit2:"#3fae6a",outfit3:"#ff8fb8",outfit4:"#2e3448",
+  outfit5:"#6b4a2f",outfit6:"#232838",outfit7:"#8d99b5",outfit8:"#7d1f2d"};
+function partDef(id){
+  for(const [cat] of AVATAR_CATS){
+    const hit = AVATAR_PARTS[cat].find(p=>p[0]===id);
+    if(hit) return {cat, id:hit[0], name:hit[1], price:hit[2]};
+  }
+  return null;
+}
+function partCat(id){ const d = partDef(id); return d ? d.cat : null; }
+function priceRarity(price){
+  return price>=2000 ? ["伝説","rar-2000"] : price>=800 ? ["激レア","rar-800"]
+    : price>=300 ? ["レア","rar-300"] : price>=100 ? ["ふつう","rar-100"] : ["無料","rar-free"];
+}
+function normalizeParts(p){
+  p = (p && typeof p==="object") ? p : {};
+  const out = {};
+  for(const [cat] of AVATAR_CATS){
+    out[cat] = AVATAR_PARTS[cat].some(x=>x[0]===p[cat]) ? p[cat] : AVATAR_DEFAULTS[cat];
+  }
+  return out;
+}
+let avUid = 0;
+function avatarInner(rawParts){
+  const p = normalizeParts(rawParts);
+  const uid = ++avUid;
+  const rainbow = `<defs><linearGradient id="avrb${uid}" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ff5d73"/><stop offset=".35" stop-color="#f2c94c"/>
+    <stop offset=".65" stop-color="#3fae6a"/><stop offset="1" stop-color="#4a7dd4"/>
+    </linearGradient></defs>`;
+  const hc = p.hairColor==="color8" ? `url(#avrb${uid})` : (HAIR_COLORS[p.hairColor]||"#2e2620");
+  const star = (cx,cy,r,fill)=>{ let pts=""; for(let i=0;i<10;i++){
+      const a=-Math.PI/2+i*Math.PI/5, rr=i%2?r*.45:r;
+      pts+=(cx+rr*Math.cos(a)).toFixed(1)+","+(cy+rr*Math.sin(a)).toFixed(1)+" "; }
+    return `<polygon points="${pts}" fill="${fill}"/>`; };
+  const heart = (cx,cy,s,fill)=>`<path d="M${cx} ${cy+s*.9} C${cx-s*1.3} ${cy} ${cx-s*.7} ${cy-s*1.1} ${cx} ${cy-s*.35} C${cx+s*.7} ${cy-s*1.1} ${cx+s*1.3} ${cy} ${cx} ${cy+s*.9} Z" fill="${fill}"/>`;
+  /* 背景 */
+  let bg = "";
+  if(p.bg==="bg1") bg = `<rect width="100" height="100" fill="#141c44"/>
+    <circle cx="79" cy="19" r="9" fill="#f6ead0"/><circle cx="75" cy="16" r="8" fill="#141c44"/>
+    ${[[14,16],[30,9],[52,14],[20,34],[86,42],[66,30]].map(q=>star(q[0],q[1],2.4,"#ffe9a8")).join("")}`;
+  else if(p.bg==="bg2") bg = `<rect width="100" height="100" fill="#8ec9ee"/>
+    <circle cx="82" cy="17" r="10" fill="#ffd94d"/>
+    <g fill="#ffffff" opacity=".92"><ellipse cx="24" cy="20" rx="14" ry="7"/><ellipse cx="36" cy="16" rx="10" ry="6"/>
+    <ellipse cx="70" cy="34" rx="12" ry="6"/></g>`;
+  else if(p.bg==="bg3") bg = `<rect width="100" height="100" fill="#f7d7e3"/>
+    ${[[16,18,-24],[84,14,20],[24,78,30],[88,70,-18],[58,10,12],[10,48,40],[92,44,-34]]
+      .map(q=>`<ellipse cx="${q[0]}" cy="${q[1]}" rx="7" ry="4.4" fill="#ff9fc0" opacity=".85" transform="rotate(${q[2]} ${q[0]} ${q[1]})"/>`).join("")}`;
+  else if(p.bg==="bg4") bg = `<rect width="100" height="100" fill="#2e5d3a"/>
+    <rect y="76" width="100" height="24" fill="#1f4229"/>
+    ${[[12,1],[88,1],[26,.7],[74,.7]].map(q=>`<path d="M${q[0]} ${66-34*q[1]} L${q[0]-13*q[1]} 78 L${q[0]+13*q[1]} 78 Z" fill="#17402a"/>
+      <path d="M${q[0]} ${50-30*q[1]} L${q[0]-10*q[1]} 62 L${q[0]+10*q[1]} 62 Z" fill="#1f5c3a"/>`).join("")}
+    <circle cx="50" cy="14" r="6" fill="#f6ead0" opacity=".85"/>`;
+  else if(p.bg==="bg5") bg = `<rect width="100" height="100" fill="#7fd4e8"/>
+    <circle cx="16" cy="15" r="8" fill="#ffd94d"/>
+    <path d="M0 62 Q14 54 28 62 T56 62 T84 62 T112 62 L112 100 L0 100 Z" fill="#2f8fc4"/>
+    <path d="M0 76 Q14 69 28 76 T56 76 T84 76 T112 76 L112 100 L0 100 Z" fill="#1f6fa8"/>
+    <path d="M4 66 Q14 61 24 66 M44 80 Q54 75 64 80 M74 66 Q84 61 94 66" stroke="#dff6ff" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  else if(p.bg==="bg6") bg = `<rect width="100" height="100" fill="#1a1033"/>
+    ${[[12,14],[34,8],[58,18],[88,10],[20,40],[92,52],[8,72],[84,84],[46,6],[70,36]]
+      .map((q,i)=>star(q[0],q[1],i%3?2:3.2,i%2?"#c792ff":"#ffe9a8")).join("")}
+    <circle cx="80" cy="24" r="9" fill="#c792ff"/><ellipse cx="80" cy="24" rx="16" ry="4.6"
+      fill="none" stroke="#e9c46a" stroke-width="2.4" transform="rotate(-16 80 24)"/>`;
+  else bg = `<rect width="100" height="100" fill="#2a2c52"/>
+    <circle cx="14" cy="14" r="7" fill="#f6ead0"/>
+    <g fill="#12142e"><rect x="8" y="52" width="20" height="48"/><rect x="72" y="52" width="20" height="48"/>
+    <rect x="34" y="40" width="32" height="60"/><path d="M6 54 L18 34 L30 54 Z"/><path d="M70 54 L82 34 L94 54 Z"/>
+    <path d="M32 42 L50 20 L68 42 Z"/></g>
+    <g fill="#f4c95d"><rect x="15" y="62" width="5" height="7"/><rect x="80" y="62" width="5" height="7"/>
+    <rect x="46" y="52" width="7" height="9"/><rect x="46" y="84" width="8" height="16"/></g>`;
+  /* 服 */
+  const torso = `M20 100 Q22 77 38 72 L62 72 Q78 77 80 100 Z`;
+  let outfit = "";
+  if(p.outfit==="outfit1") outfit = `<path d="${torso}" fill="#4a7dd4"/>
+    <path d="M40 72 Q50 79 60 72 L60 77 Q50 84 40 77 Z" fill="#ffffff"/>
+    <rect x="22" y="90" width="56" height="5" fill="#ffffff" opacity=".75"/>`;
+  else if(p.outfit==="outfit2") outfit = `<path d="M34 76 Q50 62 66 76 L62 84 Q50 74 38 84 Z" fill="#2f8a52"/>
+    <path d="${torso}" fill="#3fae6a"/><path d="M45 78 L43 88 M55 78 L57 88" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M38 92 L62 92 L58 100 L42 100 Z" fill="#2f8a52"/>`;
+  else if(p.outfit==="outfit3") outfit = `<path d="M36 72 L64 72 L82 100 L18 100 Z" fill="#ff8fb8"/>
+    <path d="M40 72 Q50 80 60 72 L57 78 Q50 83 43 78 Z" fill="#ffffff"/>
+    ${heart(50,90,4.4,"#ffffff")}<rect x="30" y="84" width="40" height="4" fill="#ff5d8f"/>`;
+  else if(p.outfit==="outfit4") outfit = `<path d="${torso}" fill="#2e3448"/>
+    <path d="M42 72 L58 72 L50 92 Z" fill="#ffffff"/>
+    <path d="M50 76 L46.5 80 L50 94 L53.5 80 Z" fill="#c22036"/>
+    <path d="M42 72 L50 84 L44 100 L34 100 Q32 82 42 72 Z M58 72 L50 84 L56 100 L66 100 Q68 82 58 72 Z" fill="#232838"/>`;
+  else if(p.outfit==="outfit5") outfit = `<path d="${torso}" fill="#6b4a2f"/>
+    <path d="M36 80 L64 80 L68 100 L32 100 Z" fill="#ffffff"/>
+    <path d="M40 72 L50 79 L60 72 L60 78 L50 84 L40 78 Z" fill="#ffffff"/>
+    <path d="M50 82 l-7-4 v8 Z M50 82 l7-4 v8 Z" fill="#c22036"/><circle cx="50" cy="82" r="2.6" fill="#8e1626"/>`;
+  else if(p.outfit==="outfit6") outfit = `<path d="${torso}" fill="#232838"/>
+    <path d="M36 72 Q50 80 64 72 L64 79 Q50 87 36 79 Z" fill="#c22036"/>
+    <path d="M62 78 L74 92 L66 95 L56 82 Z" fill="#c22036"/>
+    <rect x="24" y="92" width="52" height="5" fill="#3a415c"/>`;
+  else if(p.outfit==="outfit7") outfit = `<path d="${torso}" fill="#aeb8cc"/>
+    <path d="M50 74 L50 100 M34 80 Q50 87 66 80 M32 92 Q50 99 68 92" stroke="#7d8aa5" stroke-width="2.6" fill="none"/>
+    <circle cx="50" cy="85" r="4.4" fill="#e9c46a" stroke="#b98c2e" stroke-width="1.6"/>
+    <path d="M38 72 Q50 78 62 72 L62 77 Q50 83 38 77 Z" fill="#e9c46a"/>`;
+  else outfit = `<path d="${torso}" fill="#7d1f2d"/>
+    <path d="M34 71 Q50 82 66 71 L68 79 Q50 90 32 79 Z" fill="#ffffff"/>
+    ${[[40,76],[50,79],[60,76]].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="1.8" fill="#333"/>`).join("")}
+    <path d="M50 84 L50 100" stroke="#e9c46a" stroke-width="4"/>
+    <circle cx="50" cy="90" r="3.6" fill="#4a7dd4" stroke="#e9c46a" stroke-width="1.6"/>`;
+  /* 顔 */
+  const face = `<circle cx="23" cy="50" r="6" fill="#ffd9b3"/><circle cx="77" cy="50" r="6" fill="#ffd9b3"/>
+    <ellipse cx="50" cy="47" rx="27" ry="29" fill="#ffe3c2"/>
+    <ellipse cx="31" cy="59" rx="6" ry="3.6" fill="#ffb3a0" opacity=".65"/>
+    <ellipse cx="69" cy="59" rx="6" ry="3.6" fill="#ffb3a0" opacity=".65"/>`;
+  /* 目 */
+  let eyes = "";
+  const eyeDot = cx=>`<ellipse cx="${cx}" cy="50" rx="4.4" ry="6" fill="#33241a"/>
+    <circle cx="${cx-1.4}" cy="47.6" r="1.7" fill="#fff"/>`;
+  const arc = (cx,down)=>`<path d="M${cx-6} ${down?48:52} Q${cx} ${down?54:45} ${cx+6} ${down?48:52}"
+    stroke="#33241a" stroke-width="3.4" fill="none" stroke-linecap="round"/>`;
+  if(p.eyes==="eyes1") eyes = eyeDot(38)+eyeDot(62);
+  else if(p.eyes==="eyes2") eyes = arc(38,false)+arc(62,false);
+  else if(p.eyes==="eyes3") eyes = eyeDot(38)+arc(62,true);
+  else if(p.eyes==="eyes4") eyes = star(38,50,7,"#e9a13b")+star(62,50,7,"#e9a13b");
+  else if(p.eyes==="eyes5") eyes = arc(38,true)+arc(62,true)
+    +`<path d="M33 53 l-3 3 M67 53 l3 3" stroke="#33241a" stroke-width="2.4" stroke-linecap="round"/>`;
+  else eyes = heart(38,50,6,"#ff5d73")+heart(62,50,6,"#ff5d73");
+  /* 口 */
+  let mouth = "";
+  const mStroke = `stroke="#b3543f" stroke-width="3" fill="none" stroke-linecap="round"`;
+  if(p.mouth==="mouth1") mouth = `<path d="M43 61 Q50 68 57 61" ${mStroke}/>`;
+  else if(p.mouth==="mouth2") mouth = `<ellipse cx="50" cy="64" rx="6" ry="7.4" fill="#8e3b2f"/>
+    <ellipse cx="50" cy="68" rx="4" ry="3" fill="#ff8fa0"/>`;
+  else if(p.mouth==="mouth3") mouth = `<path d="M50 61 Q46 66 41.5 62 M50 61 Q54 66 58.5 62" ${mStroke}/>`;
+  else if(p.mouth==="mouth4") mouth = `<path d="M42 60 Q50 68 58 60" ${mStroke}/>
+    <polygon points="44,62.4 48,63.4 45.4,69" fill="#ffffff" stroke="#d8c9b8" stroke-width=".8"/>`;
+  else if(p.mouth==="mouth5") mouth = `<path d="M42 64 Q53 67 59 59" ${mStroke}/>`;
+  else mouth = `<circle cx="50" cy="64" r="4.6" fill="#8e3b2f"/>`;
+  /* 髪 */
+  const bangs = `<path d="M21 50 C18 24 32 14 50 14 C68 14 82 24 79 50 C74 36 66 31 57 32
+    C60 37 60 40 58 43 C50 34 38 33 31 42 C28 37 24 42 21 50 Z" fill="${hc}"/>`;
+  const smoothTop = `<path d="M20 48 C18 22 34 13 50 13 C66 13 82 22 80 48
+    C72 34 62 30 50 30 C38 30 28 34 20 48 Z" fill="${hc}"/>`;
+  let hair = "";
+  if(p.hair==="hair1") hair = bangs;
+  else if(p.hair==="hair2") hair = `<path d="M21 32 Q13 68 19 96 L35 96 Q28 62 31 38 Z" fill="${hc}"/>
+    <path d="M79 32 Q87 68 81 96 L65 96 Q72 62 69 38 Z" fill="${hc}"/>` + smoothTop;
+  else if(p.hair==="hair3") hair = `<ellipse cx="15" cy="60" rx="11" ry="25" fill="${hc}" transform="rotate(9 15 60)"/>
+    <ellipse cx="85" cy="60" rx="11" ry="25" fill="${hc}" transform="rotate(-9 85 60)"/>` + bangs
+    + `<circle cx="24" cy="36" r="5" fill="#ff5d73"/><circle cx="76" cy="36" r="5" fill="#ff5d73"/>`;
+  else if(p.hair==="hair4") hair = `<path d="M72 24 Q97 42 91 86 Q83 95 76 82 Q83 52 68 33 Z" fill="${hc}"/>`
+    + bangs + `<circle cx="71" cy="27" r="5.4" fill="#4a7dd4"/>`;
+  else if(p.hair==="hair5") hair = `<path d="M22 48 L25 20 L36 34 L42 12 L50 30 L60 10 L66 32 L77 18 L79 48
+    Q65 33 50 34 Q35 33 22 48 Z" fill="${hc}"/>`;
+  else if(p.hair==="hair6") hair = `<path d="M17 68 Q12 16 50 14 Q88 16 83 68 L69 68 Q74 40 63 32
+    Q50 27 37 32 Q26 40 31 68 Z" fill="${hc}"/>`;
+  else if(p.hair==="hair7") hair = [[27,31,13],[41,20,14],[59,20,14],[73,31,13],[21,47,11],
+      [79,47,11],[23,63,9],[77,63,9]].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="${q[2]}" fill="${hc}"/>`).join("")
+    + `<path d="M26 42 Q50 26 74 42 Q66 31 50 31 Q34 31 26 42 Z" fill="${hc}"/>`;
+  else hair = `<path fill-rule="evenodd" fill="${hc}" d="M50 3 L58 13 L71 7 L75 19 L87 17 L87 30 L98 33
+      L93 44 L101 53 L91 59 L96 71 L84 73 L85 86 L73 83 L69 95 L59 87 L50 97 L41 87 L31 95 L27 83
+      L15 86 L16 73 L4 71 L9 59 L-1 53 L7 44 L2 33 L13 30 L13 17 L25 19 L29 7 L42 13 Z
+      M50 21 a27 27 0 1 0 .01 0 Z"/>` + smoothTop;
+  /* 装飾 */
+  let acc = "";
+  if(p.accessory==="acc1") acc = `<g transform="rotate(14 68 22)">
+    <polygon points="68,22 54,13 55,31" fill="#ff5d8f"/><polygon points="68,22 82,13 81,31" fill="#ff5d8f"/>
+    <circle cx="68" cy="22" r="4.6" fill="#c22036"/></g>`;
+  else if(p.accessory==="acc2") acc = `<g fill="rgba(255,255,255,.14)" stroke="#2e3448" stroke-width="3">
+    <circle cx="38" cy="50" r="11.5"/><circle cx="62" cy="50" r="11.5"/>
+    <path d="M49.5 48 Q50 45 50.5 48 M26.5 47 L21 44 M73.5 47 L79 44" fill="none"/></g>`;
+  else if(p.accessory==="acc3") acc = `<polygon points="25,28 31,7 43,21" fill="#4a4458"/>
+    <polygon points="75,28 69,7 57,21" fill="#4a4458"/>
+    <polygon points="29,23 32,13 39,20" fill="#ffb3c8"/><polygon points="71,23 68,13 61,20" fill="#ffb3c8"/>`;
+  else if(p.accessory==="acc4") acc = `<polygon points="24,30 28,3 44,20" fill="#5a6274"/>
+    <polygon points="76,30 72,3 56,20" fill="#5a6274"/>
+    <polygon points="29,24 31,11 40,19" fill="#2e3448"/><polygon points="71,24 69,11 60,19" fill="#2e3448"/>`;
+  else if(p.accessory==="acc5") acc = `<path d="M27 30 Q30 12 50 12 Q70 12 73 30 Z" fill="#33549f"/>
+    <ellipse cx="50" cy="31" rx="29" ry="5.6" fill="#1b2f63"/><circle cx="50" cy="12" r="3.6" fill="#e9c46a"/>`;
+  else if(p.accessory==="acc6") acc = `<polygon points="31,27 33,10 42,20 50,6 58,20 67,10 69,27" fill="#e9c46a"
+      stroke="#b98c2e" stroke-width="1.6"/><rect x="31" y="25" width="38" height="5" rx="2" fill="#c39a35"/>
+    <circle cx="41" cy="22" r="2.6" fill="#ff5d73"/><circle cx="50" cy="19" r="3" fill="#4a7dd4"/>
+    <circle cx="59" cy="22" r="2.6" fill="#3fae6a"/>`;
+  else if(p.accessory==="acc7") acc = `<ellipse cx="50" cy="9" rx="17" ry="5.4" fill="none"
+    stroke="#ffe9a8" stroke-width="4.4" opacity=".95"/>
+    <ellipse cx="50" cy="9" rx="17" ry="5.4" fill="none" stroke="#e9c46a" stroke-width="9" opacity=".28"/>`;
+  else if(p.accessory==="acc8") acc = `<path d="M24 34 L76 62" stroke="#1c1c22" stroke-width="4"/>
+    <circle cx="62" cy="50" r="10.5" fill="#1c1c22"/><circle cx="62" cy="50" r="10.5" fill="none" stroke="#3a3a44" stroke-width="2"/>`;
+  /* フレーム */
+  let frame = "";
+  const ring = (stroke,w,extra)=>`<circle cx="50" cy="50" r="${50-w/2-1}" fill="none" stroke="${stroke}" stroke-width="${w}"/>${extra||""}`;
+  if(p.frame==="frame1") frame = ring("rgba(233,196,106,.85)",3);
+  else if(p.frame==="frame2") frame = ring("#c98a4b",5.4);
+  else if(p.frame==="frame3") frame = ring("#cfd6e4",5.4,ring("rgba(255,255,255,.7)",1.4));
+  else if(p.frame==="frame4") frame = ring("#e9c46a",6.4,
+    [[50,4],[96,50],[50,96],[4,50]].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="3.4" fill="#ffe9a8"/>`).join(""));
+  else if(p.frame==="frame5") frame = ring(`url(#avrb${uid})`,6.4);
+  else frame = ring("#232c5c",7,`<circle cx="50" cy="4.5" r="6" fill="#f6ead0"/>
+    <circle cx="47.6" cy="3" r="5" fill="#232c5c"/>`
+    + [[96,50],[50,96],[4,50]].map(q=>star(q[0],q[1],3.4,"#ffe9a8")).join(""));
+  return rainbow
+    + `<g class="av-bg av-bg-${p.bg}">${bg}</g>`
+    + `<g class="av-outfit av-outfit-${p.outfit}">${outfit}</g>`
+    + `<g class="av-face">${face}</g>`
+    + `<g class="av-eyes av-eyes-${p.eyes}">${eyes}</g>`
+    + `<g class="av-mouth av-mouth-${p.mouth}">${mouth}</g>`
+    + `<g class="av-hair av-hair-${p.hair} av-haircolor-${p.hairColor}">${hair}</g>`
+    + `<g class="av-acc av-acc-${p.accessory}">${acc}</g>`
+    + `<g class="av-frame av-frame-${p.frame}">${frame}</g>`;
+}
+function avatarSVG(parts, size){
+  const wh = size ? ` width="${size}" height="${size}"` : "";
+  return `<svg viewBox="0 0 100 100"${wh} role="img" aria-label="アバター">${avatarInner(parts)}</svg>`;
+}
 function avatarHtml(o, cls){
   o = o || {};
+  if(o.avatar_mode === "custom")
+    return `<span class="avatar custom ${cls||""}">${avatarSVG(o.avatar_parts)}</span>`;
+  if(o.avatar_mode === "image" && o.icon_image)
+    return `<span class="avatar ${cls||""}"><img src="${esc(o.icon_image)}" alt=""></span>`;
+  if(o.avatar_mode === "preset" && o.icon_preset && PRESETS[o.icon_preset])
+    return `<span class="avatar preset ${cls||""}">${PRESETS[o.icon_preset]}</span>`;
   if(o.icon_image) return `<span class="avatar ${cls||""}"><img src="${esc(o.icon_image)}" alt=""></span>`;
   if(o.icon_preset && PRESETS[o.icon_preset])
     return `<span class="avatar preset ${cls||""}">${PRESETS[o.icon_preset]}</span>`;
@@ -951,7 +1332,7 @@ function toggleSound(){
 function updateSoundBtn(){ const b=$("soundBtn"); if(b) b.textContent = soundOn ? "🔊" : "🔇"; }
 
 /* ================= v1.4.0 追加機能 ================= */
-const APP_VERSION = "v1.4.0";
+const APP_VERSION = "v1.5.0";
 const GAME_URL = "https://rafa-wataru.github.io/band-games/deception.html";
 let settings = {bgm:70, se:80, vibrate:true, skipFx:false};
 try{ Object.assign(settings, JSON.parse(localStorage.getItem("dec_settings")||"{}")); }catch(e){}
@@ -977,6 +1358,17 @@ function showPanel(id, focusId){
   const el = $(id); if(!el) return;
   el.scrollIntoView({behavior:"smooth", block:"center"});
   if(focusId && $(focusId)) setTimeout(()=>{ try{ $(focusId).focus(); }catch(e){} }, 380);
+}
+/* ホーム画面の表示切替: home / choose / create / join / account
+   招待リンク（?room=）から来たときは参加フォームへ直行 */
+let homeView = roomParam ? "join" : "home";
+function goHomeView(view, focusId){
+  homeView = view;
+  ensureAudio(); startBgm();
+  playSound(view === "choose" ? "title" : "pop");
+  render();
+  if(focusId && $(focusId)) setTimeout(()=>{ try{ $(focusId).focus(); }catch(e){} }, 380);
+  window.scrollTo(0,0);
 }
 function titleBadge(name){
   return name ? `<span class="title-badge">🏅${esc(name)}</span>` : "";
@@ -1153,7 +1545,19 @@ function updateSettingsFromUI(){
 
 /* ---- パッチノート ---- */
 const PATCH_NOTES = [
-  {date:"2026-12-22", title:"大型アップデート "+APP_VERSION, items:[
+  {date:"2026-12-22", title:"大型アップデート v1.5.0", items:[
+    "🪙 コインを追加。試合終了でもらえて、結果画面に獲得数が表示されます",
+    "📅 ログインスタンプを追加。毎日+30コイン、7日連続でボーナス込み+230コイン",
+    "🛍️ アバターショップ＆着せ替えを追加。髪型・髪色・目・口・服・装飾・フレーム・背景の全58パーツを試着・購入・装備でき、ロビー・チャット・投票演出・死亡発表・結果・ランキングなどアイコンが出る場所すべてに反映されます",
+    "チャットに絵文字リアクション（👍🤔😱❤️🔥👀）を追加",
+    "カスタムルール追加。ホストが昼の制限時間（なし／3分／5分）と「出さない役職」を設定できます",
+    "👁 観戦モードを追加。部屋コードで観戦でき、観戦チャットも使えます",
+    "操作が戻される問題を修正。チャットを振り返っている間はスクロール位置を維持し、CPU人数などの設定は選ぶと自動保存されます"]},
+  {date:"2026-12-22", title:"ホーム画面リニューアル v1.4.1", items:[
+    "ホーム画面をスマホゲーム風に刷新。大きな「🎮 ゲームをプレイ」ボタンから「部屋を作る／部屋に入る」を選ぶ形に",
+    "左上にプロフィールカード（アイコン・名前・称号）を表示",
+    "役職図鑑・ランキング・パッチノート・設定などのメニューをアイコンボタンに整理"]},
+  {date:"2026-12-22", title:"大型アップデート v1.4.0", items:[
     "全画面タイトル画面（遠吠えと爪痕のロゴ演出・TAP TO START・メニュー）を追加",
     "場面ごとのBGM（タイトル／ロビー／昼／夜／投票／結果）を追加。設定で音量調整できます",
     "ロビーを刷新（部屋コード・招待文コピー・QR招待・参加者スロット表示）",
@@ -1276,6 +1680,8 @@ function renderProfile(){
     <div class="acctline">${avatarHtml({...a,name:a.display_name},"big")}
       <span><b style="font-size:20px">${esc(a.display_name||"")}</b><br>
       ${titleBadge(a.title_name)}<span class="muted">ID: ${esc(a.login_id||"")}</span></span></div>
+    <p class="row" style="margin:10px 0 0"><span class="coin-chip">🪙 ${a.coins ?? account.coins ?? 0} コイン</span>
+      <button class="gold" onclick="closeModal('profileModal');openShop()">🛍️ ショップ・着せ替え</button></p>
     <h2>戦績</h2>
     <div class="statgrid">
       ${stat("試合数", s.games??0)}${stat("勝利数", s.wins??0)}${stat("勝率", fmtRate(s.win_rate))}
@@ -1289,7 +1695,7 @@ function renderProfile(){
     <h2>称号（タップで装備／解除）</h2>
     <div class="titlegrid">${titleCards || '<p class="muted">称号はまだありません</p>'}</div>
     <p style="text-align:center"><button class="ghost"
-      onclick="closeModal('profileModal');showPanel('accountPanel')">アカウント設定へ</button></p>`;
+      onclick="closeModal('profileModal');if(!token)goHomeView('account')">アカウント設定へ</button></p>`;
 }
 async function equipTitle(code){
   const cur = profileData && profileData.account ? profileData.account.equipped_title : null;
@@ -1356,6 +1762,373 @@ function renderRanking(d){
     ${rows.length ? podium + list : '<p class="muted">まだ記録がありません</p>'}
     ${meBar}`;
 }
+
+
+/* ================= v1.5.0 コイン・スタンプ・ショップ・リアクション・観戦 ================= */
+function saveAccountLocal(){
+  try{ localStorage.setItem("dec_account", JSON.stringify(account)); }catch(e){}
+}
+function mergeAvatar(base, over){
+  const o = {...(base||{}), ...(over||{})};
+  ["avatar_mode","avatar_parts","icon_preset","icon_image"].forEach(k=>{
+    if((o[k]===undefined || o[k]===null) && base) o[k] = base[k];
+  });
+  return o;
+}
+/* ---- ログインスタンプ ---- */
+let stampGainMsg = "", stampJust = false;
+function stampCardHtml(){
+  if(!account || !session) return `<div class="panel home-stamp"><h2 style="margin-top:0">📅 ログインスタンプ</h2>
+    <p class="muted">ログインすると、毎日スタンプを押してコインがもらえます。コインはアバターショップでパーツと交換できます。</p>
+    <button class="gold" onclick="goHomeView('account','loginId')">ログイン・新規登録</button></div>`;
+  const st = account.stamp || {today_done:false, streak:0, last7:[]};
+  let days = Array.isArray(st.last7) ? st.last7.slice(-7) : [];
+  while(days.length < 7) days.unshift({date:"", done:false});
+  const cells = days.map((d,i)=>{
+    const label = d.date ? String(d.date).slice(5).replace("-","/") : "";
+    const isToday = i === days.length-1;
+    return `<div class="stamp-cell ${d.done?"done":""} ${isToday?"today":""}">
+      <div class="stamp-date">${esc(label)}${isToday?"<br>今日":""}</div>
+      <div class="stamp-mark ${d.done&&isToday&&stampJust?"just-stamped":""}">${d.done?"🌕":"・"}</div></div>`;
+  }).join("");
+  return `<div class="panel home-stamp">
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0;border:none;padding:0">📅 ログインスタンプ</h2>
+      <span class="coin-chip">🪙 ${account.coins ?? 0}</span></div>
+    <p class="small" style="margin:4px 0">🔥 連続 ${st.streak||0}日　毎日 +30コイン、7日連続でボーナス込み +230コイン！</p>
+    <div class="stamp-cells">${cells}</div>
+    ${stampGainMsg?`<div class="coin-float" style="text-align:center;margin-top:8px">${esc(stampGainMsg)}</div>`:""}
+    <p style="text-align:center;margin:10px 0 2px">${st.today_done
+      ? '<span class="badge gold" style="font-size:14px;padding:5px 16px">✅ 今日のスタンプ済み</span>'
+      : `<button class="gold" onclick="pressStamp()">🌕 スタンプを押す（+30コイン）</button>`}</p>
+  </div>`;
+}
+async function pressStamp(){
+  if(!account || !session){ toast("ログインするとスタンプが押せます"); return; }
+  try{
+    const r = await rpc("dec_stamp", {p_session:session});
+    account.coins = (r.coins!==undefined && r.coins!==null) ? r.coins : account.coins;
+    account.stamp = {
+      today_done: r.today_done!==undefined ? r.today_done : true,
+      streak: r.streak!==undefined ? r.streak : (((account.stamp||{}).streak)||0)+1,
+      last7: r.last7 || (account.stamp && account.stamp.last7) || []
+    };
+    let total = Number(r.gained) || 0;
+    if(typeof r.bonus==="number" && r.bonus>0 && total>0 && total<=30) total += r.bonus;
+    if(!total) total = r.bonus ? 230 : 30;
+    stampGainMsg = `🪙 +${total}コイン${r.bonus?"（7日連続ボーナス込み！）":""}`;
+    stampJust = true;
+    saveAccountLocal();
+    playSound("title"); buzz([40,40,90]);
+    render();
+    toast(stampGainMsg);
+    setTimeout(()=>{ stampJust = false; }, 1800);
+  }catch(e){ toast(e.message); }
+}
+/* ---- アバターショップ＆着せ替え ---- */
+let shopCat = "hair", shopTry = null, shopMsg = "";
+function ownedSet(){
+  const set = new Set((account && account.owned_parts) || []);
+  AVATAR_CATS.forEach(([cat])=>AVATAR_PARTS[cat].forEach(p=>{ if(p[2]===0) set.add(p[0]); }));
+  return set;
+}
+function isOwned(id){
+  const d = partDef(id);
+  return !!d && (d.price===0 || ownedSet().has(id));
+}
+async function applyAvatar(mode, parts){
+  const r = await rpc("dec_set_avatar", {p_session:session, p_mode:mode, p_parts:parts});
+  const a = r && (r.account || r);
+  if(a && typeof a==="object" && (a.id!==undefined || a.display_name!==undefined || a.avatar_mode))
+    account = {...account, ...a};
+  account.avatar_mode = mode;
+  if(mode==="custom" && parts) account.avatar_parts = {...parts};
+  saveAccountLocal();
+  return r;
+}
+function openShop(){
+  openModal("shopModal");
+  if(!account || !session){
+    $("shopBody").innerHTML = `<p class="muted">アバターショップはアカウントでログインすると使えます。
+      コインを貯めて、髪型や服、装飾などを着せ替えできます。</p>
+      <p style="text-align:center"><button class="gold"
+        onclick="closeModal('shopModal');goHomeView('account','loginId')">ログイン・新規登録へ</button></p>`;
+    return;
+  }
+  shopTry = normalizeParts(account.avatar_parts);
+  shopMsg = "";
+  renderShop();
+}
+function renderShop(){
+  if(!account || !$("shopBody")) return;
+  if(!shopTry) shopTry = normalizeParts(account.avatar_parts);
+  const coins = account.coins ?? 0;
+  const mode = account.avatar_mode || (account.icon_image ? "image" : account.icon_preset ? "preset" : "custom");
+  const equipped = normalizeParts(account.avatar_parts);
+  const selId = shopTry[shopCat];
+  const selDef = partDef(selId);
+  const unownedTry = AVATAR_CATS.map(([c])=>shopTry[c]).filter(id=>!isOwned(id));
+  const modeBtn = (m,label)=>`<button class="${mode===m?"sel":"ghost"}" onclick="setAvatarMode('${m}')">${label}</button>`;
+  const tabs = AVATAR_CATS.map(([c,label])=>
+    `<button class="${c===shopCat?"sel":"ghost"}" onclick="shopSelectCat('${c}')">${label}</button>`).join("");
+  const grid = AVATAR_PARTS[shopCat].map(([id,name,price])=>{
+    const owned = isOwned(id);
+    const isEq = mode==="custom" && equipped[shopCat]===id;
+    const [rarLabel, rarCls] = priceRarity(price);
+    const priceTxt = isEq ? "装備中" : owned ? "所有済み" : `🪙 ${price}（${rarLabel}）`;
+    return `<button class="part-card ${shopTry[shopCat]===id?"sel":""} rar-b-${price}"
+      onclick="shopTryPart('${id}')" title="${esc(name)}">
+      <span class="mini">${avatarSVG({...shopTry, [shopCat]:id})}</span>
+      <span class="pname3">${esc(name)}</span>
+      <span class="part-price ${rarCls}">${priceTxt}</span></button>`;
+  }).join("");
+  let action = "";
+  if(selDef && !isOwned(selId)){
+    const lack = selDef.price - coins;
+    action = `<button class="gold" onclick="buyPart('${selId}')">🪙 ${selDef.price}で「${esc(selDef.name)}」を購入</button>
+      ${lack>0?`<p class="shop-warn">コインが足りません（あと ${lack} コイン）。試合終了やログインスタンプで貯めましょう。</p>`:""}`;
+  }else if(unownedTry.length){
+    action = `<p class="shop-warn">試着中の未所有パーツ（${unownedTry.map(id=>esc(partDef(id).name)).join("、")}）があるため、この組み合わせでは装備できません。</p>`;
+  }else if(mode==="custom" && AVATAR_CATS.every(([c])=>shopTry[c]===equipped[c])){
+    action = `<span class="badge gold" style="font-size:14px;padding:5px 16px">✅ この組み合わせを装備中</span>`;
+  }else{
+    action = `<button class="gold" onclick="equipShop()">この組み合わせで装備する</button>`;
+  }
+  $("shopBody").innerHTML = `
+    <div class="row" style="justify-content:space-between">
+      <span class="coin-chip">🪙 ${coins} コイン</span>
+      <span class="muted">タップで試着できます</span></div>
+    <div class="shop-preview"><div class="av-big">${avatarSVG(shopTry)}</div>
+      <div class="muted">${esc(account.display_name||"")} のアバター${mode!=="custom"?"（現在は"+(mode==="preset"?"プリセット":"写真")+"アイコン表示中）":""}</div></div>
+    <div class="mode-row">${modeBtn("custom","🎨 カスタム")}${modeBtn("preset","🌕 プリセット")}${modeBtn("image","📷 写真")}</div>
+    <p class="muted" style="text-align:center;margin:0">プリセットと写真の選択はアカウント設定から変更できます。装備はサーバーに保存されます。</p>
+    <div class="shop-tabs">${tabs}</div>
+    <div class="part-grid">${grid}</div>
+    ${shopMsg?`<p class="shop-warn" style="text-align:center">${esc(shopMsg)}</p>`:""}
+    <div class="shop-action">${action}
+      <p><button class="ghost" onclick="resetShopTry()">現在の装備に戻す</button></p></div>`;
+}
+function shopSelectCat(cat){ shopCat = cat; shopMsg = ""; playSound("pop"); renderShop(); }
+function shopTryPart(id){
+  const cat = partCat(id); if(!cat) return;
+  if(!shopTry) shopTry = normalizeParts(account && account.avatar_parts);
+  shopTry[cat] = id; shopMsg = ""; playSound("pop"); renderShop();
+}
+function resetShopTry(){
+  shopTry = normalizeParts(account && account.avatar_parts); shopMsg = ""; renderShop();
+}
+async function buyPart(id){
+  const def = partDef(id); if(!def || !account) return;
+  const coins = account.coins ?? 0;
+  if(coins < def.price){
+    shopMsg = `コインが足りません（あと ${def.price-coins} コイン）`;
+    renderShop(); toast(shopMsg); return;
+  }
+  if(!confirm(`「${def.name}」を 🪙${def.price} で購入しますか？（残り ${coins-def.price} コイン）`)) return;
+  try{
+    const r = await rpc("dec_buy_part", {p_session:session, p_part_id:id});
+    account.coins = (r.coins!==undefined && r.coins!==null) ? r.coins : coins - def.price;
+    account.owned_parts = r.owned_parts || [...ownedSet(), id];
+    saveAccountLocal();
+    toast(`「${def.name}」を購入しました！`);
+    playSound("title"); buzz([40,40,90]);
+    const tryAllOwned = shopTry && AVATAR_CATS.every(([c])=>isOwned(shopTry[c]));
+    const equipParts = tryAllOwned ? {...shopTry}
+      : {...normalizeParts(account.avatar_parts), [def.cat]:id};
+    await applyAvatar("custom", equipParts);
+    shopTry = normalizeParts(account.avatar_parts);
+    shopMsg = "";
+    renderShop(); render();
+  }catch(e){ shopMsg = e.message; renderShop(); toast(e.message); }
+}
+async function equipShop(){
+  if(!account || !shopTry) return;
+  const unowned = AVATAR_CATS.map(([c])=>shopTry[c]).filter(id=>!isOwned(id));
+  if(unowned.length){
+    shopMsg = `未所有のパーツ（${unowned.map(id=>partDef(id).name).join("、")}）は装備できません`;
+    renderShop(); toast(shopMsg); return;
+  }
+  try{
+    await applyAvatar("custom", {...shopTry});
+    shopMsg = ""; renderShop(); render();
+    playSound("pop"); toast("アバターを装備しました");
+  }catch(e){ shopMsg = e.message; renderShop(); toast(e.message); }
+}
+async function setAvatarMode(mode){
+  if(!account || !session){ toast("ログインするとアイコンを変更できます"); return; }
+  if(mode==="image" && !account.icon_image){ toast("写真アイコンが未設定です。アカウント設定からアップロードしてください"); return; }
+  if(mode==="preset" && !account.icon_preset){ toast("プリセットアイコンが未選択です。アカウント設定から選んでください"); return; }
+  if(mode==="custom"){
+    const parts = shopTry || normalizeParts(account.avatar_parts);
+    const unowned = AVATAR_CATS.map(([c])=>parts[c]).filter(id=>!isOwned(id));
+    if(unowned.length){ toast("試着中の未所有パーツがあるため切り替えられません"); return; }
+  }
+  try{
+    await applyAvatar(mode, mode==="custom"
+      ? {...(shopTry || normalizeParts(account.avatar_parts))}
+      : normalizeParts(account.avatar_parts));
+    if($("shopModal") && $("shopModal").classList.contains("open")) renderShop();
+    render();
+    toast("アイコンの種類を切り替えました");
+  }catch(e){ toast(e.message); }
+}
+/* ---- チャットリアクション ---- */
+const REACT_EMOJIS = ["👍","🤔","😱","❤️","🔥","👀"];
+let reactPickerFor = null;
+const reactBusy = new Set();
+function reactionsHtml(c){
+  if(!c || c.id===undefined || c.id===null) return "";
+  const id = String(c.id);
+  const chips = (c.reactions||[]).filter(r=>r && (r.count||0)>0).map(r=>
+    `<button class="react-chip ${r.mine?"mine":""}" onclick="reactTo('${esc(id)}','${r.emoji}')">${r.emoji} ${r.count}</button>`).join("");
+  const picker = reactPickerFor===id
+    ? `<div class="react-picker">${REACT_EMOJIS.map(e=>
+        `<button class="ghost" onclick="reactTo('${esc(id)}','${e}')">${e}</button>`).join("")}</div>` : "";
+  return `<div class="reactions">${chips}<button class="react-add" title="リアクション"
+    onclick="toggleReactPicker('${esc(id)}')">＋</button></div>${picker}`;
+}
+function toggleReactPicker(id){
+  reactPickerFor = (reactPickerFor===String(id)) ? null : String(id);
+  render();
+}
+async function reactTo(id, emoji){
+  const key = String(id)+":"+emoji;
+  if(reactBusy.has(key)) return;
+  reactBusy.add(key);
+  reactPickerFor = null;
+  let msg = null;
+  [S && S.chat, S && S.spectator_chat].forEach(list=>{
+    if(Array.isArray(list)){ const m = list.find(x=>String(x.id)===String(id)); if(m) msg = m; }
+  });
+  if(msg){
+    msg.reactions = msg.reactions || [];
+    let r = msg.reactions.find(x=>x.emoji===emoji);
+    if(!r){ r = {emoji, count:0, mine:false}; msg.reactions.push(r); }
+    r.mine = !r.mine;
+    r.count = Math.max(0, (r.count||0) + (r.mine ? 1 : -1));
+    render();
+  }
+  try{
+    await rpc("dec_react", {p_token:token,
+      p_message_id:/^\d+$/.test(String(id)) ? Number(id) : id, p_emoji:emoji});
+    playSound("pop");
+    await refresh();
+  }catch(e){ toast(e.message); await refresh(); }
+  finally{ reactBusy.delete(key); }
+}
+function chatAvatarObj(c){
+  if(c.avatar_mode || c.icon_preset || c.icon_image) return c;
+  const pool = [...((S && S.players)||[]), ...((S && S.spectators)||[])];
+  const hit = pool.find(p=>(c.player_id && p.id===c.player_id)
+    || (c.sender_id && p.id===c.sender_id) || p.name===c.name);
+  return hit ? mergeAvatar(hit, c) : c;
+}
+function msgHtml(c){
+  const chLabel = c.channel==="dead" ? "（霊界）" : c.channel==="spectator" ? "（観戦）" : "";
+  return `<div class="msg ${c.channel==="dead"?"deadch":c.channel==="spectator"?"specch":""}">
+    ${avatarHtml(chatAvatarObj(c))}<div class="msg-main">
+    <span class="who">${c.is_cpu?"🤖 ":""}${esc(c.name)} ${titleBadge(c.title_name)}${chLabel}</span>${esc(c.body)}${reactionsHtml(c)}</div></div>`;
+}
+/* ---- 観戦 ---- */
+function spectatorsHtml(){
+  const list = (S && S.spectators) || [];
+  return `<div class="panel spectators"><h2>👁 観戦者（${list.length}人）</h2>
+    ${list.length ? list.map(p=>`<div class="player"><span class="who-line">${avatarHtml(p)}
+      <span class="pname">${esc(p.name)}${p.is_me?"（あなた）":""}</span>${titleBadge(p.title_name||p.title)}</span>
+      <span class="badge">👁 観戦中</span></div>`).join("")
+      : '<p class="muted">観戦者はいません。部屋コードを教えると「👁 観戦する」から見に来られます。</p>'}
+  </div>`;
+}
+function spectatorChatHtml(){
+  const msgs = (S && S.spectator_chat) || [];
+  return `<div class="panel"><h2>👁 観戦チャット（観戦者同士）</h2>
+    <div class="chat" id="specChatbox">${msgs.map(msgHtml).join("")||'<p class="muted">まだ発言がありません</p>'}</div>
+    <div class="row">
+      <input type="text" id="specChatIn" data-save placeholder="観戦チャット（200文字まで）" maxlength="200"
+        style="flex:1" onkeydown="if(event.key==='Enter')sendSpecChat()">
+      <button onclick="sendSpecChat()">送信</button></div></div>`;
+}
+async function sendSpecChat(){
+  const el = $("specChatIn"); if(!el) return;
+  const body = el.value.trim(); if(!body) return;
+  el.value = ""; savedInputs.specChatIn = "";
+  await call("dec_send_chat", {p_token:token, p_body:body});
+}
+function chatViewHtml(title){
+  const msgs = (S && S.chat) || [];
+  return `<div class="panel"><h2>${esc(title||"昼の話し合い（閲覧）")}</h2>
+    <div class="chat" id="chatbox">${msgs.map(msgHtml).join("")||'<p class="muted">まだ発言がありません</p>'}</div></div>`;
+}
+/* ---- カスタムルール ---- */
+let excludedSel = null, excludedRoomId = null;
+function daySecondsLabel(v){ return v===180 ? "3分" : v===300 ? "5分" : "なし"; }
+function customRulesHostHtml(r){
+  const st = r.settings || {};
+  if(excludedRoomId !== r.id){
+    excludedSel = [...(st.excluded_roles || [])];
+    excludedRoomId = r.id;
+  }
+  const chips = Object.keys(ROLE_NAMES).map(code=>{
+    const ex = excludedSel.includes(code);
+    const dis = code==="seer";
+    return `<button type="button" class="role-chip ${ex?"excluded":"ghost"}" ${dis?'disabled title="占い師は必ず登場します"':""}
+      onclick="toggleExcluded('${code}')">${esc(ROLE_NAMES[code])}${ex?" ✕":""}</button>`;
+  }).join("");
+  const both = excludedSel.includes("wolf") && excludedSel.includes("sniper");
+  return `<div class="custom-rules">
+    <p class="small" style="margin:12px 0 2px"><b>⏰ 昼の制限時間</b></p>
+    <select id="set_day_seconds" data-save onchange="queueSaveSettings()">${[0,180,300].map(v=>
+      `<option value="${v}" ${(st.day_seconds||0)===v?"selected":""}>${v===0?"なし（制限なし）":(v/60)+"分"}</option>`).join("")}</select>
+    <p class="small" style="margin:10px 0 2px"><b>🚫 出さない役職</b>（タップで除外／解除）</p>
+    <div class="role-chip-row">${chips}</div>
+    <p class="muted" style="margin:2px 0">占い師は必ず登場するため除外できません。人狼と狙撃手の両方を除外することもできません（人狼陣営にはどちらか必ず1人以上必要です）。</p>
+    ${both?'<p class="shop-warn">⚠️ 人狼と狙撃手の両方は除外できません。どちらか解除してください。</p>':""}
+  </div>`;
+}
+function toggleExcluded(code){
+  if(code==="seer"){ toast("占い師は必ず登場するため除外できません"); return; }
+  if(!excludedSel) excludedSel = [];
+  excludedSel = excludedSel.includes(code)
+    ? excludedSel.filter(c=>c!==code) : [...excludedSel, code];
+  playSound("pop");
+  render();
+  queueSaveSettings();
+}
+function customRulesViewHtml(r){
+  const st = r.settings || {};
+  const ex = (st.excluded_roles||[]).map(c=>ROLE_NAMES[c]||c);
+  return `昼の制限時間：${daySecondsLabel(st.day_seconds||0)}<br>
+    出さない役職：${ex.length ? ex.map(esc).join("、") : "なし"}<br>`;
+}
+/* ---- 昼カウントダウン（ポーリング間はローカルで減らす） ---- */
+let dayDeadline = 0, dayReportedKey = "";
+function syncDayCountdown(){
+  const secs = S ? (S.day_remaining_seconds ?? (S.room && S.room.day_remaining_seconds)) : null;
+  if(secs===null || secs===undefined || !S || !S.room || S.room.status!=="playing"){
+    dayDeadline = 0; dayReportedKey = ""; return;
+  }
+  const key = S.room.id+":"+S.room.day+":"+S.room.phase+":"+secs;
+  if(key !== dayReportedKey){
+    dayReportedKey = key;
+    dayDeadline = Date.now() + Number(secs)*1000;
+  }
+}
+function dayRemainSec(){
+  return dayDeadline ? Math.max(0, Math.round((dayDeadline-Date.now())/1000)) : null;
+}
+function fmtDayRemain(s){ return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+function dayTimerHtml(){
+  const s = dayRemainSec();
+  if(s===null) return "";
+  return `<div class="day-timer ${s<=30?"warn":""}" id="dayCountdown">⏰ 昼の残り時間 ${fmtDayRemain(s)}</div>`;
+}
+function tickDayCountdown(){
+  const el = $("dayCountdown"); if(!el) return;
+  const s = dayRemainSec(); if(s===null) return;
+  el.textContent = "⏰ 昼の残り時間 " + fmtDayRemain(s);
+  el.classList.toggle("warn", s<=30);
+}
+setInterval(tickDayCountdown, 1000);
 
 /* ---- 招待コピー / QR ---- */
 function inviteText(code){
@@ -1631,7 +2404,7 @@ function newTitlesFx(titles){
 function leaveToTitle(){
   token = ""; S = null;
   try{ localStorage.removeItem("dec_token"); }catch(e){}
-  titleStage = "menu";
+  titleStage = "menu"; homeView = "home";
   render();
 }
 
@@ -1713,11 +2486,12 @@ function detectEffects(){
   fresh.slice().reverse().forEach(resultFx);
 
   if(r.status === "finished"){
-    if(!fxSeen("finished:"+r.id)) finishedFx();
+    if(!fxSeen("finished:"+r.id)){ finishedFx(); if(account && session) loadAccount(); }
     const nt = S.my_new_titles || r.my_new_titles || [];
     if(nt.length && !fxSeen("newtitles:"+r.id+":"+nt.map(t=>t.code).join(","))) newTitlesFx(nt);
     return;
   }
+  if(me.is_spectator) return;
   if(r.phase === "night"){
     if(!fxSeen("night:"+r.id+":"+r.day)){
       if(me.alive && !me.has_night_action) sleepFx();
@@ -1756,7 +2530,7 @@ function morningFx(r){
   const items = dead.map(d=>{
     const pl = S.players.find(p=>p.id===d.id) || d;
     return `<div class="one">
-      <span class="iconwrap">${avatarHtml({...pl,...d},"big")}${d.claw?clawHtml(true):""}</span>
+      <span class="iconwrap">${avatarHtml(mergeAvatar(pl,d),"big")}${d.claw?clawHtml(true):""}</span>
       <div style="font-weight:800;margin-top:6px">${d.is_cpu?"🤖 ":""}${esc(d.name)} ${titleBadge((pl&&pl.title_name)||d.title_name)}</div>
       <div class="fxsub" style="margin:0">（${esc(d.role)}）</div>
       ${d.role_code?`<span class="${d.claw?"":"gray"}">${roleCardImg(d.role_code,"roleimg")}</span>`:""}
@@ -1920,13 +2694,22 @@ function sleepFx(){
     <div class="actsub">${sub}</div>`, "night", 3000);
 }
 function personHtml(p, i, votes, isExec){
-  const face = p.icon_image
-    ? `<defs><clipPath id="faceclip${i}"><circle cx="50" cy="34" r="20"/></clipPath></defs>
+  let face;
+  if(p.avatar_mode==="custom"){
+    face = `<defs><clipPath id="faceclip${i}"><circle cx="50" cy="34" r="23"/></clipPath></defs>
+       <g clip-path="url(#faceclip${i})"><svg x="25" y="9" width="50" height="50"
+         viewBox="0 0 100 100">${avatarInner(p.avatar_parts)}</svg></g>`;
+  }else if(p.icon_image){
+    face = `<defs><clipPath id="faceclip${i}"><circle cx="50" cy="34" r="20"/></clipPath></defs>
        <image href="${esc(p.icon_image)}" x="30" y="14" width="40" height="40"
-         preserveAspectRatio="xMidYMid slice" clip-path="url(#faceclip${i})"/>`
-    : `<text x="50" y="44" font-size="${p.icon_preset||p.is_cpu?27:24}" text-anchor="middle"
+         preserveAspectRatio="xMidYMid slice" clip-path="url(#faceclip${i})"/>`;
+  }else{
+    face = `<text x="50" y="44" font-size="${p.icon_preset||p.is_cpu?27:24}" text-anchor="middle"
          fill="#f4f1e6" font-weight="800">${esc(p.icon_preset&&PRESETS[p.icon_preset]
            ? PRESETS[p.icon_preset] : p.is_cpu ? "🤖" : (p.name||"?").slice(0,1))}</text>`;
+  }
+  const bodyFill = p.avatar_mode==="custom"
+    ? (OUTFIT_MAIN[normalizeParts(p.avatar_parts).outfit] || "#141c3d") : "#141c3d";
   return `<div class="person ${isExec?"exec":""}">
     ${votes?`<span class="votebadge" style="animation-delay:${(0.25+i*0.09).toFixed(2)}s">${votes}票</span>`:""}
     <div class="fig" style="animation-delay:${(i*0.17).toFixed(2)}s">
@@ -1935,7 +2718,7 @@ function personHtml(p, i, votes, isExec){
         <path class="arm al" d="M26 80 L9 104"/>
         <path class="arm ar" d="M74 80 L91 104"/>
         <path d="M18 126 L18 94 Q18 60 50 60 Q82 60 82 94 L82 126"
-          fill="#141c3d" stroke="#f4f1e6" stroke-width="6" stroke-linejoin="round"/>
+          fill="${bodyFill}" stroke="#f4f1e6" stroke-width="6" stroke-linejoin="round"/>
         <circle cx="50" cy="34" r="24" fill="#101736" stroke="#f4f1e6" stroke-width="6"/>
         ${face}
       </svg>
@@ -1951,8 +2734,19 @@ function executionFx(e){
   const tally = e.tally||[];
   const votes = {};
   tally.forEach(t=>{ votes[t.id] = t.count; });
-  /* 投票時点で生きていた人 = 今の生存者 + 処刑された人 */
-  const stage = S.players.filter(p=>p.alive || p.id===e.executed_id);
+  /* 投票時点で生きていた人 = 今の生存者 + 処刑された人。
+     フィギュアの顔・服は tally / executed のアバター情報を優先して装飾を反映する */
+  const tallyById = {};
+  tally.forEach(t=>{ tallyById[t.id] = t; });
+  const stage = S.players.filter(p=>p.alive || p.id===e.executed_id).map(p=>{
+    const t = tallyById[p.id] || {};
+    let person = mergeAvatar(p, {avatar_mode:t.avatar_mode, avatar_parts:t.avatar_parts,
+      icon_preset:t.icon_preset, icon_image:t.icon_image});
+    if(p.id===e.executed_id && e.executed_avatar_mode)
+      person = mergeAvatar(person, {avatar_mode:e.executed_avatar_mode,
+        avatar_parts:e.executed_avatar_parts});
+    return person;
+  });
   const execIdx = stage.findIndex(p=>p.id===e.executed_id);
   const people = stage.map((p,i)=>personHtml(p, i, votes[p.id]||0, p.id===e.executed_id)).join("");
   const exPct = execIdx>=0 ? ((execIdx+0.5)/Math.max(1,stage.length)*100).toFixed(1) : 50;
@@ -1974,6 +2768,13 @@ function executionFx(e){
 }
 function finishedFx(){
   const me=S.me, r=S.room;
+  if(me.is_spectator){
+    fxEnqueue(`<div style="font-size:70px">👁</div>
+      <div class="fxtitle">結果発表</div>
+      <div class="fxsub">${esc(r.winner?r.winner.text:"")}</div>`,
+      "morning", 3200);
+    return;
+  }
   if(me.win) confettiOnce();
   fxEnqueue(`<div style="font-size:70px">${me.win?"🎉":"🌑"}</div>
     <div class="fxtitle">${me.win?"あなたの勝利！":"敗北…"}</div>
@@ -1998,15 +2799,68 @@ async function rpc(fn, args){
 async function call(fn, args){
   try{ const r = await rpc(fn,args);
     if(r && r.message) toast(r.message);
-    if(r && r.left){ token=""; S=null; localStorage.removeItem("dec_token"); titleStage="menu"; }
+    if(r && r.left){ token=""; S=null; localStorage.removeItem("dec_token"); titleStage="menu"; homeView="home"; }
     else if(r && r.state) S = r.state;
     else if(r && r.room) S = r;
     render(); return r;
   }catch(e){ toast(e.message); }
 }
+/* ---- ポーリング再描画で操作が戻されないための対策 ----
+   状態が変わっていないときは再描画しない。変わっていても、プルダウンを開いている間や
+   日本語入力の変換中は再描画を後回しにして、操作が途中で切れないようにする。 */
+let lastStateKey = "";
+let pendingRender = false;
+let imeComposing = false;
+let selectOpen = false;
+function stateKeyOf(st){
+  // 残り時間など「時間だけで変わる値」は比較から外す（カウントダウンは別途更新）
+  try{
+    return JSON.stringify(st, (k,v)=>
+      (k==="day_remaining_seconds" || k==="server_time" || k==="now") ? undefined : v);
+  }catch(e){ return ""; }
+}
+function uiBusy(ignoreSelect){
+  if(imeComposing) return true;
+  if(ignoreSelect) return false;
+  if(selectOpen) return true;
+  const ae = document.activeElement;
+  return !!(ae && ae.tagName==="SELECT" && ae.closest && ae.closest("#app"));
+}
+function flushPendingRender(ignoreSelect){
+  if(pendingRender && !uiBusy(ignoreSelect)){ pendingRender=false; render(); }
+}
+document.addEventListener("compositionstart", ()=>{ imeComposing=true; });
+document.addEventListener("compositionend", ()=>{
+  imeComposing=false; setTimeout(flushPendingRender, 0);
+});
+document.addEventListener("pointerdown", e=>{
+  if(e.target && e.target.tagName==="SELECT" && e.target.closest && e.target.closest("#app"))
+    selectOpen = true;
+});
+document.addEventListener("focusout", ()=>{
+  selectOpen = false; setTimeout(()=>flushPendingRender(true), 0);
+});
+document.addEventListener("change", ()=>{
+  selectOpen = false; setTimeout(()=>flushPendingRender(true), 0);
+});
 async function refresh(){
   if(!token) return;
-  try{ S = await rpc("dec_state",{p_token:token}); render(); }
+  try{
+    const ns = await rpc("dec_state",{p_token:token});
+    const key = stateKeyOf(ns);
+    S = ns;
+    syncDayCountdown(); tickDayCountdown();
+    if(key && key===lastStateKey){
+      // 再描画はしないが、時間で戻る表示だけ軽く更新する
+      if(Date.now() >= presetCooldownUntil)
+        document.querySelectorAll(".preset-row button[disabled]")
+          .forEach(b=>{ b.disabled=false; });
+      return;
+    }
+    lastStateKey = key;
+    if(uiBusy()){ pendingRender=true; return; } // 操作中は終わってから描画
+    render();
+  }
   catch(e){ /* ポーリング失敗は静かに */ }
 }
 setInterval(refresh, 2500);
@@ -2017,7 +2871,13 @@ function saveInputs(){
   savedInputs = {};
   document.querySelectorAll("[data-save]").forEach(el=>{
     savedInputs[el.id] = el.type==="checkbox" ? el.checked : el.value;
-    if(document.activeElement===el) savedInputs.__focus = el.id;
+    if(document.activeElement===el){
+      savedInputs.__focus = el.id;
+      try{
+        savedInputs.__selStart = el.selectionStart;
+        savedInputs.__selEnd = el.selectionEnd;
+      }catch(e){}
+    }
   });
 }
 function restoreInputs(){
@@ -2029,11 +2889,67 @@ function restoreInputs(){
   });
   if(savedInputs.__focus && $(savedInputs.__focus)){
     const el = $(savedInputs.__focus); el.focus();
-    if(el.setSelectionRange && el.value) el.setSelectionRange(el.value.length, el.value.length);
+    if(el.setSelectionRange && typeof el.value==="string"){
+      const a = (savedInputs.__selStart==null) ? el.value.length
+        : Math.min(savedInputs.__selStart, el.value.length);
+      const b = (savedInputs.__selEnd==null) ? a
+        : Math.min(savedInputs.__selEnd, el.value.length);
+      try{ el.setSelectionRange(a, b); }catch(e){}
+    }
   }
 }
-
+/* チャットとページのスクロール位置を再描画で飛ばさない */
+let chatScrollState = {}; // id -> {atBottom, count}
+function captureScroll(){
+  const cap = {pageY: window.scrollY || 0, boxes:{}};
+  ["chatbox","specChatbox"].forEach(id=>{
+    const el = $(id); if(!el) return;
+    cap.boxes[id] = {
+      top: el.scrollTop,
+      atBottom: el.scrollHeight - el.scrollTop - el.clientHeight < 48,
+      count: chatScrollState[id] ? chatScrollState[id].count
+        : (id==="chatbox" ? ((S && S.chat) || []).length
+                          : ((S && S.spectator_chat) || []).length)
+    };
+  });
+  return cap;
+}
+function restoreScroll(cap, screenChanged){
+  if(!cap) return;
+  ["chatbox","specChatbox"].forEach(id=>{
+    const el = $(id); if(!el) return;
+    const prev = cap.boxes[id];
+    const count = id==="chatbox" ? ((S && S.chat) || []).length
+                                 : ((S && S.spectator_chat) || []).length;
+    if(!prev || prev.atBottom){
+      el.scrollTop = el.scrollHeight; // 最下部にいた人・初回だけ自動スクロール
+      chatScrollState[id] = {atBottom:true, count};
+      return;
+    }
+    el.scrollTop = prev.top; // 振り返り中は位置を維持
+    chatScrollState[id] = {atBottom:false, count};
+    if(count > prev.count && el.parentNode){
+      const btn = document.createElement("button");
+      btn.className = "chat-newbtn";
+      btn.textContent = "↓ 新着あり";
+      btn.onclick = ()=>{ el.scrollTop = el.scrollHeight; btn.remove(); };
+      el.parentNode.appendChild(btn);
+    }
+  });
+  if(!screenChanged && Math.abs((window.scrollY||0) - cap.pageY) > 2){
+    window.scrollTo(0, cap.pageY);
+  }
+}
+let lastScreenKey = "";
 function render(){
+  pendingRender = false;
+  lastStateKey = stateKeyOf(S);
+  const scrollCap = captureScroll();
+  const screenKey = (!token || !S) ? "title:"+titleStage+":"+homeView
+    : S.room.status + ":" + (S.room.phase||"") + ":" + (S.room.day||"");
+  const screenChanged = screenKey !== lastScreenKey;
+  lastScreenKey = screenKey;
+  syncDayCountdown();
   updateBgmForState();
   trackLobbyJoins();
   document.body.className = (!token || !S) ? "phase-title"
@@ -2043,7 +2959,8 @@ function render(){
   const app=$("app");
   if(!token || !S){
     if(titleStage==="intro" && $("titleIntro")){ $("topinfo").textContent=""; return; }
-    app.innerHTML = titleHtml(); $("topinfo").textContent=""; restoreInputs(); return;
+    app.innerHTML = titleHtml(); $("topinfo").textContent=""; restoreInputs();
+    restoreScroll(scrollCap, screenChanged); return;
   }
   const r=S.room;
   $("topinfo").textContent = r.status==="waiting" ? "ロビー" :
@@ -2055,13 +2972,13 @@ function render(){
   updateSoundBtn();
   detectEffects();
   updateCpuPreview();
-  const chat=$("chatbox"); if(chat) chat.scrollTop = chat.scrollHeight;
+  restoreScroll(scrollCap, screenChanged);
 }
 
 function accountHtml(){
   if(account){
     const presets = Object.keys(PRESETS).map(k=>
-      `<button class="${account.icon_preset===k&&!account.icon_image?"sel":""}"
+      `<button class="${((account.avatar_mode==="preset"||(!account.avatar_mode&&!account.icon_image))&&account.icon_preset===k)?"sel":""}"
         title="${k}" onclick="setPresetIcon('${k}')">${PRESETS[k]}</button>`).join("");
     return `<div class="panel" id="accountPanel"><h2>アカウント設定</h2>
       <div class="acctline">${avatarHtml({...account,name:account.display_name},"mid")}
@@ -2069,6 +2986,14 @@ function accountHtml(){
         <span class="muted">（ID: ${esc(account.login_id)}）</span></span>
         <button class="gold" onclick="openProfile()">🏅 戦績・称号</button>
         <button class="ghost" onclick="logout()">ログアウト</button></div>
+      <p class="row" style="margin:10px 0 0"><span class="coin-chip">🪙 ${account.coins ?? 0} コイン</span>
+        <button class="gold" onclick="openShop()">🛍️ ショップ・着せ替え</button></p>
+      <p class="small" style="margin:10px 0 2px">アイコンの種類</p>
+      <div class="mode-row" style="justify-content:flex-start;margin:4px 0">
+        <button class="${account.avatar_mode==="custom"?"sel":"ghost"}" onclick="setAvatarMode('custom')">🎨 カスタム</button>
+        <button class="${account.avatar_mode==="preset"?"sel":"ghost"}" onclick="setAvatarMode('preset')">🌕 プリセット</button>
+        <button class="${account.avatar_mode==="image"?"sel":"ghost"}" onclick="setAvatarMode('image')">📷 写真</button>
+      </div>
       <p class="small" style="margin:10px 0 2px">表示名</p>
       <div class="row"><input type="text" id="profileName" data-save maxlength="20"
         value="${esc(account.display_name)}" style="flex:1">
@@ -2082,25 +3007,26 @@ function accountHtml(){
   }
   return `<div class="panel" id="accountPanel"><h2>アカウント（任意）</h2>
     <p class="muted">アカウントを作るとアイコンを設定でき、別の端末でも引き継げます。戦績・称号・ランキングにも記録されます。作らなくてもゲストとして遊べます。</p>
+    <input type="text" id="regName" data-save placeholder="表示名（新規登録のときの名前）" maxlength="20">
     <input type="text" id="loginId" data-save placeholder="ID（半角英数字・3〜20文字）" maxlength="20" autocomplete="username">
     <input type="password" id="loginPw" data-save placeholder="パスワード（6文字以上）" maxlength="72" autocomplete="current-password">
     <div class="row">
       <button onclick="login()">ログイン</button>
       <button class="gold" onclick="register()">新規登録</button>
     </div>
-    <p class="muted">新規登録のとき、表示名は下の「あなたの名前」欄の名前になります。</p>
+    <p class="muted">新規登録のとき、表示名は上の「表示名」欄の名前になります（空欄ならIDが名前になります）。</p>
   </div>`;
 }
 async function register(){
   const id=$("loginId").value.trim(), pw=$("loginPw").value;
-  const name=($("nameIn")?$("nameIn").value.trim():"") || id;
+  const name=(($("regName")&&$("regName").value.trim())||($("nameIn")&&$("nameIn").value.trim())||"") || id;
   if(!id||!pw){ toast("IDとパスワードを入力してください"); return; }
   try{
     const r=await rpc("dec_register",{p_login_id:id,p_password:pw,p_name:name});
     session=r.session; account=r.account;
     localStorage.setItem("dec_session",session);
     localStorage.setItem("dec_account",JSON.stringify(account));
-    toast(r.message||"登録しました"); render();
+    toast(r.message||"登録しました"); homeView="home"; render();
   }catch(e){ toast(e.message); }
 }
 async function login(){
@@ -2111,7 +3037,7 @@ async function login(){
     session=r.session; account=r.account;
     localStorage.setItem("dec_session",session);
     localStorage.setItem("dec_account",JSON.stringify(account));
-    toast(r.message||"ログインしました"); render();
+    toast(r.message||"ログインしました"); homeView="home"; render();
   }catch(e){ toast(e.message); }
 }
 async function logout(){
@@ -2120,21 +3046,32 @@ async function logout(){
   localStorage.removeItem("dec_session"); localStorage.removeItem("dec_account");
   toast("ログアウトしました"); render();
 }
-async function updateProfile(preset, image, name){
+async function updateProfile(preset, image, name, opts){
+  opts = opts || {};
   try{
     const r=await rpc("dec_update_profile",{p_session:session,
       p_name:name||account.display_name,p_preset:preset,p_image:image});
-    account=r.account;
-    localStorage.setItem("dec_account",JSON.stringify(account));
+    account=r.account||account;
+    if(opts.mode) account.avatar_mode = opts.mode;
+    if(opts.preserveCustom){
+      account.avatar_mode = "custom";
+      try{ await applyAvatar("custom", normalizeParts(account.avatar_parts)); }catch(e){}
+    }else if(opts.mode){
+      try{ await applyAvatar(opts.mode, normalizeParts(account.avatar_parts)); }catch(e){}
+    }
+    saveAccountLocal();
     toast(r.message||"更新しました");
     if(token) await refresh(); else render();
   }catch(e){ toast(e.message); }
 }
-function setPresetIcon(k){ updateProfile(k, null); }
+function setPresetIcon(k){ updateProfile(k, null, null, {mode:"preset"}); }
 function saveProfileName(){
   const name=$("profileName").value.trim();
   if(!name){ toast("表示名を入力してください"); return; }
-  updateProfile(account.icon_preset||null, account.icon_image||null, name);
+  if(account.avatar_mode==="custom")
+    updateProfile(account.icon_preset||null, account.icon_image||null, name, {preserveCustom:true});
+  else
+    updateProfile(account.icon_preset||null, account.icon_image||null, name);
 }
 function uploadIcon(input){
   const file=input.files && input.files[0];
@@ -2152,7 +3089,7 @@ function uploadIcon(input){
     }
     URL.revokeObjectURL(img.src);
     if(data.length>60000){ toast("画像が大きすぎます。別の画像で試してください"); return; }
-    updateProfile(null, data);
+    updateProfile(null, data, null, {mode:"image"});
   };
   img.onerror=()=>toast("画像を読み込めませんでした");
   img.src=URL.createObjectURL(file);
@@ -2184,52 +3121,100 @@ function titleHtml(){
     </div>
     <div class="version-tag">${APP_VERSION}</div>`;
   }
-  const createPanel = `<div class="panel" id="createPanel"><h2>部屋を作る</h2>
-    ${account?`<div class="acctline" style="margin-bottom:8px">
+  const acctLine = account ? `<div class="acctline" style="margin-bottom:8px">
       ${avatarHtml({...account,name:account.display_name},"mid")}
-      <span><b>${esc(account.display_name)}</b> ${titleBadge(account.title_name)} としてプレイします</span></div>`:""}
-    <input type="text" id="nameIn" data-save placeholder="あなたの名前" maxlength="20"
-      value="${account?esc(account.display_name):""}">
-    <button class="gold" onclick="createRoom()">部屋を作る</button>
-    <p class="muted">人数が6人未満でも、不足分をCPUが補充して開始できます。ロビーでCPUの追加人数も選べます。1人でも遊べます。</p>
-  </div>`;
-  const joinPanel = `<div class="panel" id="joinPanel"><h2>部屋に参加する</h2>
-    <input type="text" id="codeIn" data-save placeholder="6桁の部屋コード" maxlength="6" inputmode="numeric"
-      value="${esc(roomParam)}">
-    <button onclick="joinRoom()">参加する</button>
-    ${roomParam?'<p class="small" style="color:var(--gold)">招待リンクから部屋コードを入力しました。名前を入れて「参加する」を押してください。</p>':""}
-    <p class="muted">名前は上の欄に入力してください${account?"（空欄ならアカウント名になります）":""}。入室時に名前を変えても、アイコンはアカウントのものが使われます。</p>
-  </div>`;
-  /* ログイン中は部屋作成・参加を上に、アカウント設定を下に置く。
-     ログアウト中はアカウント欄を上に戻す */
-  const panels = account
-    ? createPanel + joinPanel + accountHtml()
-    : accountHtml() + createPanel + joinPanel;
-  const chip = account
-    ? `<button class="my-chip" onclick="openProfile()">${avatarHtml({...account,name:account.display_name})}
-        <span><b>${esc(account.display_name)}</b> ${titleBadge(account.title_name)}</span></button>`
-    : `<button class="my-chip" onclick="showPanel('accountPanel','loginId')">👤 ゲスト</button>`;
-  return `<div class="title-menu">
-  <div class="title-top">
-    ${chip}
-    <span class="corner-btns">
-      <button class="corner" onclick="${account?"openProfile()":"showPanel('accountPanel','loginId')"}">👤 アカウント</button>
-      <button class="corner" onclick="openRules()">📖 ルール</button>
-      <button class="corner" onclick="openGuide()">🃏 役職図鑑</button>
-      <button class="corner" onclick="openRanking()">🏆 ランキング</button>
-      <button class="corner" onclick="openPatch()">📜 パッチノート${patchHasNew()?'<span class="patch-dot"></span>':""}</button>
-      <button class="corner" onclick="openSettings()">⚙️ 設定</button>
-    </span>
-  </div>
-  <h1>Fool <span class="wolf">werewolf</span> game</h1>
-  <div class="claws" aria-hidden="true"><i></i><i></i><i></i></div>
-  <p class="catch">満月の村で、正体を隠し、真実を暴け。6〜12人の人狼ゲーム</p>
-  <div class="big-menu">
-    <button class="gold" onclick="showPanel('createPanel','nameIn')">🏠 部屋を作る</button>
-    <button onclick="showPanel('joinPanel','codeIn')">🚪 部屋に入る</button>
-  </div>
-  ${panels}
-  <p style="text-align:center"><button class="ghost" onclick="openRules()">📖 ルールを見る</button></p>
+      <span><b>${esc(account.display_name)}</b> ${titleBadge(account.title_name)} としてプレイします</span></div>` : "";
+  const profileCard = account
+    ? `<button class="profile-card" onclick="openProfile()" title="戦績・称号を見る">
+        ${avatarHtml({...account,name:account.display_name})}
+        <span><span class="pname2">${esc(account.display_name)}</span> ${titleBadge(account.title_name)}
+        <span class="psub" style="display:block">🪙 ${account.coins ?? 0}　タップで戦績・称号</span></span></button>`
+    : `<button class="profile-card guest" onclick="goHomeView('account','loginId')" title="ログイン・新規登録">
+        <span class="avatar">👤</span>
+        <span><span class="pname2">ゲスト</span>
+        <span class="psub" style="display:block">ログインで戦績・称号を記録</span></span></button>`;
+  const homeMenu = `<div class="home-menu">
+      <button onclick="openShop()"><span class="mic">🛍️</span><span class="mlb">ショップ</span></button>
+      <button onclick="openGuide()"><span class="mic">🃏</span><span class="mlb">役職図鑑</span></button>
+      <button onclick="openRanking()"><span class="mic">🏆</span><span class="mlb">ランキング</span></button>
+      <button onclick="openPatch()"><span class="mic">📜</span><span class="mlb">パッチノート</span>${patchHasNew()?'<span class="patch-dot"></span>':""}</button>
+      <button onclick="openRules()"><span class="mic">📖</span><span class="mlb">ルール</span></button>
+      <button onclick="goHomeView('account')"><span class="mic">👤</span><span class="mlb">アカウント</span></button>
+      <button onclick="openSettings()"><span class="mic">⚙️</span><span class="mlb">設定</span></button>
+    </div>`;
+  const logo = `<div class="home-logo">
+      <h1>Fool <span class="wolf">werewolf</span> game</h1>
+      <div class="claws" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="catch">満月の村で、正体を隠し、真実を暴け。6〜12人の人狼ゲーム</p>
+    </div>`;
+  let body = "";
+  if(homeView === "choose"){
+    body = `<div class="choose-wrap">
+      <h2>🎮 ゲームをプレイ</h2>
+      <p class="muted">どちらで遊びますか？</p>
+      <button class="gold choose-btn pop1" onclick="goHomeView('create','nameIn')">🏠 部屋を作る
+        <span class="csub">新しい部屋を作って、みんなを招待</span></button>
+      <button class="choose-btn pop2" onclick="goHomeView('join','codeIn')">🚪 部屋に入る
+        <span class="csub">部屋コードを入れて参加</span></button>
+      <button class="choose-btn pop2" onclick="goHomeView('spectate','specCodeIn')">👁 観戦する
+        <span class="csub">部屋コードを入れて観戦（観戦チャット付き）</span></button>
+      <button class="ghost back-btn" onclick="goHomeView('home')">← ホームに戻る</button>
+    </div>`;
+  } else if(homeView === "create"){
+    body = `<div class="form-wrap">
+      <button class="ghost back-btn" onclick="goHomeView('choose')">← 戻る</button>
+      <div class="panel" id="createPanel"><h2>🏠 部屋を作る</h2>
+        ${acctLine}
+        <input type="text" id="nameIn" data-save placeholder="あなたの名前" maxlength="20"
+          value="${account?esc(account.display_name):""}">
+        <button class="gold" onclick="createRoom()">部屋を作る</button>
+        <p class="muted">人数が6人未満でも、不足分をCPUが補充して開始できます。ロビーでCPUの追加人数も選べます。1人でも遊べます。</p>
+      </div>
+    </div>`;
+  } else if(homeView === "join"){
+    body = `<div class="form-wrap">
+      <button class="ghost back-btn" onclick="goHomeView('choose')">← 戻る</button>
+      <div class="panel" id="joinPanel"><h2>🚪 部屋に参加する</h2>
+        ${acctLine}
+        <input type="text" id="nameIn" data-save placeholder="あなたの名前" maxlength="20"
+          value="${account?esc(account.display_name):""}">
+        <input type="text" id="codeIn" data-save placeholder="6桁の部屋コード" maxlength="6" inputmode="numeric"
+          value="${esc(roomParam)}">
+        <button class="gold" onclick="joinRoom()">参加する</button>
+        ${roomParam?'<p class="small" style="color:var(--gold)">招待リンクから部屋コードを入力しました。名前を入れて「参加する」を押してください。</p>':""}
+        <p class="muted">入室時に名前を変えても、アイコンはアカウントのものが使われます。</p>
+      </div>
+    </div>`;
+  } else if(homeView === "spectate"){
+    body = `<div class="form-wrap">
+      <button class="ghost back-btn" onclick="goHomeView('choose')">← 戻る</button>
+      <div class="panel" id="spectatePanel"><h2>👁 観戦する</h2>
+        ${acctLine}
+        <input type="text" id="specNameIn" data-save placeholder="あなたの名前" maxlength="20"
+          value="${account?esc(account.display_name):""}">
+        <input type="text" id="specCodeIn" data-save placeholder="6桁の部屋コード" maxlength="6" inputmode="numeric"
+          value="${esc(roomParam)}">
+        <button class="gold" onclick="joinSpectator()">👁 観戦する</button>
+        <p class="muted">プレイヤー一覧・昼の話し合い・投票結果・朝の発表・結果を見られます。観戦者同士のチャットもできます（夜の行動や投票はできません）。</p>
+      </div>
+    </div>`;
+  } else if(homeView === "account"){
+    body = `<div class="form-wrap">
+      <button class="ghost back-btn" onclick="goHomeView('home')">← ホームに戻る</button>
+      ${accountHtml()}
+    </div>`;
+  } else {
+    body = `${logo}
+    ${homeMenu}
+    ${stampCardHtml()}
+    <div class="play-area">
+      <button class="play-btn" onclick="goHomeView('choose')">🎮 ゲームをプレイ</button>
+      <div class="play-sub">部屋を作る ／ 部屋に入る</div>
+    </div>`;
+  }
+  return `<div class="title-menu home-wrap">
+  <div class="home-top">${profileCard}</div>
+  ${body}
   </div>
   <div class="version-tag">${APP_VERSION}</div>`;
 }
@@ -2248,6 +3233,14 @@ async function joinRoom(){
   if(r && r.token){ token=r.token; localStorage.setItem("dec_token",token); S=r.state; render(); }
 }
 
+async function joinSpectator(){
+  const name = $("specNameIn").value.trim(), code = $("specCodeIn").value.trim();
+  if((!name && !account) || !code){ toast("名前と部屋コードを入力してください"); return; }
+  ensureAudio();
+  const r = await call("dec_join_spectator",{p_code:code,p_name:name,p_session:session||null});
+  if(r && r.token){ token=r.token; localStorage.setItem("dec_token",token); S=r.state; render(); }
+}
+
 function playersHtml(showReady){
   return S.players.map(p=>`<div class="player ${p.alive?"":"dead"}">
     <span class="who-line">${avatarHtml(p)}
@@ -2258,6 +3251,7 @@ function playersHtml(showReady){
       ${!p.alive?'<span class="badge red">死亡</span>':""}
       ${p.revealed_role?`<span class="badge purple">${esc(p.revealed_role)}</span>`:""}
       ${p.faction_name?`<span class="badge">${esc(p.faction_name)}</span>`:""}
+      ${S.room.status==="finished" && p.coin_reward>0?`<span class="badge gold">🪙 +${p.coin_reward}</span>`:""}
     </span>
     <span class="muted">${S.room.phase==="vote" && p.alive ? (p.voted?"投票済み":"投票待ち") : ""}</span>
   </div>`).join("");
@@ -2278,19 +3272,20 @@ function lobbyHtml(){
         `<option value="${i}" ${cpuSetting===i?"selected":""}>CPUを${i}人追加</option>`)).join("");
     settingsHtml = `<div class="panel"><h2>ゲーム設定（ホスト）</h2>
       <label>CPU追加人数：
-        <select id="set_cpu_count" data-save onchange="updateCpuPreview()">${cpuOptions}</select>
+        <select id="set_cpu_count" data-save onchange="updateCpuPreview();queueSaveSettings()">${cpuOptions}</select>
       </label>
       <p class="small" id="cpu_preview" style="margin:2px 0 8px"></p>
-      <label><input type="checkbox" id="set_third_on" data-save ${r.settings.third_on?"checked":""}> 第三陣営を登場させる</label>
+      <label><input type="checkbox" id="set_third_on" data-save onchange="queueSaveSettings()" ${r.settings.third_on?"checked":""}> 第三陣営を登場させる</label>
       <div class="settings-help">
         陣営の人数配分は合計人数で固定です（上の「配分予定」参照）。<br>
         各陣営の役職はランダムに決まります。占い師は必ず登場し、人狼陣営には人狼か狙撃手が必ず1人以上います。第三陣営は全体で1人で、狐・復讐者・道化師・ボマー・狸のどれかになります（6人のときは登場しません）。
       </div>
-      <button onclick="saveSettings()">設定を保存</button></div>`;
+      ${customRulesHostHtml(r)}<button onclick="saveSettings()">設定を保存</button> <span class="muted small">選ぶと自動でも保存されます</span></div>`;
   } else {
     settingsHtml = `<div class="panel"><h2>ゲーム設定</h2>
       <p class="small">CPU追加人数：${cpuSettingLabel}<br>
       第三陣営：${r.settings.third_on?"あり（6人のときは登場しません）":"なし"}<br>
+      ${customRulesViewHtml(r)}
       陣営配分は人数で固定、各陣営の役職はランダムです。占い師は必ず登場し、人狼陣営には人狼か狙撃手が必ず1人以上います。</p></div>`;
   }
   const slots = S.players.map(p=>`<div class="slot ${lobbyNewIds.has(p.id)?"pop":""}">
@@ -2304,6 +3299,7 @@ function lobbyHtml(){
       `<div class="slot empty"><div class="silhouette-ic">👤</div><div class="sname">空き</div></div>`).join("");
   return `<div class="lobby-wrap">
   <h1 style="font-size:clamp(24px,6.5vw,34px);margin-top:8px">Fool <span class="wolf">werewolf</span> game</h1>
+  ${me.is_spectator?'<p style="text-align:center;margin:4px 0"><span class="spec-badge">👁 観戦中</span></p>':""}
   <div class="panel"><p class="muted" style="text-align:center;margin:0">部屋コード</p>
     <div class="code">${esc(r.code)}</div>
     <div class="invite-row">
@@ -2327,12 +3323,16 @@ function lobbyHtml(){
     </div>
     ${me.is_host?'<p class="muted" style="text-align:center">全員が準備完了したら開始できます（ホスト自身は開始操作で兼ねます）。</p>':""}
   </div>
+  ${spectatorsHtml()}
+  ${me.is_spectator?spectatorChatHtml():""}
   ${settingsHtml}
-  ${account?accountHtml():""}
+  ${account&&!me.is_spectator?accountHtml():""}
   </div>
   <div class="lobby-actions"><div class="inner">
-    <button class="ready-btn ${me.ready?"ghost":""}" onclick="call('dec_set_ready',{p_token:token,p_ready:${!me.ready}})">${me.ready?"準備を取り消す":"準備完了"}</button>
-    ${me.is_host?`<button class="gold start-btn" ${totalOk?"":"disabled"} onclick="ensureAudio();call('dec_start',{p_token:token})">▶ ゲーム開始</button>`:""}
+    ${me.is_spectator
+      ? `<button class="ready-btn ghost" style="flex:1" onclick="if(confirm('観戦をやめて退出しますか？'))call('dec_leave_room',{p_token:token})">👁 観戦をやめる</button>`
+      : `<button class="ready-btn ${me.ready?"ghost":""}" onclick="call('dec_set_ready',{p_token:token,p_ready:${!me.ready}})">${me.ready?"準備を取り消す":"準備完了"}</button>
+    ${me.is_host?`<button class="gold start-btn" ${totalOk?"":"disabled"} onclick="ensureAudio();call('dec_start',{p_token:token})">▶ ゲーム開始</button>`:""}`}
   </div></div>`;
 }
 function updateCpuPreview(){
@@ -2347,14 +3347,42 @@ function updateCpuPreview(){
         ? "6人以上になるようCPUを増やしてください"
         : "12人以下になるようCPUを減らしてください"}）</span>`);
 }
-async function saveSettings(){
+let settingsSaveTimer = null, settingsSaving = false, settingsSaveQueued = false;
+function queueSaveSettings(){
+  // 選んだらすぐ自動保存。保存中に古い状態のポーリングが来ても、
+  // 選択中の値は data-save 復元と excludedSel で保持されるので戻らない。
+  clearTimeout(settingsSaveTimer);
+  settingsSaveTimer = setTimeout(()=>saveSettings(true), 350);
+}
+async function saveSettings(auto){
+  if(!$("set_cpu_count")) return;
+  if(settingsSaving){ settingsSaveQueued = true; return; }
   const cpuSel = $("set_cpu_count").value;
   const settings = {third_on: $("set_third_on").checked,
     cpu_count: cpuSel==="auto" ? null : parseInt(cpuSel)};
-  await call("dec_update_settings",{p_token:token,p_settings:settings});
-  toast("設定を保存しました");
+  const daySeconds = $("set_day_seconds") ? (parseInt($("set_day_seconds").value,10)||0) : 0;
+  const excluded = excludedSel ? [...excludedSel] : [];
+  if(excluded.includes("wolf") && excluded.includes("sniper")){
+    if(!auto) toast("人狼と狙撃手の両方は除外できません");
+    return; // 警告表示のまま、直したら自動保存される
+  }
+  if(excluded.includes("seer")){
+    if(!auto) toast("占い師は除外できません");
+    return;
+  }
+  settingsSaving = true;
+  try{
+    const r = await rpc("dec_update_settings",{p_token:token,p_settings:settings,
+      p_day_seconds:daySeconds,p_excluded_roles:excluded});
+    if(r && r.state) S = r.state; else if(r && r.room) S = r;
+    render();
+    if(!auto) toast("設定を保存しました");
+  }catch(e){ toast(e.message); }
+  finally{
+    settingsSaving = false;
+    if(settingsSaveQueued){ settingsSaveQueued=false; saveSettings(true); }
+  }
 }
-
 function myRoleHtml(){
   const me=S.me;
   if(!me.role_name) return "";
@@ -2376,8 +3404,7 @@ function myRoleHtml(){
 function chatHtml(){
   const r=S.room, me=S.me;
   const canChat = me.alive ? (r.phase==="day_intro"||r.phase==="day") : true;
-  const msgs = S.chat.map(c=>`<div class="msg ${c.channel==="dead"?"deadch":""}">
-    ${avatarHtml(c)}<span><span class="who">${c.is_cpu?"🤖 ":""}${esc(c.name)} ${titleBadge(c.title_name)}${c.channel==="dead"?"（霊界）":""}</span>${esc(c.body)}</span></div>`).join("");
+  const msgs = S.chat.map(msgHtml).join("");
   return `<div class="panel"><h2>${me.alive?"昼の話し合い":"霊界チャット（死亡者同士）"}</h2>
     <div class="chat" id="chatbox">${msgs||'<p class="muted">まだ発言がありません</p>'}</div>
     ${canChat?`<div class="preset-row">${CHAT_PRESETS.map(p=>
@@ -2478,14 +3505,16 @@ function resultsHtml(){
 function gameHtml(){
   const r=S.room, me=S.me;
   let banner = `<div class="phasebanner ${r.phase==="night"?"night":r.phase==="vote"?"vote":"dayb"}">
-    ${r.day}日目・${PHASE_LABEL[r.phase]||r.phase}</div>`;
+    ${r.day}日目・${PHASE_LABEL[r.phase]||r.phase}</div>`
+    + (me.is_spectator ? '<p style="text-align:center;margin:4px 0"><span class="spec-badge">👁 観戦中</span></p>' : "")
+    + ((r.phase==="day"||r.phase==="day_intro") ? dayTimerHtml() : "");
   let announce = "";
   if(r.phase==="day" && r.morning_report){
     announce = r.morning_report.length
       ? `<div class="panel"><h2>朝の発表</h2>` + r.morning_report.map(d=>{
           const pl = S.players.find(p=>p.id===d.id) || d;
           return `<div class="deathrow">
-            <span class="iconwrap">${avatarHtml({...pl,...d},"mid")}${d.claw?clawHtml(false):""}</span>
+            <span class="iconwrap">${avatarHtml(mergeAvatar(pl,d),"mid")}${d.claw?clawHtml(false):""}</span>
             <span><b>${d.is_cpu?"🤖 ":""}${esc(d.name)}</b>（${esc(d.role)}）が死亡していました</span>
             ${d.role_code?`<span class="${d.claw?"":"gray"}">${roleCardImg(d.role_code,"roleimg")}</span>`:""}
           </div>`;}).join("") + `</div>`
@@ -2494,8 +3523,9 @@ function gameHtml(){
   if(r.last_execution && (r.phase==="night"||r.phase==="day")){
     const e=r.last_execution;
     const epl = S.players.find(p=>p.id===e.executed_id) || {};
-    const ewho = {...epl, name:e.executed_name, is_cpu:e.executed_is_cpu,
-      icon_preset:e.executed_icon_preset, icon_image:e.executed_icon_image};
+    const ewho = mergeAvatar(epl, {name:e.executed_name, is_cpu:e.executed_is_cpu,
+      icon_preset:e.executed_icon_preset, icon_image:e.executed_icon_image,
+      avatar_mode:e.executed_avatar_mode, avatar_parts:e.executed_avatar_parts});
     announce += `<div class="panel"><h2>投票結果</h2>
       ${e.executed_name?`<div class="deathrow"><span class="gray">${avatarHtml(ewho,"mid")}</span>
         <span><b>${ewho.is_cpu?"🤖 ":""}${esc(e.executed_name)}</b>（${esc(e.role||"不明")}）が処刑されました</span>
@@ -2505,16 +3535,27 @@ function gameHtml(){
       ${e.abstain?"／棄権 "+e.abstain:""}</p></div>`;
   }
   let main = "";
-  if(r.phase==="night") main = nightHtml();
+  if(me.is_spectator){
+    main = `<div class="panel"><h2>👁 観戦中</h2>
+      <p class="muted">${r.phase==="night" ? "夜の進行中です。朝の発表を待ちましょう。"
+        : r.phase==="vote" ? "投票中です。結果を待ちましょう。"
+        : "昼の話し合いを見守っています。夜の行動や投票はできません。"}</p>
+      <div class="row"><button class="ghost"
+        onclick="if(confirm('観戦をやめて退出しますか？'))call('dec_leave_room',{p_token:token})">観戦をやめる</button></div></div>`
+      + (r.phase!=="night" ? chatViewHtml() : "")
+      + spectatorChatHtml();
+  }
+  else if(r.phase==="night") main = nightHtml();
   else if(r.phase==="vote") main = voteHtml() + chatHtml();
   else main = chatHtml();
   let hostBtns = "";
-  if(me.is_host){
+  if(me.is_host && !me.is_spectator){
     if(r.phase==="day_intro") hostBtns = `<button class="gold" onclick="call('dec_host_advance',{p_token:token})">夜へ進む</button>`;
     else if(r.phase==="day") hostBtns = `<button class="gold" onclick="call('dec_host_advance',{p_token:token})">投票へ進む</button>`;
     hostBtns += `<button class="ghost" onclick="if(confirm('強制進行しますか？未確定の行動は「使わない」、未投票は棄権として処理されます'))call('dec_force_advance',{p_token:token})">強制進行（離脱対策）</button>`;
   }
-  return banner + announce + myRoleHtml() + main + resultsHtml() +
+  return banner + announce + (me.is_spectator?"":myRoleHtml()) + main
+    + (me.is_spectator?"":resultsHtml()) + spectatorsHtml() +
     `<div class="panel"><h2>プレイヤー（生存 ${S.alive_count}人）</h2>${playersHtml(false)}
      <div class="row" style="margin-top:8px">${hostBtns}
      <button class="ghost" onclick="openRules()">📖 ルール</button>
@@ -2527,18 +3568,23 @@ function resultHtml(){
   const r=S.room, me=S.me;
   const awards = S.awards || r.awards || [];
   const awardsHtml = awards.length ? `<h2>🏆 試合の表彰</h2>` + awards.map(a=>
-    `<div class="award-row"><span class="trophy">🏆</span>
+    `<div class="award-row"><span class="trophy">🏆</span>${a.avatar_mode?avatarHtml(a,"mid"):""}
       <span><b>${esc(a.name)}</b><br><span style="color:#ffe9a8;font-weight:800">${esc(a.award)}</span></span></div>`).join("") : "";
   const recordHtml = account
     ? `<p style="text-align:center"><button class="gold" onclick="openProfile()">🏅 戦績・称号を見る</button>
+       <button class="ghost" onclick="openShop()">🛍️ ショップ</button>
        <button class="ghost" onclick="openRanking()">🏆 ランキング</button></p>`
     : `<p class="muted" style="text-align:center">アカウントを作ると戦績・称号が記録されます（タイトル画面から登録できます）。</p>`;
   return `<div class="phasebanner">結果発表</div>
   <div class="panel ${me.win?"winpanel":""}">
-    <p class="${me.win?"win":"lose"}">${me.win?"🎉 あなたの勝利！":"敗北…"}</p>
+    ${me.is_spectator
+      ? '<p style="text-align:center"><span class="spec-badge">👁 観戦終了</span></p>'
+      : `<p class="${me.win?"win":"lose"}">${me.win?"🎉 あなたの勝利！":"敗北…"}</p>`}
     <p style="text-align:center">${esc(r.winner?r.winner.text:"")}</p>
-    ${myRoleHtml()}
+    ${me.coin_reward>0?`<div class="coin-reward">🪙 +${me.coin_reward}コイン獲得！</div>`:""}
+    ${me.is_spectator?"":myRoleHtml()}
     ${awardsHtml}
+    ${spectatorsHtml()}
     ${recordHtml}
     <h2>全員の役職</h2>
     ${playersHtml(false)}
