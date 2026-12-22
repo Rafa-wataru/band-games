@@ -773,6 +773,141 @@ box-shadow:0 4px 16px rgba(0,0,0,.5)}
 .coin-reward{text-align:center;font-size:23px;font-weight:900;color:#ffe9a8;margin:12px 0;
 text-shadow:0 0 18px rgba(233,196,106,.75)}
 
+
+/* ---- v1.5.1 フォント＆ボタン刷新（1 明朝+金文字 / A 立体ボタン / D 爪痕） ---- */
+:root{--serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","MS PMincho",Georgia,serif;
+--sans:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;
+--gold-grad:linear-gradient(180deg,#fff8dc 0%,#f3d98b 38%,#e9c46a 55%,#a97c22 78%,#f0cd72 100%)}
+body{font-family:var(--sans);letter-spacing:.01em}
+button{font-family:var(--sans);font-weight:700}
+/* 見出し系：明朝＋金グラデーション文字 */
+h1,.title-logo,.home-logo h1{font-family:var(--serif);letter-spacing:.07em;
+background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;
+color:transparent;text-shadow:none;
+filter:drop-shadow(0 2px 0 rgba(42,28,5,.9)) drop-shadow(0 0 22px rgba(233,196,106,.45)) drop-shadow(0 6px 18px rgba(0,0,0,.8))}
+h1 .wolf,.title-logo .wolf{background:linear-gradient(180deg,#ffd9de 0%,#ff8fa0 40%,#e0112b 72%,#8e0a1e 100%);
+-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+h2{font-family:var(--serif);letter-spacing:.09em;color:#f3d98b;position:relative;padding-bottom:7px;
+text-shadow:0 1px 0 rgba(42,28,5,.9),0 0 14px rgba(233,196,106,.28)}
+h2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+background:linear-gradient(90deg,rgba(233,196,106,.85),rgba(233,196,106,.25) 55%,transparent)}
+.choose-wrap h2{font-size:26px}
+.choose-wrap h2::after{left:18%;right:18%;
+background:linear-gradient(90deg,transparent,rgba(233,196,106,.9),transparent)}
+.catch,.title-catch{font-family:var(--serif);letter-spacing:.22em;color:#e8dfc2}
+.phasebanner{font-family:var(--serif);letter-spacing:.16em}
+.rolecard .rname{font-family:var(--serif);letter-spacing:.12em}
+#fx .fxtitle{font-family:var(--serif);letter-spacing:.12em;
+background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+text-shadow:none;filter:drop-shadow(0 0 22px rgba(233,196,106,.55)) drop-shadow(0 4px 16px #000)}
+.win{font-family:var(--serif);letter-spacing:.1em;
+background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+text-shadow:none;filter:drop-shadow(0 0 20px rgba(233,196,106,.7))}
+.lose{font-family:var(--serif);letter-spacing:.1em}
+.faction-head,.guide-card .gname,.newtitle-card .tname,.actcap,.revealtext{font-family:var(--serif);letter-spacing:.08em}
+.tap-start{font-family:var(--serif);letter-spacing:.4em}
+.topbar .brand{font-family:var(--serif);letter-spacing:.07em}
+.code{font-family:var(--mono);letter-spacing:.32em}
+.statbox .v,.rank-row .rnum,.count-num{font-family:var(--serif)}
+.day-timer{font-family:var(--mono);letter-spacing:.08em}
+/* パネル・入力欄の質感 */
+.panel{border-color:rgba(233,196,106,.34);
+box-shadow:0 12px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,233,168,.14),inset 0 0 0 1px rgba(0,0,0,.35)}
+.modal .sheet{border-color:rgba(233,196,106,.75);
+box-shadow:0 24px 60px rgba(0,0,0,.8),0 0 38px rgba(233,196,106,.22),inset 0 1px 0 rgba(255,233,168,.18)}
+input,select{box-shadow:inset 0 3px 8px rgba(0,0,0,.55),inset 0 -1px 0 rgba(255,255,255,.05)}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px;
+box-shadow:inset 0 3px 8px rgba(0,0,0,.55),0 0 14px rgba(233,196,106,.4)}
+/* A: 立体ボタン（厚みのある下影＋押すと沈む） */
+button{position:relative;border-radius:12px;min-height:44px;
+background:linear-gradient(180deg,#3d63b8 0%,#27478c 52%,#1b2f63 100%);
+border:1px solid #8fb8ff;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.65);
+box-shadow:0 5px 0 #0d1a3f,0 11px 20px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -8px 14px rgba(0,0,0,.22);
+transition:transform .07s ease,box-shadow .07s ease,border-color .15s,filter .15s}
+button:hover{border-color:#ffe9a8;filter:brightness(1.07)}
+button:active{transform:translateY(4px);
+box-shadow:0 1px 0 #0d1a3f,0 4px 10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.25)}
+button:focus-visible{outline:3px solid rgba(233,196,106,.9);outline-offset:2px}
+button:disabled{opacity:1;cursor:default;color:#98a0bd;filter:grayscale(.75) brightness(.72);
+background:linear-gradient(180deg,#4a5064,#333949);border-color:#5b6178;
+box-shadow:0 4px 0 #1c1f2a,0 7px 14px rgba(0,0,0,.45)}
+button:disabled:active{transform:none}
+button.gold{background:linear-gradient(180deg,#f6dc96 0%,#e3b94e 42%,#c39a35 72%,#96701f 100%);
+border:1px solid #ffe9a8;color:#3a2a05;text-shadow:0 1px 0 rgba(255,248,220,.75);
+box-shadow:0 5px 0 #5c460e,0 12px 24px rgba(0,0,0,.55),0 0 18px rgba(233,196,106,.32),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -8px 14px rgba(92,70,14,.35)}
+button.gold:active{box-shadow:0 1px 0 #5c460e,0 4px 12px rgba(0,0,0,.5),0 0 12px rgba(233,196,106,.3),inset 0 1px 0 rgba(255,255,255,.5)}
+button.gold:disabled{color:#8d8570}
+button.danger{background:linear-gradient(180deg,#c92a3f 0%,#a51f31 52%,#6d101f 100%);
+border:1px solid #ff8fa0;color:#fff2f4;
+box-shadow:0 5px 0 #45060f,0 12px 24px rgba(0,0,0,.55),0 0 20px rgba(224,17,43,.4),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -8px 14px rgba(0,0,0,.3)}
+button.danger:active{box-shadow:0 1px 0 #45060f,0 4px 12px rgba(0,0,0,.5),0 0 14px rgba(224,17,43,.35)}
+button.ghost{background:linear-gradient(180deg,rgba(38,48,92,.72),rgba(13,18,42,.82));
+border-color:var(--line);color:#c6cdea;
+box-shadow:0 4px 0 rgba(4,6,18,.9),0 9px 18px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12)}
+button.ghost:active{box-shadow:0 1px 0 rgba(4,6,18,.9),0 4px 10px rgba(0,0,0,.45)}
+button.sel{border-color:#ffe9a8;
+box-shadow:0 5px 0 #5c460e,0 0 0 2px rgba(233,196,106,.75),0 0 22px rgba(233,196,106,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+button.sel:active{box-shadow:0 1px 0 #5c460e,0 0 0 2px rgba(233,196,106,.75),0 0 16px rgba(233,196,106,.45)}
+button.vote-target{background:linear-gradient(180deg,#4a3670,#2c1f4d 58%,#1d1638);
+border-color:#9a7fc4;box-shadow:0 5px 0 #120b26,0 11px 20px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.28)}
+button.vote-target:active{box-shadow:0 1px 0 #120b26,0 4px 10px rgba(0,0,0,.5)}
+button.vote-target.sel{border-color:#ff8fa0;
+box-shadow:0 5px 0 #45060f,0 0 0 2px rgba(255,93,115,.8),0 0 24px rgba(224,17,43,.6),inset 0 1px 0 rgba(255,255,255,.3)}
+/* チップ・小ボタンも同じ世界観で（浅めの立体） */
+.react-chip,.react-add,.preset-row button,.rank-tabs button,.shop-tabs button,
+.mode-row button,.role-chip,button.corner,.react-picker button{min-height:36px;
+box-shadow:0 3px 0 rgba(4,6,18,.9),0 7px 14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16)}
+.react-chip:active,.react-add:active,.preset-row button:active,.rank-tabs button:active,
+.shop-tabs button:active,.mode-row button:active,.role-chip:active,button.corner:active,
+.react-picker button:active{transform:translateY(2px);
+box-shadow:0 1px 0 rgba(4,6,18,.9),0 3px 8px rgba(0,0,0,.4)}
+.react-chip.mine{box-shadow:0 3px 0 #5c460e,0 0 14px rgba(233,196,106,.45)}
+.home-menu button{box-shadow:0 5px 0 rgba(4,6,18,.92),0 12px 24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,233,168,.16)}
+.home-menu button:active{transform:translateY(4px) scale(.98);
+box-shadow:0 1px 0 rgba(4,6,18,.92),0 5px 12px rgba(0,0,0,.5)}
+.home-menu button .mlb{color:#d8dcf2}
+.profile-card,.my-chip{box-shadow:0 5px 0 rgba(4,6,18,.9),0 12px 24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,233,168,.18)}
+.profile-card:active,.my-chip:active{transform:translateY(4px);
+box-shadow:0 1px 0 rgba(4,6,18,.9),0 5px 12px rgba(0,0,0,.5)}
+.part-card,.title-card{box-shadow:0 5px 0 rgba(4,6,18,.9),0 11px 22px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1)}
+.part-card:active,.title-card:active{transform:translateY(4px)}
+.guide-card{background:none;border:none;box-shadow:none;min-height:0}
+.guide-card:active{transform:none;box-shadow:none}
+/* 大きなボタンは明朝で */
+.play-btn,.choose-btn,.lobby-actions .start-btn,.big-menu button{font-family:var(--serif)}
+.choose-btn{border-radius:20px}
+.lobby-actions .start-btn,.lobby-actions .ready-btn{border-radius:16px}
+/* プレイボタン：立体＋脈動 */
+.play-btn{border:2px solid #ffe9a8;color:#fff8e2;text-shadow:0 2px 4px rgba(60,40,0,.7)}
+@keyframes playpulse{0%,100%{transform:scale(1);
+box-shadow:0 7px 0 #5c460e,0 18px 36px rgba(0,0,0,.62),0 0 24px rgba(233,196,106,.45),inset 0 2px 0 rgba(255,255,255,.6),inset 0 -10px 18px rgba(92,70,14,.35)}
+50%{transform:scale(1.035);
+box-shadow:0 7px 0 #5c460e,0 20px 42px rgba(0,0,0,.62),0 0 52px rgba(233,196,106,.9),inset 0 2px 0 rgba(255,255,255,.6),inset 0 -10px 18px rgba(92,70,14,.35)}}
+.play-btn:active{animation:none;transform:translateY(6px) scale(.985);
+box-shadow:0 1px 0 #5c460e,0 7px 18px rgba(0,0,0,.55),0 0 26px rgba(233,196,106,.55),inset 0 2px 0 rgba(255,255,255,.5)}
+/* D: 爪痕アクセント（重要なボタンだけ） */
+button.claw-btn{overflow:hidden;padding-right:56px}
+button.claw-btn::after{content:"";position:absolute;top:-14%;right:7px;width:46px;height:128%;
+pointer-events:none;transform:rotate(13deg);
+background:repeating-linear-gradient(90deg,transparent 0 7px,rgba(224,17,43,.95) 7px 11px,rgba(125,15,32,.9) 11px 13px,transparent 13px 20px);
+-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);
+mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);
+filter:drop-shadow(0 0 7px rgba(224,17,43,.85))}
+button.claw-btn:not(:disabled){box-shadow:0 5px 0 #45060f,0 12px 26px rgba(0,0,0,.58),0 0 26px rgba(224,17,43,.5),inset 0 1px 0 rgba(255,255,255,.4)}
+button.claw-btn.gold:not(:disabled){box-shadow:0 5px 0 #5c460e,0 12px 26px rgba(0,0,0,.58),0 0 26px rgba(224,17,43,.42),0 0 18px rgba(233,196,106,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+button.claw-btn:active:not(:disabled){box-shadow:0 1px 0 #45060f,0 5px 14px rgba(0,0,0,.52),0 0 20px rgba(224,17,43,.45)}
+.play-btn.claw-btn{padding-right:64px}
+.play-btn.claw-btn::after{width:58px;right:12px}
+.play-btn.claw-btn:not(:disabled){box-shadow:0 7px 0 #5c460e,0 18px 36px rgba(0,0,0,.62),0 0 34px rgba(233,196,106,.6),0 0 30px rgba(224,17,43,.4),inset 0 2px 0 rgba(255,255,255,.6)}
+button.claw-btn:disabled::after{opacity:.3;filter:grayscale(.8)}
+@media (max-width:430px){
+  h1,.home-logo h1{letter-spacing:.04em}
+  .play-btn{letter-spacing:.08em;padding-right:58px}
+  button.claw-btn{padding-right:50px}
+  .choose-btn{letter-spacing:.05em}
+}
+
 </style>
 </head>
 <body>
@@ -821,7 +956,7 @@ text-shadow:0 0 18px rgba(233,196,106,.75)}
     <span class="set-val" id="setSeVal"></span></div>
   <div class="switch-row"><span>📳 振動（襲撃死・処刑・称号獲得など）</span>
     <input type="checkbox" id="setVibrate" onchange="updateSettingsFromUI()"></div>
-  <div class="switch-row"><span>⏩ 演出スキップ（演出を短くする）</span>
+  <div class="switch-row"><span>⏩ 演出スキップ（演出を表示しない）</span>
     <input type="checkbox" id="setSkipFx" onchange="updateSettingsFromUI()"></div>
   <p class="muted">画面右上の 🔊 ボタンは全体ミュートです。設定はこの端末に保存されます。</p>
   <p style="text-align:center"><button class="gold" onclick="closeModal('settingsModal')">閉じる</button></p>
@@ -1332,7 +1467,7 @@ function toggleSound(){
 function updateSoundBtn(){ const b=$("soundBtn"); if(b) b.textContent = soundOn ? "🔊" : "🔇"; }
 
 /* ================= v1.4.0 追加機能 ================= */
-const APP_VERSION = "v1.5.0";
+const APP_VERSION = "v1.5.1";
 const GAME_URL = "https://rafa-wataru.github.io/band-games/deception.html";
 let settings = {bgm:70, se:80, vibrate:true, skipFx:false};
 try{ Object.assign(settings, JSON.parse(localStorage.getItem("dec_settings")||"{}")); }catch(e){}
@@ -1545,6 +1680,11 @@ function updateSettingsFromUI(){
 
 /* ---- パッチノート ---- */
 const PATCH_NOTES = [
+  {date:"2026-12-22", title:"デザイン刷新 v1.5.1", items:[
+    "🎨 フォントとボタンのデザインを刷新。ロゴ・見出し・役職名は明朝体の金文字に",
+    "🔘 ボタンを厚みのある立体デザインに変更。押すと沈む動き付き",
+    "🐺 「ゲームをプレイ」「ゲーム開始」「行動確定」「投票する」など大事なボタンに赤い爪痕の飾りを追加",
+    "🎬 投票結果や夜の待機などの演出が表示されないことがある問題を修正。夜が一瞬で終わる場合も順番に表示されます"]},
   {date:"2026-12-22", title:"大型アップデート v1.5.0", items:[
     "🪙 コインを追加。試合終了でもらえて、結果画面に獲得数が表示されます",
     "📅 ログインスタンプを追加。毎日+30コイン、7日連続でボーナス込み+230コイン",
@@ -2376,13 +2516,13 @@ function trackLobbyJoins(){
 }
 
 /* ---- 開始カウントダウン / 称号獲得演出 ---- */
-function countdownFx(){
-  const step = settings.skipFx ? .34 : .8;
+function countdownFx(key){
+  const step = .8;
   const num = (n,i)=>`<span class="count-num" style="animation-delay:${(i*step).toFixed(2)}s;animation-duration:${step}s">${n}</span>`;
-  fxEnqueue(`<div class="fxtitle">ゲーム開始</div>
+  if(!fxEnqueue(`<div class="fxtitle">ゲーム開始</div>
     <div class="count-stage">${num(3,0)}${num(2,1)}${num(1,2)}
     <span class="count-go" style="animation-delay:${(3*step).toFixed(2)}s">ゲーム開始！</span></div>`,
-    null, Math.round((3*step+.95)*1000), true);
+    null, Math.round((3*step+.95)*1000), true, key)) return;
   if(soundOn){
     [0,1,2].forEach(i=>tone(659,.32,"triangle",.07,i*step));
     tone(1047,1.1,"triangle",.09,3*step); tone(1568,1.1,"sine",.05,3*step);
@@ -2390,15 +2530,15 @@ function countdownFx(){
   }
   setTimeout(()=>buzz([60,40,120]), 3*step*1000);
 }
-function newTitlesFx(titles){
+function newTitlesFx(titles, key){
   const cards = titles.map((t,i)=>
     `<span class="newtitle-card ${rarityClass(t.rarity)}" style="animation-delay:${(i*.35).toFixed(2)}s">
        <div style="font-size:40px">🏅</div>
        <div class="tname">${esc(t.name)}</div>
        <div class="fxsub">${esc(rarityLabel(t.rarity))}</div></span>`).join("");
-  fxEnqueue(`<div class="fxtitle">称号獲得！</div><div>${cards}</div>
+  if(!fxEnqueue(`<div class="fxtitle">称号獲得！</div><div>${cards}</div>
     <div class="fxsub">プロフィールから装備すると、名前の横に表示されます</div>`,
-    "title", settings.skipFx ? 1900 : 4200, true);
+    "title", 4200, true, key)) return;
   confettiOnce(); buzz([80,50,80,50,160]);
 }
 function leaveToTitle(){
@@ -2409,25 +2549,64 @@ function leaveToTitle(){
 }
 
 
-/* ---- 演出オーバーレイ（フェーズ変化で1回だけ） ---- */
+/* ---- 演出オーバーレイ（場面ごとに1回だけ） ----
+   「見た」記録はキューに入れた時点ではなく、表示が実際に始まった時点で付ける。
+   キューに詰まっている間に再読み込みしても、未表示の演出は消えない。 */
 let fxQueue = [], fxShowing = false, fxTimer = null;
-function fxEnqueue(html, sound, ms, noShorten){
-  ms = ms||2600;
-  if(settings.skipFx && !noShorten) ms = Math.max(750, Math.round(ms*.38));
-  fxQueue.push({html, sound, ms});
+let fxShowingKey = null, fxCurrentMs = 0;
+let fxSeenCache = null;
+function fxSeenList(){
+  if(fxSeenCache) return fxSeenCache;
+  try{ fxSeenCache = JSON.parse(localStorage.getItem("dec_fx_seen")||"[]"); }
+  catch(e){ fxSeenCache = []; }
+  if(!Array.isArray(fxSeenCache)) fxSeenCache = [];
+  return fxSeenCache;
+}
+function fxHasSeen(key){ return !!key && fxSeenList().includes(key); }
+function fxHasSeenPrefix(prefix){
+  return fxSeenList().some(k => typeof k === "string" && k.startsWith(prefix));
+}
+function fxMarkSeen(key){
+  if(!key) return;
+  const seen = fxSeenList();
+  if(seen.includes(key)) return;
+  seen.push(key);
+  if(seen.length > 600) fxSeenCache = seen.slice(-600);
+  try{ localStorage.setItem("dec_fx_seen", JSON.stringify(fxSeenCache)); }catch(e){}
+}
+function fxEnqueue(html, sound, ms, noShorten, key){
+  /* 演出スキップONのときは表示しない（見たことにして後から再生もしない） */
+  if(settings.skipFx){ fxMarkSeen(key); return false; }
+  if(key && (fxHasSeen(key) || fxShowingKey === key ||
+             fxQueue.some(it => it.key === key))) return false;
+  fxQueue.push({html, sound, ms: ms||2600, key: key||null});
   if(!fxShowing) fxNext();
+  return true;
 }
 let fxOpenedAt = 0;
 function fxNext(){
-  const fx = $("fx"); if(!fx){ fxShowing=false; return; }
+  const fx = $("fx"); if(!fx){ fxShowing=false; fxShowingKey=null; return; }
   const item = fxQueue.shift();
-  if(!item){ fxShowing=false; fx.className=""; fx.innerHTML=""; return; }
+  if(!item){ fxShowing=false; fxShowingKey=null; fx.className=""; fx.innerHTML=""; return; }
   fxShowing = true;
+  fxShowingKey = item.key;
+  fxCurrentMs = item.ms;
   fxOpenedAt = Date.now();
+  fxMarkSeen(item.key); /* 表示が始まった時点で見た記録を付ける */
   fx.innerHTML = `<div class="fxinner">${item.html}<div class="fxhint">タップで次へ</div></div>`;
   fx.className = "open";
   if(item.sound) playSound(item.sound);
   clearTimeout(fxTimer); fxTimer = setTimeout(fxNext, item.ms);
+}
+/* キューが止まっていたら再開する（タイマー間引き・再描画との競合対策） */
+function fxWatchdog(){
+  if(fxShowing){
+    if(Date.now() - fxOpenedAt > fxCurrentMs + 4000){
+      clearTimeout(fxTimer); fxNext();
+    }
+  }else if(fxQueue.length){
+    fxNext();
+  }
 }
 function fxSkip(){
   /* 開いた直後のタップ（ボタン連打の余り）では飛ばさない */
@@ -2445,88 +2624,199 @@ function confettiOnce(){
   c.innerHTML=h; document.body.appendChild(c);
   setTimeout(()=>c.remove(), 5200);
 }
-function fxSeen(key){
-  let seen = [];
-  try{ seen = JSON.parse(localStorage.getItem("dec_fx_seen")||"[]"); }catch(e){}
-  if(seen.includes(key)) return true;
-  seen.push(key);
-  if(seen.length > 240) seen = seen.slice(-240);
-  try{ localStorage.setItem("dec_fx_seen", JSON.stringify(seen)); }catch(e){}
-  return false;
-}
 /* フェーズ遷移の検知ではなく「今の状態＋見た記録」で判定する。
-   ポーリングの間にフェーズが2つ進んだり、再読み込みしたりしても
-   演出を取りこぼさない（同じ演出は端末ごとに1回だけ） */
+   さらに、能力者が全員CPUなどだと夜が一瞬で解決して
+   投票→夜→朝をポーリングの間に飛ばしてしまうことがある。
+   その場合は進行ログから投票結果・夜・朝の場面を復元して順に表示する。
+   ただし途中参加（この端末で前の場面を見ていない）では過去の場面は再生しない。 */
+function fxPrevState(){
+  try{ return JSON.parse(localStorage.getItem("dec_fx_last")||"null"); }
+  catch(e){ return null; }
+}
+function fxSaveState(r, me){
+  try{
+    localStorage.setItem("dec_fx_last", JSON.stringify({
+      room: r.id, status: r.status, phase: r.phase, day: r.day,
+      alive: !!me.alive, spectator: !!me.is_spectator }));
+  }catch(e){}
+}
+function fxLogFor(day, re){
+  return (S.logs||[]).find(l => l.day === day && re.test(l.text||"")) || null;
+}
+/* ログから投票結果を復元する（得票数は残っていないのでバッジなし） */
+function fxExecFromLog(day){
+  const log = fxLogFor(day, /^投票の結果、/);
+  if(!log) return null;
+  const m = log.text.match(/^投票の結果、(.+?)（(.+?)）が処刑されました/);
+  if(!m) return {executed_id:null, executed_name:null, tally:[], abstain:0};
+  const p = (S.players||[]).find(pl => pl.name === m[1]);
+  return {
+    executed_id: p ? p.id : null,
+    executed_name: m[1],
+    executed_is_cpu: p ? !!p.is_cpu : false,
+    role: m[2],
+    role_code: (p && m[2] !== "不明") ? (p.role_code || null) : null,
+    tally: [], abstain: 0
+  };
+}
+/* ログから朝の死亡者を復元する */
+function fxMorningFromLog(day){
+  const log = fxLogFor(day, new RegExp("^" + day + "日目の朝。"));
+  if(!log) return null;
+  if(log.text.includes("犠牲者はいませんでした")) return [];
+  return (S.players||[]).filter(p => !p.alive && log.text.includes(p.name + "（"))
+    .map(p => ({ id:p.id, name:p.name, is_cpu:!!p.is_cpu,
+      role:p.revealed_role || "不明", role_code:p.role_code || null, claw:false }));
+}
+function voteFx(day){
+  fxEnqueue(`<div style="font-size:64px">🗳️</div><div class="fxtitle">投票の時間</div>
+    <div class="fxsub">処刑したい人を選んでください。同票なら処刑なしです</div>`,
+    "vote", 2300, false, "vote:"+S.room.id+":"+day);
+}
+function nightFx(day, wasAlive){
+  const me = S.me;
+  if(wasAlive && !me.has_night_action) sleepFx("night:"+S.room.id+":"+day);
+  else fxEnqueue(`<div style="font-size:64px">🌕</div><div class="fxtitle">${day}日目の夜</div>
+    <div class="fxsub">村は眠りにつく…能力を持つ人は行動を確定してください</div>`,
+    "night", 2300, false, "night:"+S.room.id+":"+day);
+}
 function detectEffects(){
   if(!S || !token) return;
   const r = S.room, me = S.me;
-  if(r.status === "waiting") return;
+  fxWatchdog();
+  if(r.status === "waiting"){ fxSaveState(r, me); return; }
+  const prev = fxPrevState();
+  /* この端末でこの試合の前の場面を見ていたか（途中参加では過去を再生しない） */
+  const observed = !!(prev && prev.room === r.id);
   if(r.status === "playing" && me.role) maybeFlip();
 
-  /* 投票結果（処刑演出）: last_execution があるのは投票直後の夜・終了時だけ */
-  if(r.last_execution){
-    const e = r.last_execution;
-    const key = "exec:"+r.id+":"+r.day+":"+(e.executed_id||"none")+":"+
-      JSON.stringify(e.tally||[]);
-    if(!fxSeen(key)){ executionFx(e); if(e.executed_name) setTimeout(()=>buzz([70,40,140]), settings.skipFx?1500:1950); }
+  const morningKey = d => "morning:"+r.id+":"+d;
+  const execSeen = d => fxHasSeenPrefix("exec:"+r.id+":"+d+":");
+  const queueExec = (e, day) => {
+    if(!e) return;
+    const key = "exec:"+r.id+":"+day+":"+(e.executed_id||"none");
+    if(executionFx(e, key) && e.executed_name)
+      setTimeout(()=>buzz([70,40,140]), 1950);
+  };
+
+  /* 朝の発表を飛ばして夜に入っていた場合（昼が一瞬で終わった等）は
+     朝→投票→投票結果→夜の順になるよう先に積む */
+  if(r.phase === "night" && r.day >= 2 &&
+     !fxHasSeen(morningKey(r.day)) && !fxHasSeenPrefix(morningKey(r.day)+":")){
+    const dead = fxMorningFromLog(r.day);
+    if(dead){
+      if(observed) morningFx(r, morningKey(r.day), dead, r.day);
+      else fxMarkSeen(morningKey(r.day));
+    }
+  }
+  /* 現在の投票結果（last_execution があるのは投票直後の夜・終了時）。
+     投票フェーズ自体を飛ばしていたら投票開始も先に表示する */
+  if(r.last_execution && !execSeen(r.day)){
+    if(!me.is_spectator && !fxHasSeen("vote:"+r.id+":"+r.day)){
+      if(observed) voteFx(r.day);
+      else fxMarkSeen("vote:"+r.id+":"+r.day);
+    }
+    queueExec(r.last_execution, r.day);
+  }
+
+  /* 飛ばされた場面の復元: 朝（day/vote/終了）では前日の投票・夜が終わっている */
+  const inMorning = r.phase === "day" || r.phase === "vote" ||
+    (r.status === "finished" && r.phase === "day");
+  if(inMorning && r.day >= 2){
+    const prevDay = r.day - 1;
+    const morningAlready = fxHasSeen(morningKey(r.day)) ||
+      fxHasSeenPrefix(morningKey(r.day)+":");
+    /* 投票開始→投票結果→夜、の順に積む。朝を既に見ていたら過去は再生しない */
+    if(!execSeen(prevDay)){
+      const e = fxExecFromLog(prevDay);
+      if(e){
+        if(observed && !morningAlready){
+          if(!me.is_spectator) voteFx(prevDay);
+          queueExec(e, prevDay);
+        }else{
+          fxMarkSeen("vote:"+r.id+":"+prevDay);
+          fxMarkSeen("exec:"+r.id+":"+prevDay+":"+(e.executed_id||"none"));
+        }
+      }
+    }
+    if(!me.is_spectator && !fxHasSeen("night:"+r.id+":"+prevDay)){
+      if(observed && !morningAlready){
+        const wasAlive = me.alive ||
+          (r.morning_report||[]).some(d => d.id === me.id) ||
+          (prev && prev.alive && prev.day <= prevDay);
+        nightFx(prevDay, wasAlive);
+      }else{
+        fxMarkSeen("night:"+r.id+":"+prevDay);
+      }
+    }
   }
   /* 朝の発表: day/vote の間 morning_report が残っている */
   if(r.phase==="day" || r.phase==="vote" ||
      (r.status==="finished" && (r.morning_report||[]).length)){
     if(r.day >= 2 || (r.morning_report||[]).length){
-      const key = "morning:"+r.id+":"+r.day+":"+JSON.stringify(r.morning_report||[]);
-      if(!fxSeen(key)) morningFx(r);
+      if(!fxHasSeen(morningKey(r.day)) &&
+         !fxHasSeenPrefix(morningKey(r.day)+":"))
+        morningFx(r, morningKey(r.day));
     }
   }
   /* 調査結果: 直近の夜（昨夜）の分だけ。古い結果は再生しない */
   const resultKey = x => "result:"+r.id+":"+x.day+":"+x.kind+":"+x.target_name+":"+x.result_text;
   const fresh = (S.my_results||[]).filter(x =>
-    x.day >= r.day - 1 && !fxSeen(resultKey(x)));
-  (S.my_results||[]).forEach(x => fxSeen(resultKey(x)));
-  fresh.slice().reverse().forEach(resultFx);
+    x.day >= r.day - 1 && !fxHasSeen(resultKey(x)));
+  (S.my_results||[]).forEach(x => {
+    if(x.day < r.day - 1) fxMarkSeen(resultKey(x));
+  });
+  fresh.slice().reverse().forEach(x => resultFx(x, resultKey(x)));
 
   if(r.status === "finished"){
-    if(!fxSeen("finished:"+r.id)){ finishedFx(); if(account && session) loadAccount(); }
+    if(!fxHasSeen("finished:"+r.id)){
+      finishedFx("finished:"+r.id);
+      if(account && session) loadAccount();
+    }
     const nt = S.my_new_titles || r.my_new_titles || [];
-    if(nt.length && !fxSeen("newtitles:"+r.id+":"+nt.map(t=>t.code).join(","))) newTitlesFx(nt);
+    if(nt.length){
+      const key = "newtitles:"+r.id+":"+nt.map(t=>t.code).join(",");
+      if(!fxHasSeen(key)) newTitlesFx(nt, key);
+    }
+    fxSaveState(r, me);
     return;
   }
-  if(me.is_spectator) return;
-  if(r.phase === "night"){
-    if(!fxSeen("night:"+r.id+":"+r.day)){
-      if(me.alive && !me.has_night_action) sleepFx();
-      else fxEnqueue(`<div style="font-size:64px">🌕</div><div class="fxtitle">${r.day}日目の夜</div>
-        <div class="fxsub">村は眠りにつく…能力を持つ人は行動を確定してください</div>`, "night", 2300);
-    }
-  }else if(r.phase === "vote"){
-    if(!fxSeen("vote:"+r.id+":"+r.day)){
-      fxEnqueue(`<div style="font-size:64px">🗳️</div><div class="fxtitle">投票の時間</div>
-        <div class="fxsub">処刑したい人を選んでください。同票なら処刑なしです</div>`, "vote", 2300);
+  if(!me.is_spectator){
+    if(r.phase === "night"){
+      if(!fxHasSeen("night:"+r.id+":"+r.day)) nightFx(r.day, me.alive);
+    }else if(r.phase === "vote"){
+      voteFx(r.day);
     }
   }
+  fxSaveState(r, me);
 }
 function maybeFlip(){
   const me=S.me, r=S.room;
   const key = r.id+":"+(r.started_at||"");
-  if(localStorage.getItem("dec_flip_seen") === key){ fxSeen("countdown:"+key); return; }
-  localStorage.setItem("dec_flip_seen", key);
-  if(!fxSeen("countdown:"+key)) countdownFx();
+  /* 旧バージョンで見た記録がある場合は再生しない */
+  if(localStorage.getItem("dec_flip_seen") === key && !fxHasSeen("flip:"+key)){
+    fxMarkSeen("countdown:"+key); fxMarkSeen("flip:"+key); return;
+  }
+  if(fxHasSeen("flip:"+key)) return;
+  /* 見た記録は表示開始時（fxNext）に付くので、キュー待ち中の再読み込みでも消えない */
+  countdownFx("countdown:"+key);
   fxEnqueue(`<div class="fxtitle">あなたの役職は…</div>
     <div class="flipwrap"><div class="flipcard">
       <div class="flipface back">🌕</div>
       <div class="flipface front">${roleCardImg(me.role,"")}</div>
     </div></div>
-    <div class="fxsub">${esc(me.faction_name||"")}・${esc(me.role_name||"")}</div>`, "flip", 3400);
+    <div class="fxsub">${esc(me.faction_name||"")}・${esc(me.role_name||"")}</div>`,
+    "flip", 3400, false, "flip:"+key);
 }
-function morningFx(r){
-  const dead = r.morning_report || [];
+function morningFx(r, key, report, day){
+  const dead = report || r.morning_report || [];
+  const dnum = day || r.day;
   if(!dead.length){
-    fxEnqueue(`<div style="font-size:64px">🌅</div><div class="fxtitle">${r.day}日目の朝</div>
-      <div class="fxsub">昨夜の犠牲者はいませんでした</div>`, "morning", 2600);
+    fxEnqueue(`<div style="font-size:64px">🌅</div><div class="fxtitle">${dnum}日目の朝</div>
+      <div class="fxsub">昨夜の犠牲者はいませんでした</div>`, "morning", 2600, false, key);
     return;
   }
   const hasClaw = dead.some(d=>d.claw);
-  if(hasClaw) setTimeout(()=>buzz([90,50,90]), 350);
   const items = dead.map(d=>{
     const pl = S.players.find(p=>p.id===d.id) || d;
     return `<div class="one">
@@ -2536,10 +2826,11 @@ function morningFx(r){
       ${d.role_code?`<span class="${d.claw?"":"gray"}">${roleCardImg(d.role_code,"roleimg")}</span>`:""}
     </div>`;
   }).join("");
-  fxEnqueue(`<div class="fxtitle">${r.day}日目の朝</div>
+  if(fxEnqueue(`<div class="fxtitle">${dnum}日目の朝</div>
     <div class="fxdeath">${items}</div>
     <div class="fxsub">${dead.map(d=>esc(d.name)).join("、")} が死亡していました</div>`,
-    hasClaw ? "claw" : "morning", 4200);
+    hasClaw ? "claw" : "morning", 4200, false, key) && hasClaw)
+    setTimeout(()=>buzz([90,50,90]), 350);
 }
 
 function sparkleHtml(){
@@ -2641,7 +2932,7 @@ function nightActionFx(kind, target){
   }
   fxEnqueue(html, sound, ms);
 }
-function resultFx(r){
+function resultFx(r, key){
   const name = r.target_name || "";
   let html = "", sound = "crystal";
   if(r.kind==="seer"){
@@ -2672,9 +2963,9 @@ function resultFx(r){
   }else{
     return;
   }
-  fxEnqueue(html, sound, 3400);
+  fxEnqueue(html, sound, 3400, false, key);
 }
-function sleepFx(){
+function sleepFx(key){
   const me = S.me;
   let sub = "あなたには夜の行動がありません。朝を待ちましょう";
   let stage = `<span class="sleepfx">🌕</span><span class="zzz">Z z z</span>`;
@@ -2691,7 +2982,7 @@ function sleepFx(){
   }
   fxEnqueue(`<div class="actstage">${stage}</div>
     <div class="actcap">村は眠っている…</div>
-    <div class="actsub">${sub}</div>`, "night", 3000);
+    <div class="actsub">${sub}</div>`, "night", 3000, false, key);
 }
 function personHtml(p, i, votes, isExec){
   let face;
@@ -2729,8 +3020,8 @@ function personHtml(p, i, votes, isExec){
       ${isExec?`<span class="trap l"></span><span class="trap r"></span>`:""}</div>
   </div>`;
 }
-function executionFx(e){
-  if(!e) return;
+function executionFx(e, key){
+  if(!e) return false;
   const tally = e.tally||[];
   const votes = {};
   tally.forEach(t=>{ votes[t.id] = t.count; });
@@ -2760,26 +3051,25 @@ function executionFx(e){
   }else{
     reveal = `<div class="fxsub" style="font-size:18px">処刑者はいませんでした</div>`;
   }
-  fxEnqueue(`<div class="fxtitle">投票結果</div>
+  return fxEnqueue(`<div class="fxtitle">投票結果</div>
     <div class="votestage ${e.executed_name?"has-exec":""}" style="--n:${Math.max(1,stage.length)}">
       ${people}${card}</div>
     ${e.abstain?`<div class="fxsub">棄権 ${e.abstain}票</div>`:""}${reveal}`,
-    sound, ms);
+    sound, ms, false, key);
 }
-function finishedFx(){
+function finishedFx(key){
   const me=S.me, r=S.room;
   if(me.is_spectator){
     fxEnqueue(`<div style="font-size:70px">👁</div>
       <div class="fxtitle">結果発表</div>
       <div class="fxsub">${esc(r.winner?r.winner.text:"")}</div>`,
-      "morning", 3200);
+      "morning", 3200, false, key);
     return;
   }
-  if(me.win) confettiOnce();
-  fxEnqueue(`<div style="font-size:70px">${me.win?"🎉":"🌑"}</div>
+  if(fxEnqueue(`<div style="font-size:70px">${me.win?"🎉":"🌑"}</div>
     <div class="fxtitle">${me.win?"あなたの勝利！":"敗北…"}</div>
     <div class="fxsub">${esc(r.winner?r.winner.text:"")}</div>`,
-    me.win ? "win" : "lose", 3600);
+    me.win ? "win" : "lose", 3600, false, key) && me.win) confettiOnce();
 }
 
 async function rpc(fn, args){
@@ -2850,6 +3140,9 @@ async function refresh(){
     const key = stateKeyOf(ns);
     S = ns;
     syncDayCountdown(); tickDayCountdown();
+    /* 演出判定は再描画スキップ・操作中（uiBusy）とは独立に毎回走らせる。
+       フェーズが一気に進んだ場面を取りこぼさないため。重複はキーで防ぐ */
+    detectEffects();
     if(key && key===lastStateKey){
       // 再描画はしないが、時間で戻る表示だけ軽く更新する
       if(Date.now() >= presetCooldownUntil)
@@ -3208,7 +3501,7 @@ function titleHtml(){
     ${homeMenu}
     ${stampCardHtml()}
     <div class="play-area">
-      <button class="play-btn" onclick="goHomeView('choose')">🎮 ゲームをプレイ</button>
+      <button class="play-btn claw-btn" onclick="goHomeView('choose')">🎮 ゲームをプレイ</button>
       <div class="play-sub">部屋を作る ／ 部屋に入る</div>
     </div>`;
   }
@@ -3332,7 +3625,7 @@ function lobbyHtml(){
     ${me.is_spectator
       ? `<button class="ready-btn ghost" style="flex:1" onclick="if(confirm('観戦をやめて退出しますか？'))call('dec_leave_room',{p_token:token})">👁 観戦をやめる</button>`
       : `<button class="ready-btn ${me.ready?"ghost":""}" onclick="call('dec_set_ready',{p_token:token,p_ready:${!me.ready}})">${me.ready?"準備を取り消す":"準備完了"}</button>
-    ${me.is_host?`<button class="gold start-btn" ${totalOk?"":"disabled"} onclick="ensureAudio();call('dec_start',{p_token:token})">▶ ゲーム開始</button>`:""}`}
+    ${me.is_host?`<button class="gold start-btn claw-btn" ${totalOk?"":"disabled"} onclick="ensureAudio();call('dec_start',{p_token:token})">▶ ゲーム開始</button>`:""}`}
   </div></div>`;
 }
 function updateCpuPreview(){
@@ -3449,7 +3742,7 @@ function nightHtml(){
     <p class="small">対象を選んでください</p>
     <div class="row">${btns||'<span class="muted">対象にできる人がいません</span>'}</div>
     <div class="row" style="margin-top:8px">
-      <button class="gold" ${selTarget?"":"disabled"}
+      <button class="gold claw-btn" ${selTarget?"":"disabled"}
         onclick="confirmNight('${kind}')">行動確定</button>
       <button class="ghost" onclick="confirmNight('none')">使わない</button>
     </div>
@@ -3485,7 +3778,7 @@ function voteHtml(){
     <div class="row">${btns}
       <button class="target vote-target ${selVote==="abstain"?"sel":""}" onclick="selVote='abstain';render()">棄権</button>
     </div>
-    <button class="danger" ${selVote?"":"disabled"} onclick="confirmVote()">投票する</button>
+    <button class="danger claw-btn" ${selVote?"":"disabled"} onclick="confirmVote()">投票する</button>
   </div>`;
 }
 async function confirmVote(){
