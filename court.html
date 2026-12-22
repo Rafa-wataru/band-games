@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>法廷論破裁判</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --gold:#d4af37;--gold2:#f3d67b;--ink:#f5ecd7;--muted:#c9b98f;
+    --red:#a31621;--red2:#e63946;--blue:#1d4e89;--blue2:#4dabf7;
+    --panel:rgba(24,18,38,.88);--panel2:rgba(38,28,54,.92);
+  }
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+    color:var(--ink);min-height:100vh;
+    background:
+      radial-gradient(ellipse 90% 42% at 50% -6%,rgba(255,214,120,.34),transparent 60%),
+      radial-gradient(ellipse 60% 34% at 12% 0%,rgba(163,22,33,.30),transparent 65%),
+      radial-gradient(ellipse 60% 34% at 88% 0%,rgba(29,78,137,.34),transparent 65%),
+      linear-gradient(180deg,#14102a 0%,#1d1433 34%,#2a1a1e 72%,#170f14 100%);
+    background-attachment:fixed;
+  }
+  body::before,body::after{
+    content:"";position:fixed;top:0;bottom:0;width:26px;z-index:0;pointer-events:none;
+    background:repeating-linear-gradient(90deg,#3a2c14 0 4px,#8a6d2f 4px 8px,#c9a44a 8px 12px,#6e5620 12px 16px,#2c2110 16px 26px);
+    opacity:.55;
+  }
+  body::before{left:0}body::after{right:0}
+  .curtain{height:26px;position:relative;z-index:1;
+    background:
+      radial-gradient(circle at 25px -6px,transparent 24px,#5c0e16 25px),
+      linear-gradient(180deg,#7d1420,#4a0a12);
+    background-size:50px 26px,100% 100%;
+    border-bottom:3px solid var(--gold);
+    box-shadow:0 6px 18px rgba(0,0,0,.55);
+  }
+  #app{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:10px 34px 48px}
+  @media(max-width:560px){#app{padding:8px 30px 44px}body::before,body::after{width:18px}}
+  header{text-align:center;padding:8px 0 2px}
+  .scales{font-size:44px;line-height:1;filter:drop-shadow(0 0 14px rgba(212,175,55,.75));animation:sway 5s ease-in-out infinite;display:inline-block}
+  @keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+  h1{margin:2px 0 0;font-size:34px;letter-spacing:.06em;
+    background:linear-gradient(180deg,#fff3c4,#f3d67b 45%,#b8860b 80%,#f3d67b);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 2px 3px rgba(0,0,0,.7));}
+  .subtitle{color:var(--muted);font-size:13px;letter-spacing:.28em;margin-top:2px}
+  .topbar{display:flex;gap:8px;justify-content:center;margin:12px 0 4px;flex-wrap:wrap}
+  button{font-family:inherit;cursor:pointer}
+  .btn{
+    background:linear-gradient(180deg,#3a2a55,#241839);color:var(--ink);
+    border:1px solid var(--gold);border-radius:10px;padding:10px 16px;font-size:15px;
+    box-shadow:0 3px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);
+    transition:transform .08s,filter .15s;
+  }
+  .btn:active{transform:scale(.96)}
+  .btn:disabled{opacity:.42;cursor:not-allowed}
+  .btn.gold{background:linear-gradient(180deg,#f3d67b,#c9971f);color:#2c1e04;font-weight:bold;border-color:#ffe9a8}
+  .btn.red{background:linear-gradient(180deg,#c81e2b,#7d0f1a);border-color:#ff8b96;font-weight:bold}
+  .btn.blue{background:linear-gradient(180deg,#2563a8,#173f6b);border-color:#8fc7ff;font-weight:bold}
+  .btn.big{font-size:18px;padding:14px 22px;width:100%}
+  .btn.small{padding:6px 10px;font-size:13px;border-radius:8px}
+  .panel{
+    background:var(--panel);border:1px solid rgba(212,175,55,.55);border-radius:16px;
+    padding:16px;margin:14px 0;position:relative;
+    box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 0 0 3px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,233,168,.18);
+  }
+  .panel::before{content:"";position:absolute;inset:5px;border:1px solid rgba(212,175,55,.28);border-radius:12px;pointer-events:none}
+  .panel h2{margin:2px 0 10px;font-size:19px;color:var(--gold2);letter-spacing:.08em;text-align:center}
+  .panel h3{margin:14px 0 6px;font-size:15px;color:var(--gold2)}
+  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+  input[type=text],select,textarea{
+    width:100%;padding:12px;border-radius:10px;border:1px solid rgba(212,175,55,.6);
+    background:rgba(10,8,20,.75);color:var(--ink);font-size:16px;font-family:inherit;
+  }
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  .row>*{flex:1}
+  .code{font-size:40px;letter-spacing:.32em;text-align:center;font-weight:bold;color:var(--gold2);
+    text-shadow:0 0 18px rgba(212,175,55,.6);font-family:ui-monospace,Menlo,monospace;padding-left:.32em}
+  .muted{color:var(--muted);font-size:13px}
+  .center{text-align:center}
+  .badge{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11px;border:1px solid var(--gold);color:var(--gold2);vertical-align:middle}
+  .badge.test{background:#5c4a08;color:#ffe9a8;border-color:#ffe9a8}
+  .badge.host{background:rgba(212,175,55,.18)}
+  .player{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05);margin:6px 0}
+  .player .nm{flex:1;font-size:16px}
+  .player select{width:auto;padding:6px;font-size:14px}
+  .teams{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:520px){.teams{grid-template-columns:1fr}}
+  .team{border-radius:14px;padding:12px;border:1.5px solid}
+  .team.a{background:linear-gradient(180deg,rgba(163,22,33,.34),rgba(60,8,14,.5));border-color:var(--red2)}
+  .team.b{background:linear-gradient(180deg,rgba(29,78,137,.36),rgba(10,28,54,.5));border-color:var(--blue2)}
+  .team.judge{background:linear-gradient(180deg,rgba(212,175,55,.26),rgba(70,52,8,.45));border-color:var(--gold);grid-column:1/-1}
+  .team h3{margin:0 0 8px;text-align:center;font-size:17px;letter-spacing:.1em}
+  .team.a h3{color:#ffb3ba}.team.b h3{color:#b7dcff}.team.judge h3{color:var(--gold2)}
+  .topic{font-size:21px;line-height:1.55;text-align:center;font-weight:bold;padding:6px 4px}
+  .phase-name{font-size:26px;text-align:center;font-weight:bold;letter-spacing:.14em;color:var(--gold2);
+    text-shadow:0 0 16px rgba(212,175,55,.55)}
+  .timer{font-size:44px;text-align:center;font-weight:bold;font-family:ui-monospace,Menlo,monospace;color:#fff;
+    text-shadow:0 0 18px rgba(255,214,120,.7)}
+  .timer.over{color:var(--red2);animation:blink 1s steps(2) infinite}
+  @keyframes blink{50%{opacity:.35}}
+  .meter-wrap{margin:10px 0 2px}
+  .meter-labels{display:flex;justify-content:space-between;font-size:13px;font-weight:bold}
+  .meter-labels .la{color:#ffb3ba}.meter-labels .lb{color:#b7dcff}
+  .meter{position:relative;height:26px;border-radius:99px;overflow:hidden;border:1.5px solid var(--gold);
+    background:linear-gradient(90deg,#7d0f1a 0%,#3a2a3a 50%,#173f6b 100%);box-shadow:inset 0 2px 8px rgba(0,0,0,.7)}
+  .meter-fill{position:absolute;top:0;bottom:0;left:50%;width:0;transition:all .9s cubic-bezier(.2,1.4,.4,1)}
+  .meter-fill.pos{background:linear-gradient(90deg,rgba(230,57,70,.25),#e63946);box-shadow:0 0 18px rgba(230,57,70,.8)}
+  .meter-fill.neg{background:linear-gradient(270deg,rgba(77,171,247,.25),#4dabf7);box-shadow:0 0 18px rgba(77,171,247,.8)}
+  .meter-needle{position:absolute;top:-2px;bottom:-2px;width:4px;background:var(--gold2);left:50%;
+    transform:translateX(-50%);transition:left .9s cubic-bezier(.2,1.4,.4,1);box-shadow:0 0 10px var(--gold)}
+  .meter-center{position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(255,255,255,.65)}
+  .meter-value{text-align:center;font-size:14px;color:var(--muted);margin-top:4px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;margin-top:8px}
+  .card{
+    border-radius:14px;padding:10px 9px 12px;min-height:168px;position:relative;text-align:left;color:#fff;
+    border:2px solid;box-shadow:0 8px 20px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35);
+    display:flex;flex-direction:column;gap:4px;width:100%;font-family:inherit;
+    transition:transform .15s,box-shadow .15s;
+  }
+  .card:not(:disabled):hover{transform:translateY(-5px) rotate(-.6deg);box-shadow:0 16px 28px rgba(0,0,0,.6),0 0 18px rgba(255,233,168,.35)}
+  .card:disabled{cursor:default}
+  .card .cat{font-size:11px;letter-spacing:.22em;opacity:.92}
+  .card .icon{font-size:38px;line-height:1.1;text-align:center;filter:drop-shadow(0 3px 5px rgba(0,0,0,.5))}
+  .card .cname{font-size:17px;font-weight:bold;text-align:center;letter-spacing:.04em}
+  .card .desc{font-size:11.5px;line-height:1.45;opacity:.95}
+  .card.used{filter:grayscale(.85) brightness(.62)}
+  .card.used::after{content:"使用済";position:absolute;inset:auto 6px 8px auto;transform:rotate(-14deg);
+    border:2px solid #ff8b96;color:#ffb3ba;border-radius:6px;padding:1px 7px;font-size:13px;font-weight:bold;background:rgba(0,0,0,.4)}
+  .card.evidence{background:linear-gradient(165deg,#8a5a12,#5c3a08 60%,#3d2705);border-color:#f3d67b}
+  .card.testimony{background:linear-gradient(165deg,#0f6e63,#084a43 60%,#05322e);border-color:#63e6cf}
+  .card.rebuttal{background:linear-gradient(165deg,#a31621,#6d0d16 60%,#470811);border-color:#ff8b96}
+  .card.technique{background:linear-gradient(165deg,#5b2a9d,#3c1a6b 60%,#27104a);border-color:#c4a1ff}
+  .card.trump{background:linear-gradient(165deg,#d4af37,#9a7414 45%,#6e5210 75%,#c9971f);border-color:#fff0b3;color:#2c1e04;
+    box-shadow:0 8px 24px rgba(212,175,55,.45),inset 0 1px 0 #fff}
+  .shout-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .shout-btn{padding:14px 4px;font-size:16px;font-weight:bold;border-radius:12px;color:#fff;border:2px solid;
+    box-shadow:0 6px 16px rgba(0,0,0,.5);transition:transform .08s}
+  .shout-btn:active{transform:scale(.94)}
+  .shout-btn:disabled{opacity:.4}
+  .shout-btn.s-red{background:linear-gradient(180deg,#e63946,#8f1220);border-color:#ffb3ba}
+  .shout-btn.s-gold{background:linear-gradient(180deg,#c9971f,#7a5a0c);border-color:#ffe9a8}
+  .shout-btn.s-blue{background:linear-gradient(180deg,#2563a8,#123a66);border-color:#8fc7ff}
+  .pending{border:2px dashed var(--gold);border-radius:14px;padding:14px;text-align:center;
+    background:rgba(212,175,55,.1);animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{50%{box-shadow:0 0 26px rgba(212,175,55,.5)}}
+  .judge-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+  .history{font-size:14px;line-height:1.9}
+  .history .delta{font-weight:bold}
+  .stamp{
+    display:inline-block;font-size:44px;font-weight:bold;letter-spacing:.18em;padding:8px 26px 8px 40px;
+    border:5px double currentColor;border-radius:12px;transform:rotate(-7deg);
+    animation:stampIn .55s cubic-bezier(.2,2.2,.4,1) both;background:rgba(255,248,225,.92);
+  }
+  .stamp.a{color:#a31621}.stamp.b{color:#1d4e89}
+  @keyframes stampIn{0%{transform:rotate(-7deg) scale(3.2);opacity:0}60%{opacity:1}100%{transform:rotate(-7deg) scale(1);opacity:1}}
+  #fx{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;flex-direction:column;
+    background:radial-gradient(ellipse at center,rgba(20,14,40,.55),rgba(5,3,12,.88));text-align:center;padding:20px}
+  #fx.show{display:flex}
+  #fx .fx-main{font-size:min(17vw,96px);font-weight:bold;letter-spacing:.06em;line-height:1.15;
+    animation:fxZoom .45s cubic-bezier(.2,2,.4,1) both;text-shadow:0 6px 30px rgba(0,0,0,.8)}
+  #fx .fx-sub{font-size:min(5.5vw,24px);color:var(--ink);margin-top:12px;animation:fxFade .6s .15s both;line-height:1.6}
+  #fx .fx-card{width:190px;margin-top:16px;animation:fxFlip .7s cubic-bezier(.2,1.6,.4,1) both;pointer-events:none}
+  @keyframes fxZoom{0%{transform:scale(2.6) rotate(-4deg);opacity:0}100%{transform:scale(1) rotate(-2deg);opacity:1}}
+  @keyframes fxFade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes fxFlip{0%{transform:rotateY(90deg) scale(.6);opacity:0}100%{transform:rotateY(0) scale(1);opacity:1}}
+  .shake{animation:shake .5s ease-in-out}
+  @keyframes shake{0%,100%{transform:none}15%{transform:translate(-9px,3px) rotate(-.7deg)}35%{transform:translate(8px,-4px) rotate(.6deg)}55%{transform:translate(-6px,-2px)}75%{transform:translate(5px,3px)}}
+  .confetti{position:fixed;top:-16px;z-index:70;width:10px;height:16px;pointer-events:none;animation:fall linear both}
+  @keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
+  #modal{position:fixed;inset:0;z-index:80;display:none;background:rgba(5,3,12,.82);padding:18px;overflow:auto}
+  #modal.show{display:block}
+  .modal-box{max-width:640px;margin:24px auto;background:var(--panel2);border:1.5px solid var(--gold);
+    border-radius:16px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.7);line-height:1.75;font-size:15px}
+  .modal-box h2{color:var(--gold2);text-align:center;margin-top:0}
+  .modal-box h3{color:var(--gold2);margin:16px 0 4px}
+  #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);z-index:90;
+    background:#3d0a10;border:1.5px solid #ff8b96;color:#ffe3e6;padding:12px 20px;border-radius:12px;
+    font-size:15px;transition:transform .3s;max-width:88vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+  #toast.show{transform:translateX(-50%)}
+  .warn{background:rgba(163,22,33,.22);border:1px solid #ff8b96;border-radius:12px;padding:12px;font-size:14px;line-height:1.6}
+  .seg{display:flex;gap:6px;flex-wrap:wrap}
+  .seg button{flex:1;padding:10px 6px;border-radius:10px;border:1.5px solid rgba(212,175,55,.6);
+    background:rgba(10,8,20,.6);color:var(--muted);font-size:14px;font-family:inherit}
+  .seg button.on{background:linear-gradient(180deg,#f3d67b,#c9971f);color:#2c1e04;font-weight:bold;border-color:#ffe9a8}
+  .seg button.on.red{background:linear-gradient(180deg,#e63946,#8f1220);color:#fff;border-color:#ffb3ba}
+  .seg button.on.blue{background:linear-gradient(180deg,#4dabf7,#1d4e89);color:#fff;border-color:#b7dcff}
+</style>
+</head>
+<body>
+<div class="curtain"></div>
+<div id="app">
+  <header>
+    <div class="scales">⚖️</div>
+    <h1>法廷論破裁判</h1>
+    <div class="subtitle">― 擬 似 裁 判 カ ー ド ゲ ー ム ―</div>
+    <div class="topbar">
+      <button class="btn small" onclick="openRules()">📖 ルール</button>
+      <button class="btn small" id="soundBtn" onclick="toggleSound()">🔊 音ON</button>
+      <button class="btn small" id="leaveBtn" onclick="leaveRoom()" style="display:none">部屋を出る</button>
+    </div>
+  </header>
+  <main id="main"></main>
+</div>
+<div id="fx" onclick="skipFx()"></div>
+<div id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-box" id="modalBox"></div></div>
+<div id="toast"></div>
+<script>
+'use strict';
+const SUPABASE_URL='https://cdiassdaljxouetndvmg.supabase.co';
+const SUPABASE_KEY='sb_publishable_M3KuqsO4zzp-VGXaMUAxsg_rM24JNZx';
+
+const CATS={
+  evidence:{label:'証拠',phrase:'証拠を提示します！'},
+  testimony:{label:'証言',phrase:'証拠を提示します！'},
+  rebuttal:{label:'反論',phrase:'異議あり！'},
+  technique:{label:'技',phrase:'ここで一言！'},
+  trump:{label:'切り札',phrase:'切り札を切ります！'}
+};
+const CARDS={
+  physical:{cat:'evidence',name:'物的証拠',icon:'🔍',desc:'物を1つ提示して、それが何を証明するか説明せよ'},
+  records:{cat:'evidence',name:'記録・データ',icon:'📊',desc:'数字や記録を出して、主張の裏付けにせよ'},
+  photo:{cat:'evidence',name:'写真・映像',icon:'📸',desc:'写っている場面を描写して見せよ'},
+  appraisal:{cat:'evidence',name:'鑑定結果',icon:'🧪',desc:'専門家が調べた結果として語れ'},
+  eyewitness:{cat:'testimony',name:'目撃証言',icon:'👀',desc:'見た人の言葉として、その場面を語れ'},
+  expert:{cat:'testimony',name:'専門家証言',icon:'🎓',desc:'詳しい人の意見として語れ'},
+  stakeholder:{cat:'testimony',name:'関係者の声',icon:'💬',desc:'当事者の気持ちを代弁せよ'},
+  experience:{cat:'testimony',name:'体験談',icon:'🌱',desc:'自分の経験として語れ'},
+  contradiction:{cat:'rebuttal',name:'矛盾指摘',icon:'⚡',desc:'相手の発言同士の矛盾を突け'},
+  insufficient:{cat:'rebuttal',name:'証拠不十分',icon:'🕳️',desc:'相手の裏付けの薄さを指摘せよ'},
+  credibility:{cat:'rebuttal',name:'信用性への疑問',icon:'🤨',desc:'証拠や証言の出どころを疑え'},
+  offtopic:{cat:'rebuttal',name:'論点ずらし',icon:'🧭',desc:'話が逸れていると指摘して止めよ'},
+  counterquestion:{cat:'rebuttal',name:'逆質問',icon:'❓',desc:'相手に質問せよ。詰まらせたら勝ち、答えられたら反動'},
+  analogy:{cat:'technique',name:'たとえ話',icon:'🪞',desc:'たとえを使って分かりやすく説明せよ'},
+  emotion:{cat:'technique',name:'感情に訴える',icon:'🔥',desc:'熱く語って裁判官の心を動かせ。最終弁論で強い'},
+  witness:{cat:'technique',name:'証人召喚',icon:'🙋',desc:'チームメイトに話を振れ。次に味方が出すカードが強くなる'},
+  summary:{cat:'technique',name:'まとめの一言',icon:'🎯',desc:'主張を締めくくれ。最終弁論で強い'},
+  decisive:{cat:'trump',name:'決定的証拠',icon:'💎',desc:'最強の証拠として提示せよ'},
+  reversal:{cat:'trump',name:'逆転の一言',icon:'🌀',desc:'不利な流れをひっくり返す一言を言え'},
+  newfact:{cat:'trump',name:'新事実発覚',icon:'💥',desc:'誰も知らなかった新情報を発表せよ。判定は厳しめ'}
+};
+const SHOUTS={
+  objection:{text:'異議あり！',cls:'s-red',color:'#ff5b6a',sound:'objection'},
+  wait:{text:'待った！',cls:'s-gold',color:'#f3d67b',sound:'wait'},
+  evidence:{text:'証拠を提示します！',cls:'s-blue',color:'#7cc4ff',sound:'evidence'},
+  silence:{text:'静粛に！',cls:'s-gold',color:'#f3d67b',sound:'gavel'},
+  allow:{text:'発言を許可します',cls:'s-blue',color:'#7cc4ff',sound:'chime'},
+  verdict_call:{text:'判決を言い渡します',cls:'s-red',color:'#ff5b6a',sound:'gavel'}
+};
+const PHASE_ORDER=['strategy','claim_a','claim_b','rebuttal_a','rebuttal_b','free','final_a','final_b','verdict'];
+let token=localStorage.getItem('court_token')||'';
+let state=null, soundOn=localStorage.getItem('court_sound')!=='off';
+let lastSig='', shoutCooldownUntil=0, timerBeepKey='', verdictSideSel='';
+let fxQueue=[], fxPlaying=false, fxOpenedAt=0, fxTimer=null, firstLoad=true;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+async function rpc(fn,args){
+  const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/'+fn,{method:'POST',
+    headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},
+    body:JSON.stringify(args||{})});
+  const data=await r.json().catch(()=>null);
+  if(!r.ok){
+    const msg=(data&&(data.message||data.hint))||('通信エラー ('+r.status+')');
+    throw new Error(msg);
+  }
+  return data;
+}
+let toastTimer=null;
+function toast(msg){
+  const t=$('toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3400);
+}
+async function act(fn,args){
+  try{ const s=await rpc(fn,args); if(s&&s.room){applyState(s);} return s; }
+  catch(e){ toast(e.message); throw e; }
+}
+
+/* ---------- 音 ---------- */
+let audioCtx=null;
+function ensureAudio(){
+  if(!audioCtx){ try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} }
+  if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();
+}
+document.addEventListener('pointerdown',ensureAudio);
+function tone(freq,dur,type,vol,when,slideTo){
+  if(!soundOn||!audioCtx)return;
+  const t=audioCtx.currentTime+(when||0);
+  const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type=type||'sine';o.frequency.setValueAtTime(freq,t);
+  if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
+  g.gain.setValueAtTime(vol||.16,t);
+  g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+dur+.02);
+}
+function noise(dur,vol,when,freq){
+  if(!soundOn||!audioCtx)return;
+  const t=audioCtx.currentTime+(when||0);
+  const len=Math.max(1,audioCtx.sampleRate*dur);
+  const buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
+  const d=buf.getChannelData(0);
+  for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+  const src=audioCtx.createBufferSource();src.buffer=buf;
+  const f=audioCtx.createBiquadFilter();f.type='lowpass';f.frequency.value=freq||900;
+  const g=audioCtx.createGain();g.gain.value=vol||.3;
+  src.connect(f).connect(g).connect(audioCtx.destination);src.start(t);
+}
+function playSound(kind){
+  if(!soundOn)return; ensureAudio(); if(!audioCtx)return;
+  if(kind==='objection'){tone(196,.32,'sawtooth',.2,0,130);tone(392,.3,'square',.1,.02,262);noise(.18,.16,0,2400);}
+  else if(kind==='wait'){tone(330,.22,'square',.15,0,220);tone(440,.26,'square',.13,.14,294);}
+  else if(kind==='evidence'){tone(523,.16,'triangle',.18);tone(659,.16,'triangle',.18,.12);tone(784,.3,'triangle',.2,.24);}
+  else if(kind==='gavel'){noise(.09,.5,0,700);noise(.09,.5,.22,700);noise(.12,.55,.46,600);tone(98,.3,'sine',.3,.46,65);}
+  else if(kind==='chime'){tone(880,.35,'sine',.14);tone(1318,.4,'sine',.1,.1);}
+  else if(kind==='card'){noise(.28,.14,0,3200);tone(660,.2,'triangle',.1,.05,990);}
+  else if(kind==='trump'){[392,523,659,784,1046].forEach((f,i)=>tone(f,.34,'triangle',.17,i*.11));noise(.5,.1,.1,4000);}
+  else if(kind==='success'){tone(659,.18,'triangle',.16);tone(880,.3,'triangle',.16,.13);}
+  else if(kind==='great'){[523,659,784,1046].forEach((f,i)=>tone(f,.32,'triangle',.17,i*.1));}
+  else if(kind==='fail'){tone(220,.4,'sawtooth',.13,0,147);}
+  else if(kind==='phase'){noise(.09,.4,0,700);noise(.09,.4,.2,700);tone(262,.4,'triangle',.15,.2);tone(392,.45,'triangle',.15,.34);}
+  else if(kind==='verdict'){noise(.1,.55,0,650);noise(.1,.55,.26,650);noise(.16,.6,.55,550);
+    [262,330,392,523].forEach((f,i)=>tone(f,.7,'triangle',.16,.6+i*.14));}
+  else if(kind==='beep'){tone(1046,.16,'square',.12);tone(1046,.22,'square',.12,.22);}
+}
+function speak(text){
+  if(!soundOn||!('speechSynthesis' in window))return;
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='ja-JP';u.rate=1.05;u.pitch=.9;u.volume=.95;
+    const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('ja'));
+    if(v)u.voice=v;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function toggleSound(){
+  soundOn=!soundOn;localStorage.setItem('court_sound',soundOn?'on':'off');
+  $('soundBtn').textContent=soundOn?'🔊 音ON':'🔇 音OFF';
+  if(soundOn){ensureAudio();playSound('chime');}
+  else if('speechSynthesis' in window)speechSynthesis.cancel();
+}
+
+/* ---------- 演出（状態＋見た記録方式） ---------- */
+function seenSet(){
+  try{return new Set(JSON.parse(localStorage.getItem('court_fx_seen')||'[]'));}catch(e){return new Set();}
+}
+function markSeen(key){
+  const s=seenSet();s.add(key);
+  localStorage.setItem('court_fx_seen',JSON.stringify([...s].slice(-300)));
+}
+function queueFx(fx){fxQueue.push(fx);if(!fxPlaying)nextFx();}
+function nextFx(){
+  const fx=fxQueue.shift();
+  if(!fx){fxPlaying=false;$('fx').classList.remove('show');return;}
+  fxPlaying=true;fxOpenedAt=Date.now();
+  const el=$('fx');
+  el.innerHTML='<div class="fx-main" style="color:'+(fx.color||'#f3d67b')+'">'+esc(fx.main)+'</div>'
+    +(fx.sub?'<div class="fx-sub">'+fx.sub+'</div>':'')
+    +(fx.cardHtml?'<div class="fx-card">'+fx.cardHtml+'</div>':'');
+  el.classList.add('show');
+  document.body.classList.remove('shake');void document.body.offsetWidth;
+  if(fx.shake)document.body.classList.add('shake');
+  if(fx.sound)playSound(fx.sound);
+  if(fx.voice)speak(fx.voice);
+  if(fx.confetti)confetti();
+  clearTimeout(fxTimer);
+  fxTimer=setTimeout(nextFx,fx.dur||2400);
+}
+function skipFx(){
+  if(Date.now()-fxOpenedAt<450)return;
+  clearTimeout(fxTimer);nextFx();
+}
+function confetti(){
+  const colors=['#f3d67b','#e63946','#4dabf7','#63e6cf','#c4a1ff','#ffffff'];
+  for(let i=0;i<70;i++){
+    const d=document.createElement('div');d.className='confetti';
+    d.style.left=Math.random()*100+'vw';
+    d.style.background=colors[i%colors.length];
+    d.style.animationDuration=(2.2+Math.random()*1.8)+'s';
+    d.style.animationDelay=(Math.random()*.7)+'s';
+    d.style.borderRadius=Math.random()<.5?'50%':'2px';
+    document.body.appendChild(d);
+    setTimeout(()=>d.remove(),5200);
+  }
+}
+function sideLabel(side,topicType){
+  if(side==='judge')return '裁判官';
+  if(topicType==='incident')return side==='a'?'有罪チーム':'無罪チーム';
+  if(topicType==='agenda')return side==='a'?'賛成チーム':'反対チーム';
+  return side==='a'?'Aチーム':'Bチーム';
+}
+function phaseLabel(phase,topicType){
+  const A=sideLabel('a',topicType),B=sideLabel('b',topicType);
+  return {lobby:'ロビー',strategy:'⚖️ 開廷・作戦タイム',claim_a:'主張 ― '+A,claim_b:'主張 ― '+B,
+    rebuttal_a:'反論 ― '+A,rebuttal_b:'反論 ― '+B,free:'自由討論',
+    final_a:'最終弁論 ― '+A,final_b:'最終弁論 ― '+B,verdict:'判決',finished:'閉廷'}[phase]||phase;
+}
+function cardHtml(card,extra){
+  const c=CARDS[card.card_key]||{name:card.card_key,icon:'🃏',desc:'',cat:card.category};
+  return '<div class="card '+c.cat+(card.used?' used':'')+'" '+(extra||'')+'>'
+    +'<div class="cat">'+CATS[c.cat].label+'カード</div>'
+    +'<div class="icon">'+c.icon+'</div>'
+    +'<div class="cname">'+esc(c.name)+'</div>'
+    +'<div class="desc">'+esc(c.desc)+'</div></div>';
+}
+function processFx(s){
+  const room=s.room, seen=seenSet();
+  const roomPrefix=room.id+':';
+  const hasRecord=[...seen].some(k=>k.startsWith(roomPrefix));
+  const evKeys=s.events.map(e=>roomPrefix+'ev:'+e.id);
+  const phaseKey=roomPrefix+'phase:'+room.round_no+':'+room.phase;
+  if(firstLoad&&!hasRecord){
+    // 初めて入った部屋では過去の演出を再生しない
+    evKeys.forEach(markSeen);markSeen(phaseKey);return;
+  }
+  if(room.status==='playing'&&!seen.has(phaseKey)){
+    markSeen(phaseKey);
+    const isVerdict=room.phase==='verdict';
+    queueFx({main:isVerdict?'判決':phaseLabel(room.phase,room.topic_type).replace('⚖️ ',''),
+      sub:room.phase==='strategy'?('お題：'+esc(room.topic_title)):'',
+      color:isVerdict?'#ff5b6a':'#f3d67b',sound:'phase',dur:2200,shake:isVerdict});
+  }
+  for(const e of s.events){
+    const key=roomPrefix+'ev:'+e.id;
+    if(seen.has(key))continue;
+    markSeen(key);
+    if(e.kind==='shout'){
+      const sh=SHOUTS[e.payload.shout];if(!sh)continue;
+      queueFx({main:sh.text,sub:esc(e.actor_name)+'（'+esc(sideLabel(e.side,room.topic_type))+'）',
+        color:sh.color,sound:sh.sound,voice:sh.text,shake:e.payload.shout==='objection',dur:2100});
+    }else if(e.kind==='card'){
+      const c=CARDS[e.payload.card_key];if(!c)continue;
+      const phrase=CATS[c.cat].phrase;
+      queueFx({main:phrase,
+        sub:esc(e.actor_name)+'（'+esc(sideLabel(e.side,room.topic_type))+'）<br>「'+esc(c.desc)+'」',
+        color:e.side==='a'?'#ff5b6a':'#7cc4ff',
+        sound:c.cat==='trump'?'trump':(c.cat==='rebuttal'?'objection':'card'),
+        voice:phrase,shake:c.cat==='rebuttal'||c.cat==='trump',dur:2800,
+        cardHtml:cardHtml({card_key:e.payload.card_key,category:c.cat})});
+    }else if(e.kind==='judge'){
+      const r=e.payload.result;
+      const label=r==='great'?'大成功！':r==='success'?'成功':'失敗…';
+      const d=e.payload.delta;
+      queueFx({main:label,
+        sub:esc(e.actor_name)+' のカード判定<br>心証メーター '+(d>0?'有罪/賛成側へ +'+d:d<0?'無罪/反対側へ '+Math.abs(d):'±0'),
+        color:r==='fail'?'#9a93ad':(r==='great'?'#ffe9a8':'#63e6cf'),
+        sound:r,dur:2000});
+    }else if(e.kind==='verdict'){
+      const side=e.payload.side;
+      const main=room.topic_type==='incident'?(side==='a'?'有罪':'無罪')
+        :(side==='a'?'賛成側の勝利':'反対側の勝利');
+      queueFx({main:main,sub:'判決理由：'+esc(e.payload.reason||'―'),
+        color:side==='a'?'#ff5b6a':'#7cc4ff',sound:'verdict',voice:'判決。'+main,
+        shake:true,confetti:true,dur:3600});
+    }
+  }
+}
+
+/* ---------- 画面描画 ---------- */
+function applyState(s){
+  state=s;
+  $('leaveBtn').style.display='inline-block';
+  processFx(s);
+  firstLoad=false;
+  render();
+}
+function sigOf(s){
+  const r=s.room;
+  return JSON.stringify([r.status,r.phase,r.round_no,r.assign_mode,r.topic_setting,r.custom_topic,
+    r.topic_title,r.meter,r.verdict_side,r.verdict_reason,
+    s.players.map(p=>[p.id,p.role,p.wish,p.cards_left]),
+    s.my_cards.map(c=>[c.id,c.used,c.judged]),
+    s.dummy_cards.map(c=>[c.id,c.used,c.judged]),
+    s.pending?s.pending.card_id:null,s.me.role,s.me.can_judge]);
+}
+function render(force){
+  if(!state){renderTitle();return;}
+  const sig=sigOf(state);
+  if(!force&&sig===lastSig)return;
+  lastSig=sig;
+  const r=state.room;
+  if(r.status==='lobby')renderLobby();
+  else if(r.status==='playing')renderGame();
+  else renderResult();
+}
+function renderTitle(){
+  $('leaveBtn').style.display='none';
+  const name=localStorage.getItem('court_name')||'';
+  $('main').innerHTML=
+    '<div class="panel"><h2>⚖️ 開廷の準備</h2>'
+    +'<p class="center muted">対面で議論する擬似裁判ゲーム。<br>議論は口頭で、カードとボタンはスマホで。</p>'
+    +'<label>あなたの名前</label><input type="text" id="nameInput" maxlength="20" value="'+esc(name)+'" placeholder="例：たていし">'
+    +'<div style="height:14px"></div>'
+    +'<button class="btn gold big" onclick="createRoom()">🏛️ 部屋を作る（ホスト）</button>'
+    +'<label>部屋コード（6文字）</label><input type="text" id="codeInput" maxlength="6" placeholder="例：ABC234" style="text-transform:uppercase;text-align:center;letter-spacing:.3em;font-size:22px">'
+    +'<div style="height:10px"></div>'
+    +'<button class="btn big" onclick="joinRoom()">🚪 部屋に参加する</button>'
+    +'<p class="muted center">各チーム1〜4人＋裁判官1人（合計3〜9人）<br>1人で試すときは、部屋を作ってテスト用ダミーを追加してください</p>'
+    +'</div>';
+}
+function playerBadges(p){
+  return (p.is_host?' <span class="badge host">ホスト</span>':'')
+    +(p.is_dummy?' <span class="badge test">テスト用</span>':'')
+    +(state&&p.id===state.me.id?' <span class="badge">あなた</span>':'');
+}
+function teamHtml(side){
+  const r=state.room;
+  const members=state.players.filter(p=>p.role===side);
+  const title=side==='judge'?'⚖️ 裁判官':(side==='a'?'🔴 ':'🔵 ')+sideLabel(side,r.topic_type);
+  return '<div class="team '+side+'"><h3>'+title+'（'+members.length+'人）</h3>'
+    +(members.length?members.map(p=>'<div class="player"><span class="nm">'+esc(p.name)+playerBadges(p)+'</span>'
+      +(r.status==='playing'&&side!=='judge'?'<span class="badge">手札'+p.cards_left+'枚</span>':'')
+      +'</div>').join('')
+      :'<p class="muted center">まだいません</p>')
+    +'</div>';
+}
+function renderLobby(){
+  const s=state,r=s.room,me=s.me;
+  const total=s.players.length;
+  const cnt=role=>s.players.filter(p=>p.role===role).length;
+  const ready=total>=3&&total<=9&&cnt('judge')===1&&cnt('a')>=1&&cnt('a')<=4&&cnt('b')>=1&&cnt('b')<=4
+    &&cnt('a')+cnt('b')+cnt('judge')===total;
+  let h='<div class="panel"><h2>🏛️ ロビー</h2>'
+    +'<p class="muted center" style="margin:0">部屋コードをみんなに伝えてください</p>'
+    +'<div class="code">'+esc(r.code)+'</div>'
+    +'<div class="center"><button class="btn small" onclick="copyCode()">📋 コードをコピー</button></div>'
+    +'<p class="center">参加者 <b>'+total+'人</b>（3〜9人）／ Aチーム '+cnt('a')+'人・Bチーム '+cnt('b')+'人・裁判官 '+cnt('judge')+'人</p>'
+    +'<div class="teams">'+teamHtml('a')+teamHtml('b')+teamHtml('judge')+'</div>';
+  const unassigned=s.players.filter(p=>p.role==='unassigned');
+  if(unassigned.length){
+    h+='<h3>役割未決定</h3>'+unassigned.map(p=>'<div class="player"><span class="nm">'+esc(p.name)+playerBadges(p)+'</span>'
+      +(me.is_host&&r.assign_mode==='free'
+        ?'<select onchange="assignRole(\''+p.id+'\',this.value)"><option value="unassigned">未決定</option><option value="a">Aチーム</option><option value="b">Bチーム</option><option value="judge">裁判官</option></select>'
+        :'')
+      +(me.is_host&&p.is_dummy?'<button class="btn small" onclick="removeDummy(\''+p.id+'\')">削除</button>':'')
+      +'</div>').join('');
+  }
+  if(me.is_host){
+    const assigned=s.players.filter(p=>p.role!=='unassigned');
+    if(r.assign_mode==='free'&&assigned.length){
+      h+='<h3>配役の調整（ホスト）</h3>'+assigned.map(p=>'<div class="player"><span class="nm">'+esc(p.name)+playerBadges(p)+'</span>'
+        +'<select onchange="assignRole(\''+p.id+'\',this.value)">'
+        +['unassigned','a','b','judge'].map(v=>'<option value="'+v+'"'+(p.role===v?' selected':'')+'>'
+          +({unassigned:'未決定',a:'Aチーム',b:'Bチーム',judge:'裁判官'})[v]+'</option>').join('')
+        +'</select>'
+        +(p.is_dummy?'<button class="btn small" onclick="removeDummy(\''+p.id+'\')">削除</button>':'')
+        +'</div>').join('');
+    }
+  }
+  h+='</div>';
+
+  if(r.assign_mode==='free'){
+    h+='<div class="panel"><h2>🙋 あなたの希望</h2><div class="seg">'
+      +'<button class="'+(me.wish==='a'?'on red':'')+'" onclick="setWish(\'a\')">🔴 Aチーム</button>'
+      +'<button class="'+(me.wish==='b'?'on blue':'')+'" onclick="setWish(\'b\')">🔵 Bチーム</button>'
+      +'<button class="'+(me.wish==='judge'?'on':'')+'" onclick="setWish(\'judge\')">⚖️ 裁判官</button>'
+      +'</div><p class="muted center">事件型ではA=有罪・B=無罪、議題型ではA=賛成・B=反対になります</p></div>';
+  }
+
+  if(me.is_host){
+    h+='<div class="panel"><h2>⚙️ 設定（ホスト）</h2>'
+      +'<label>配役モード</label><div class="seg">'
+      +'<button class="'+(r.assign_mode==='free'?'on':'')+'" onclick="setAssignMode(\'free\')">自由配役</button>'
+      +'<button class="'+(r.assign_mode==='random'?'on':'')+'" onclick="setAssignMode(\'random\')">ランダム配役</button></div>'
+      +(r.assign_mode==='random'?'<div style="height:10px"></div><button class="btn gold big" onclick="randomAssign()">🎲 ランダム配役（再抽選）</button>':'')
+      +'<label>お題タイプ</label><select id="topicSetting" onchange="saveSettings()">'
+      +[['any','おまかせ（事件・議題ランダム）'],['incident','事件型（有罪 vs 無罪）'],['agenda','議題型（賛成 vs 反対）'],
+        ['custom_incident','自由入力（事件型）'],['custom_agenda','自由入力（議題型）']]
+        .map(([v,l])=>'<option value="'+v+'"'+(r.topic_setting===v?' selected':'')+'>'+l+'</option>').join('')
+      +'</select>'
+      +'<label>自由入力のお題</label><input type="text" id="customTopic" maxlength="120" value="'+esc(r.custom_topic)+'" placeholder="例：消えたケーキを食べたのは被告である" onchange="saveSettings()">'
+      +'<h3>🧪 テストモード</h3><p class="muted">1人で画面を確認するとき用に、テスト用ダミー参加者を追加できます。ダミーのカードはホストが代わりに出せます。</p>'
+      +'<button class="btn" onclick="addDummy()">＋ テスト用ダミーを追加</button>'
+      +'<div style="height:16px"></div>'
+      +'<button class="btn gold big" '+(ready?'':'disabled')+' onclick="startGame()">⚖️ 開廷する</button>'
+      +(ready?'<p class="muted center">準備OKです</p>'
+        :'<p class="muted center">合計3〜9人、A・B各1〜4人、裁判官ちょうど1人で開廷できます'
+          +(r.assign_mode==='random'?'（ランダム配役は開廷時にも自動で振り分けます）':'')+'</p>')
+      +'</div>';
+  }else{
+    h+='<div class="panel"><p class="center muted">ホストが開廷するのを待っています…<br>配役モード：'
+      +(r.assign_mode==='free'?'自由配役':'ランダム配役')+'</p></div>';
+  }
+  $('main').innerHTML=h;
+}
+
+function meterHtml(){
+  const r=state.room,m=r.meter;
+  const pct=Math.min(50,Math.abs(m)/2);
+  const fill=m>0?'<div class="meter-fill pos" style="width:'+pct+'%"></div>'
+    :m<0?'<div class="meter-fill neg" style="left:'+(50-pct)+'%'+';width:'+pct+'%"></div>':'';
+  const lean=m===0?'互角':m>0?sideLabel('a',r.topic_type)+'が優勢（+'+m+'）'
+    :sideLabel('b',r.topic_type)+'が優勢（+'+Math.abs(m)+'）';
+  return '<div class="meter-wrap"><div class="meter-labels"><span class="la">🔴 '+esc(sideLabel('a',r.topic_type))+'</span>'
+    +'<span>⚖️ 心証メーター</span><span class="lb">'+esc(sideLabel('b',r.topic_type))+' 🔵</span></div>'
+    +'<div class="meter">'+fill+'<div class="meter-center"></div>'
+    +'<div class="meter-needle" style="left:'+(50+m/2)+'%"></div></div>'
+    +'<div class="meter-value">'+esc(lean)+'　※最終判決は裁判官が決めます</div></div>';
+}
+function historyHtml(){
+  const s=state;
+  if(!s.history.length)return '<p class="muted center">まだカードは使われていません</p>';
+  return '<div class="history">'+s.history.map(hc=>{
+    const c=CARDS[hc.card_key]||{name:hc.card_key,icon:'🃏'};
+    const res=hc.judged==='great'?'大成功':hc.judged==='success'?'成功':hc.judged==='fail'?'失敗':'判定待ち';
+    const d=hc.delta===null||hc.delta===undefined?'':(hc.delta>0?'🔴+'+hc.delta:hc.delta<0?'🔵+'+Math.abs(hc.delta):'±0');
+    return '<div>'+c.icon+' <b>'+esc(hc.player_name)+'</b>（'+esc(sideLabel(hc.side,s.room.topic_type))+'）'
+      +'「'+esc(c.name)+'」→ '+res+' <span class="delta">'+d+'</span></div>';
+  }).join('')+'</div>';
+}
+function renderGame(){
+  const s=state,r=s.room,me=s.me;
+  const canControl=me.is_host||me.can_judge;
+  const isVerdict=r.phase==='verdict';
+  let h='<div class="panel">'
+    +'<p class="center muted" style="margin:0">'+(r.topic_type==='incident'?'📁 事件':'📋 議題')
+    +'（第'+r.round_no+'審）　部屋コード '+esc(r.code)+'</p>'
+    +'<div class="topic">'+esc(r.topic_title)+'</div>'
+    +'<div class="phase-name">'+esc(phaseLabel(r.phase,r.topic_type))+'</div>'
+    +(isVerdict?'<p class="center">⚖️ 裁判官は判決を言い渡してください</p>'
+      :'<div class="timer" id="timer">--:--</div><p class="muted center" style="margin:2px 0">時間切れでも自動では進みません</p>')
+    +meterHtml()
+    +(r.witness_bonus_team?'<p class="center">🙋 証人召喚ボーナス発動中：'+esc(sideLabel(r.witness_bonus_team,r.topic_type))+'の次のカード+4</p>':'')
+    +'</div>';
+
+  h+='<div class="panel"><div class="teams">'+teamHtml('a')+teamHtml('b')+teamHtml('judge')+'</div></div>';
+
+  if(s.pending){
+    const pc=CARDS[s.pending.card_key]||{name:s.pending.card_key,icon:'🃏',desc:''};
+    h+='<div class="panel"><div class="pending">'
+      +'<div style="font-size:20px;font-weight:bold">'+pc.icon+' '+esc(s.pending.player_name)+' の「'+esc(pc.name)+'」</div>'
+      +'<p>「'+esc(pc.desc)+'」<br><span class="muted">発言を聞いて、裁判官が判定してください</span></p>';
+    if(me.can_judge){
+      h+='<div class="judge-btns">'
+        +'<button class="btn" onclick="judgeCard(\'fail\')">❌ 失敗</button>'
+        +'<button class="btn blue" onclick="judgeCard(\'success\')">⭕ 成功</button>'
+        +'<button class="btn gold" onclick="judgeCard(\'great\')">🌟 大成功</button></div>';
+    }else{
+      h+='<p class="muted">⚖️ 裁判官の判定待ち…</p>';
+    }
+    h+='</div></div>';
+  }
+
+  if(me.role==='a'||me.role==='b'){
+    h+='<div class="panel"><h2>🃏 あなたの手札（'+esc(sideLabel(me.role,r.topic_type))+'）</h2>'
+      +'<p class="muted center">話の途中でカードを出して、そのカードに合った発言をしてください。補充なしの使い切りです。</p>'
+      +'<div class="cards">'+s.my_cards.map(c=>
+        '<button class="card '+(CARDS[c.card_key]?CARDS[c.card_key].cat:c.category)+(c.used?' used':'')+'" '
+        +(c.used||s.pending||isVerdict?'disabled':'')+' onclick="confirmCard(\''+c.id+'\')">'
+        +'<span class="cat">'+CATS[c.category].label+'カード</span>'
+        +'<span class="icon">'+(CARDS[c.card_key]?CARDS[c.card_key].icon:'🃏')+'</span>'
+        +'<span class="cname">'+esc(CARDS[c.card_key]?CARDS[c.card_key].name:c.card_key)+'</span>'
+        +'<span class="desc">'+esc(CARDS[c.card_key]?CARDS[c.card_key].desc:'')+'</span>'
+        +(c.judged?'<span class="desc">判定：'+({fail:'失敗',success:'成功',great:'大成功'})[c.judged]+'</span>':'')
+        +'</button>').join('')+'</div></div>';
+  }else if(me.role==='judge'){
+    h+='<div class="panel"><h2>⚖️ 裁判官</h2><p class="center">議論を聞いて、カードが出たら判定してください。<br>最終判決はあなたが決めます。</p></div>';
+  }
+
+  if(me.is_host&&s.dummy_cards.length){
+    const unused=s.dummy_cards.filter(c=>!c.used);
+    h+='<div class="panel"><h2>🧪 テスト用ダミーの手札</h2>'
+      +'<p class="muted center">テスト確認用です。ホストが代わりに出せます。</p>'
+      +'<div class="cards">'+unused.map(c=>
+        '<button class="card '+(CARDS[c.card_key]?CARDS[c.card_key].cat:c.category)+'" '
+        +(s.pending||isVerdict?'disabled':'')+' onclick="confirmCard(\''+c.id+'\')">'
+        +'<span class="cat">'+esc(c.player_name)+'（'+esc(sideLabel(c.side,r.topic_type))+'）</span>'
+        +'<span class="icon">'+(CARDS[c.card_key]?CARDS[c.card_key].icon:'🃏')+'</span>'
+        +'<span class="cname">'+esc(CARDS[c.card_key]?CARDS[c.card_key].name:c.card_key)+'</span>'
+        +'<span class="desc">'+esc(CARDS[c.card_key]?CARDS[c.card_key].desc:'')+'</span></button>').join('')
+      +'</div></div>';
+  }
+
+  const shoutKinds=me.can_judge?['silence','allow','verdict_call']
+    :(me.role==='a'||me.role==='b')?['objection','wait','evidence']:[];
+  if(shoutKinds.length){
+    h+='<div class="panel"><h2>📣 議論中ボタン</h2><div class="shout-grid">'
+      +shoutKinds.map(k=>'<button class="shout-btn '+SHOUTS[k].cls+'" data-shout="1" onclick="shout(\''+k+'\')">'+SHOUTS[k].text+'</button>').join('')
+      +'</div><p class="muted center">押すと全員の画面に大きく表示され、音声が流れます（5秒に1回まで）</p></div>';
+  }
+
+  if(canControl&&!isVerdict){
+    const next=PHASE_ORDER[PHASE_ORDER.indexOf(r.phase)+1];
+    h+='<div class="panel"><h2>🎬 進行（裁判官・ホスト）</h2><div class="row">'
+      +'<button class="btn" onclick="extendPhase()">⏱️ +30秒延長</button>'
+      +'<button class="btn gold" onclick="advancePhase()">次へ：'+esc(phaseLabel(next,r.topic_type))+' ▶</button>'
+      +'</div></div>';
+  }
+
+  if(isVerdict&&me.can_judge){
+    h+='<div class="panel"><h2>⚖️ 判決</h2>'
+      +'<div class="seg">'
+      +'<button class="'+(verdictSideSel==='a'?'on red':'')+'" onclick="verdictSideSel=\'a\';render(true)">🔴 '
+      +(r.topic_type==='incident'?'有罪':'賛成側の勝利')+'</button>'
+      +'<button class="'+(verdictSideSel==='b'?'on blue':'')+'" onclick="verdictSideSel=\'b\';render(true)">🔵 '
+      +(r.topic_type==='incident'?'無罪':'反対側の勝利')+'</button></div>'
+      +'<label>判決理由</label><select id="verdictReason">'
+      +['証拠が決め手になった','証言に説得力があった','反論が鋭かった','最終弁論が印象的だった',
+        '相手の矛盾を突いていた','感情に訴える主張が響いた','全体の議論の流れで決めた']
+        .map(v=>'<option value="'+v+'">'+v+'</option>').join('')
+      +'</select>'
+      +'<label>裁判官コメント（任意）</label><input type="text" id="verdictNote" maxlength="200" placeholder="一言どうぞ">'
+      +'<div style="height:14px"></div>'
+      +'<button class="btn red big" onclick="giveVerdict()">🔨 判決を言い渡す</button></div>';
+  }
+
+  h+='<div class="panel"><h2>📜 カード履歴</h2>'+historyHtml()+'</div>';
+  $('main').innerHTML=h;
+  updateTimer();
+}
+function renderResult(){
+  const s=state,r=s.room,me=s.me;
+  const side=r.verdict_side;
+  const stamp=r.topic_type==='incident'?(side==='a'?'有罪':'無罪')
+    :(side==='a'?'賛成勝利':'反対勝利');
+  $('main').innerHTML='<div class="panel center"><h2>⚖️ 判決</h2>'
+    +'<p class="muted">'+(r.topic_type==='incident'?'📁 事件':'📋 議題')+'：'+esc(r.topic_title)+'</p>'
+    +'<div style="padding:18px 0"><span class="stamp '+side+'">'+esc(stamp)+'</span></div>'
+    +'<p style="font-size:19px"><b>'+esc(sideLabel(side,r.topic_type))+'</b> の勝利です</p>'
+    +'<p>判決理由：'+esc(r.verdict_reason||'―')+'</p>'
+    +(r.verdict_note?'<p class="muted">裁判官コメント：「'+esc(r.verdict_note)+'」</p>':'')
+    +meterHtml()
+    +'<div class="teams" style="margin-top:14px">'+teamHtml('a')+teamHtml('b')+teamHtml('judge')+'</div>'
+    +(me.is_host?'<div style="height:14px"></div><button class="btn gold big" onclick="rematch()">🔁 再戦する（ロビーに戻る）</button>'
+      :'<p class="muted">ホストが再戦を選ぶとロビーに戻ります</p>')
+    +'</div>'
+    +'<div class="panel"><h2>📜 使われたカード</h2>'+historyHtml()+'</div>';
+}
+function updateTimer(){
+  const el=$('timer');if(!el||!state)return;
+  const r=state.room;
+  if(!r.phase_ends_at){el.textContent='--:--';return;}
+  const offset=(r.server_now||0)-(Date.now()/1000);
+  const remain=Math.ceil(r.phase_ends_at-(Date.now()/1000+offset));
+  const abs=Math.abs(remain);
+  el.textContent=(remain<0?'-':'')+String(Math.floor(abs/60)).padStart(2,'0')+':'+String(abs%60).padStart(2,'0');
+  el.classList.toggle('over',remain<=0);
+  const key=r.id+':'+r.round_no+':'+r.phase+':'+r.phase_ends_at;
+  if(remain<=0&&timerBeepKey!==key){timerBeepKey=key;playSound('beep');}
+}
+setInterval(updateTimer,250);
+
+/* ---------- 操作 ---------- */
+function myName(){
+  const v=($('nameInput')?$('nameInput').value:'').trim();
+  if(!v){toast('名前を入力してください');throw new Error('no name');}
+  localStorage.setItem('court_name',v);return v;
+}
+async function createRoom(){
+  ensureAudio();
+  const d=await act('court_create_room',{p_name:myName()});
+  token=d.token;localStorage.setItem('court_token',token);firstLoad=true;applyState(d.state);
+}
+async function joinRoom(){
+  ensureAudio();
+  const code=($('codeInput').value||'').trim().toUpperCase();
+  if(code.length!==6){toast('部屋コードは6文字です');return;}
+  const d=await act('court_join_room',{p_code:code,p_name:myName()});
+  token=d.token;localStorage.setItem('court_token',token);firstLoad=true;applyState(d.state);
+}
+function leaveRoom(){
+  token='';state=null;lastSig='';localStorage.removeItem('court_token');renderTitle();
+}
+function copyCode(){
+  const code=state.room.code;
+  if(navigator.clipboard)navigator.clipboard.writeText(code).then(()=>toast('コード '+code+' をコピーしました'));
+  else toast('部屋コード：'+code);
+}
+async function setWish(w){await act('court_set_wish',{p_token:token,p_wish:w});}
+async function assignRole(pid,role){await act('court_assign',{p_token:token,p_player_id:pid,p_role:role});}
+async function setAssignMode(mode){
+  await act('court_update_settings',{p_token:token,p_assign_mode:mode,
+    p_topic_setting:state.room.topic_setting,p_custom_topic:state.room.custom_topic});
+  if(mode==='random')await randomAssign();
+}
+async function saveSettings(){
+  await act('court_update_settings',{p_token:token,p_assign_mode:state.room.assign_mode,
+    p_topic_setting:$('topicSetting').value,p_custom_topic:$('customTopic').value});
+}
+async function randomAssign(){playSound('card');await act('court_random_assign',{p_token:token});}
+async function addDummy(){await act('court_add_dummy',{p_token:token});}
+async function removeDummy(pid){await act('court_remove_dummy',{p_token:token,p_player_id:pid});}
+async function startGame(){
+  ensureAudio();
+  if(state.room.topic_setting.startsWith('custom'))await saveSettings();
+  await act('court_start',{p_token:token});
+}
+function findCard(id){
+  return state.my_cards.find(c=>c.id===id)||state.dummy_cards.find(c=>c.id===id);
+}
+function confirmCard(id){
+  const card=findCard(id);if(!card)return;
+  const c=CARDS[card.card_key];
+  $('modalBox').innerHTML='<h2>'+CATS[c.cat].phrase+'</h2>'
+    +'<div style="max-width:220px;margin:0 auto">'+cardHtml(card)+'</div>'
+    +'<p class="center">このカードを出して、<br>「'+esc(c.desc)+'」<br>という発言をしてください。</p>'
+    +'<div class="row"><button class="btn" onclick="closeModal()">やめる</button>'
+    +'<button class="btn gold" onclick="playCard(\''+id+'\')">出す！</button></div>';
+  $('modal').classList.add('show');
+}
+async function playCard(id){
+  closeModal();ensureAudio();
+  await act('court_play_card',{p_token:token,p_card_id:id});
+}
+async function judgeCard(result){await act('court_judge_card',{p_token:token,p_result:result});}
+async function shout(kind){
+  if(Date.now()<shoutCooldownUntil){toast('ボタンは少し待ってから押してください');return;}
+  ensureAudio();
+  shoutCooldownUntil=Date.now()+5000;
+  document.querySelectorAll('[data-shout]').forEach(b=>b.disabled=true);
+  setTimeout(()=>document.querySelectorAll('[data-shout]').forEach(b=>b.disabled=false),5000);
+  try{await act('court_shout',{p_token:token,p_kind:kind});}
+  catch(e){shoutCooldownUntil=0;}
+}
+async function advancePhase(){await act('court_advance',{p_token:token});}
+async function extendPhase(){await act('court_extend',{p_token:token});}
+async function giveVerdict(){
+  if(!verdictSideSel){toast('判決（どちら側の勝利か）を選んでください');return;}
+  await act('court_verdict',{p_token:token,p_side:verdictSideSel,
+    p_reason:$('verdictReason').value,p_note:$('verdictNote').value});
+  verdictSideSel='';
+}
+async function rematch(){await act('court_rematch',{p_token:token});}
+function closeModal(){$('modal').classList.remove('show');}
+function openRules(){
+  $('modalBox').innerHTML='<h2>📖 ルール</h2>'
+    +'<p>対面で議論する擬似裁判ゲームです。議論は口頭で、カード・ボタン・タイマーはスマホで操作します。</p>'
+    +'<h3>配役</h3><p>各チーム1〜4人＋裁判官1人（合計3〜9人）。自由配役では各自が希望を選びホストが調整、ランダム配役では裁判官も含めてシャッフルします。</p>'
+    +'<h3>お題</h3><p>事件型は有罪チーム vs 無罪チーム、議題型は賛成チーム vs 反対チーム。お題集からランダム、または自由入力です。</p>'
+    +'<h3>進行（約10分）</h3><p>作戦1分 → 主張 各90秒 → 反論 各60秒 → 自由討論2分 → 最終弁論 各60秒 → 判決。タイマーは音で知らせるだけで、裁判官（とホスト）が「次へ」を押して進めます。</p>'
+    +'<h3>カード</h3><p>1人5枚（証拠2・証言1・反論1・技1）＋切り札1枚。補充なしの使い切りで、手札は本人だけが見えます。カードには型だけが書いてあり、中身は出した人が即興で作ります。話の途中でカードを出し、そのカードに合った発言をしてください。反論カードは相手の発言中に割り込んで出せます。</p>'
+    +'<p>証拠＝物的証拠／記録・データ／写真・映像／鑑定結果<br>証言＝目撃証言／専門家証言／関係者の声／体験談<br>反論＝矛盾指摘／証拠不十分／信用性への疑問／論点ずらし／逆質問<br>技＝たとえ話／感情に訴える／証人召喚／まとめの一言<br>切り札＝決定的証拠／逆転の一言／新事実発覚</p>'
+    +'<h3>判定と心証メーター</h3><p>カードが出たら裁判官が失敗／成功／大成功を判定し、心証メーターが動きます。判定待ちの間は次のカードを出せません。失敗すると反動で相手側に傾き、逆質問と切り札は反動が大きめです。証人召喚が成功すると次に味方が出すカードにボーナス、感情に訴える／まとめの一言は最終弁論でボーナスが付きます。</p>'
+    +'<h3>議論中ボタン</h3><p>プレイヤーは「異議あり！」「待った！」「証拠を提示します！」、裁判官は「静粛に！」「発言を許可します」「判決を言い渡します」を押せます。全員の画面に大きく表示され音声が流れます（5秒に1回まで）。</p>'
+    +'<h3>判決</h3><p>最終判決は裁判官が決めます。心証メーターはあくまで補助表示です。</p>'
+    +'<h3>テストモード</h3><p>1人で確認するときは、ホストがテスト用ダミー参加者を追加できます。ダミーのカードはホストが代わりに出せ、裁判官がダミーのときはホストが判定・判決もできます。</p>'
+    +'<div style="height:10px"></div><button class="btn gold big" onclick="closeModal()">閉じる</button>';
+  $('modal').classList.add('show');
+}
+
+/* ---------- 起動・ポーリング ---------- */
+$('soundBtn').textContent=soundOn?'🔊 音ON':'🔇 音OFF';
+async function poll(){
+  if(!token)return;
+  try{
+    const s=await rpc('court_state',{p_token:token});
+    applyState(s);
+  }catch(e){
+    if(/参加情報が見つかりません/.test(e.message)){leaveRoom();toast('部屋の参加情報が切れました');}
+  }
+}
+if(token){poll();}else{renderTitle();}
+setInterval(poll,2500);
+</script>
+</body>
+</html>
