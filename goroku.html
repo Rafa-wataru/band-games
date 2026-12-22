@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>啓明テニス語録</title>
+<title>Mikipedia</title>
 <link rel="manifest" href="./goroku.webmanifest">
 <meta name="theme-color" content="#1e7a3c">
 <link rel="icon" type="image/png" sizes="192x192" href="./goroku-icon-192.png">
@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="啓明テニス語録">
+<meta name="apple-mobile-web-app-title" content="Mikipedia">
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
@@ -31,6 +31,7 @@ header .sp{flex:1}
 .wrap{max-width:1120px;margin:0 auto;padding:16px}
 .single{max-width:860px;margin:0 auto}
 h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:30px;border-bottom:1px solid var(--line);padding-bottom:6px;margin:8px 0 4px;word-break:break-word}
+.subtitle{font-size:13px;color:var(--muted);letter-spacing:.08em;margin:-2px 0 6px}
 h2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:21px;border-bottom:1px solid var(--line2);padding-bottom:4px;margin:28px 0 10px}
 .reading{color:var(--muted);font-size:15px}
 .meta{color:var(--muted);font-size:13px;margin:6px 0 14px}
@@ -103,7 +104,7 @@ aside.sidebar .term-link{font-size:16px}
 </head>
 <body>
 <header>
-  <div class="logo" onclick="goHome()">🎾 啓明テニス語録<small>みんなで作るテニス語句事典</small></div>
+  <div class="logo" onclick="goHome()">🎾 Mikipedia<small>啓明テニス語録</small></div>
   <div class="sp"></div>
   <button class="btn sub small" onclick="showDeleted()">削除済み</button>
   <button class="btn small" onclick="showForm(null)">＋ 語句を追加</button>
@@ -223,7 +224,7 @@ async function renderHome(keepScroll){
   const y=keepScroll?window.scrollY:0;
   try{await load();}catch(e){app.innerHTML='<div class="err">'+esc(e.message)+'</div>';return;}
   const filtering=filter.q||filter.tag||filter.speaker;
-  let h='<h1>🎾 啓明テニス語録</h1>'
+  let h='<h1>🎾 Mikipedia</h1><p class="subtitle">啓明テニス語録</p>'
     +'<p class="meta">現在 '+state.total+' 語句を収録。リンクを知っている人なら誰でも追加・編集できます。</p>'
     +'<div id="filterwrap">'
     +'<div class="searchbar"><input id="q" placeholder="語句・意味・発言者で検索" value="'+esc(filter.q)+'" onkeydown="if(event.key===\'Enter\')doSearch()">'
